@@ -12,6 +12,23 @@ function Footer() {
       <div className="px-4 pb-4 text-center text-xs text-muted-foreground/70">
         本站版本 v{SITE_VERSION} · 编译于 {SITE_BUILD_LABEL}（UTC+8）
       </div>
+      <div className="px-4 pb-4 flex justify-center">
+        <a
+          href="https://www.mcda.cn/organizations/koring"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="MCDA 组织成员"
+          className="inline-flex rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <Image
+            src="/mcda/members.svg"
+            alt="MCDA 组织成员"
+            width={1711}
+            height={388}
+            className="h-auto w-64"
+          />
+        </a>
+      </div>
       <div className="px-4 py-4 text-center text-sm text-muted-foreground">
         Koring Launcher 是一个非官方的 Minecraft 启动器，与 Mojang Studios、Microsoft 或他们位于中国大陆的代理公司之间并无任何从属或关联。
       </div>
@@ -50,21 +67,6 @@ function Footer() {
           </a>
           <a href="https://lenjing.cn/" target="_blank">
             <Button className="text-xs md:text-sm" variant="ghost">棱镜视界</Button>
-          </a>
-          <a
-            href="https://www.mcda.cn/organizations/koring"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="MCDA 组织成员"
-            className="inline-flex rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            <Image
-              src="/mcda/members.svg"
-              alt="MCDA 组织成员"
-              width={1711}
-              height={388}
-              className="h-auto w-32"
-            />
           </a>
         </div>
         </div>

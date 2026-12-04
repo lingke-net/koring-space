@@ -85,7 +85,7 @@ export default function LauncherPage() {
             alt="MCDA 项目：Koring Launcher"
             width={1711}
             height={388}
-            className="h-auto w-40"
+            className="h-auto w-80"
           />
         </a>
       </section>
