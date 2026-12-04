@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Download } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 const features = [
@@ -72,6 +73,21 @@ export default function LauncherPage() {
             获取测试版
           </Link>
         </p>
+        <a
+          href="https://www.mcda.cn/projects/koring-launcher"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="MCDA 项目：Koring Launcher"
+          className="mt-6 inline-flex rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <Image
+            src="/mcda/project.svg"
+            alt="MCDA 项目：Koring Launcher"
+            width={1711}
+            height={388}
+            className="h-auto w-40"
+          />
+        </a>
       </section>
 
       {/* 功能 */}

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_BUILD_LABEL, SITE_VERSION } from "@/lib/site-build";
 
@@ -49,6 +50,21 @@ function Footer() {
           </a>
           <a href="https://lenjing.cn/" target="_blank">
             <Button className="text-xs md:text-sm" variant="ghost">棱镜视界</Button>
+          </a>
+          <a
+            href="https://www.mcda.cn/organizations/koring"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MCDA 组织成员"
+            className="inline-flex rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <Image
+              src="/mcda/members.svg"
+              alt="MCDA 组织成员"
+              width={1711}
+              height={388}
+              className="h-auto w-32"
+            />
           </a>
         </div>
         </div>
