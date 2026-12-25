@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a1a" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f1e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#201e1c" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -52,11 +52,11 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Providers>
         <Header />
-        <div style={{ height: 90 }} />
-        <main className="flex-1 px-4 sm:px-10 lg:px-48">
+        <div style={{ height: 64 }} />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
           <PageTransition>{children}</PageTransition>
         </main>
-        <div style={{ height: 50 }} />
+        
         <Footer/>
         </Providers>
       </body>

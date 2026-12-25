@@ -1,78 +1,119 @@
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_BUILD_LABEL, SITE_VERSION } from "@/lib/site-build";
 
+const columns = [
+  {
+    title: "产品",
+    links: [
+      { label: "Koring Launcher", href: "/launcher" },
+      { label: "下载中心", href: "/launcher/download" },
+      { label: "Sanshe Play", href: "https://docs.play.lenjing.work", external: true },
+      { label: "MChine Space", href: "https://mchine.space", external: true },
+    ],
+  },
+  {
+    title: "资源",
+    links: [
+      { label: "Koring Community", href: "https://community.koring.space/", external: true },
+      { label: "Koring Status", href: "https://status.koring.space", external: true },
+      { label: "GitHub", href: "https://github.com/lingke-net", external: true },
+      { label: "支持", href: "https://support.lingke.ink", external: true },
+    ],
+  },
+  {
+    title: "伙伴",
+    links: [
+      { label: "瓴克科技", href: "https://lingke.ink/", external: true },
+      { label: "棱镜视界", href: "https://lenjing.cn/", external: true },
+      { label: "RIVFOX.COM", href: "https://rivfox.com/", external: true },
+      { label: "追梦者", href: "https://dream-pep.cn/", external: true },
+    ],
+  },
+];
+
 function Footer() {
   return (
-    <>
-      <div className="px-4 py-4 text-center text-sm text-muted-foreground">
-        &copy; {new Date().getFullYear()} Koring Team. All rights reserved.  |  棱镜视界，创造超越想象的视界
-      </div>
-      <div className="px-4 pb-4 text-center text-xs text-muted-foreground/70">
-        本站版本 v{SITE_VERSION} · 编译于 {SITE_BUILD_LABEL}（UTC+8）
-      </div>
-      <div className="px-4 pb-4 flex justify-center">
-        <a
-          href="https://www.mcda.cn/organizations/koring"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="MCDA 组织成员"
-          className="inline-flex rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <Image
-            src="/mcda/members.svg"
-            alt="MCDA 组织成员"
-            width={1711}
-            height={388}
-            className="h-auto w-64"
-          />
-        </a>
-      </div>
-      <div className="px-4 py-4 text-center text-sm text-muted-foreground">
-        Koring Launcher 是一个非官方的 Minecraft 启动器，与 Mojang Studios、Microsoft 或他们位于中国大陆的代理公司之间并无任何从属或关联。
-      </div>
-      <div className="px-4 py-4 text-center text-sm text-muted-foreground">
-        "Minecraft" 以及 "我的世界" 为美国微软公司的商标。Koring Launcher 和本网站与美国微软公司之间没有从属关系。
-      </div>
-      <div className="px-4 py-4 text-center text-sm text-muted-foreground">
-        Koring Team 是 Lingke Network 旗下 Prism Horizon 独立运营的创意化工作室
-      </div>
-      <div style={{ height: 20 }} />
-      <div className="py-8 px-1">
-        <div className="mx-0 md:mx-6 lg:mx-44 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-4">
-        <Link href="/">
-          <Button className="font-bold text-sm md:text-base" variant="ghost">
-            <span>Koring Team Space</span>
-          </Button>
-        </Link>
-        <div className="flex items-center gap-1 flex-wrap">
-          <a href="https://community.koring.space/" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">Koring Community</Button>
-          </a>
-          <a href="https://status.koring.space" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">Koring Status</Button>
-          </a>
-          <a href="mailto:hi@lenjing.email?subject=联系支持" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">HI@lenjing.email</Button>
-          </a>
-          <a href="https://rivfox.com/" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">RIVFOX.COM</Button>
-          </a>
-          <a href="https://lingke.ink/" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">瓴克科技</Button>
-          </a>
-          <a href="https://dream-pep.cn/" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">追梦者</Button>
-          </a>
-          <a href="https://lenjing.cn/" target="_blank">
-            <Button className="text-xs md:text-sm" variant="ghost">棱镜视界</Button>
-          </a>
+    <footer className="border-t border-border/70">
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div>
+            <Link href="/" className="font-display text-2xl tracking-tight">
+              Koring Team<span className="text-[#366EFA]">.</span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Prism Horizon 旗下创意工作室，做 Minecraft 生态工具与创作者服务。
+            </p>
+            <a
+              href="mailto:hi@lenjing.email"
+              className="link-slide mt-5 inline-block text-sm text-muted-foreground hover:text-foreground"
+            >
+              hi@lenjing.email
+            </a>
+            <div className="mt-6">
+              <a
+                href="https://www.mcda.cn/organizations/koring"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MCDA 组织成员"
+                className="inline-flex rounded-lg transition-opacity hover:opacity-80"
+              >
+                <Image
+                  src="/mcda/members.svg"
+                  alt="MCDA 组织成员"
+                  width={1711}
+                  height={388}
+                  className="h-auto w-32"
+                />
+              </a>
+            </div>
+          </div>
+
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="text-sm font-medium">{col.title}</h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    {l.external ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-slide hover:text-foreground"
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link href={l.href} className="link-slide hover:text-foreground">
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
+
+        <div className="mt-16 space-y-2 border-t border-border/70 pt-8 text-xs leading-relaxed text-muted-foreground/80">
+          <p>
+            © {new Date().getFullYear()} Koring Team. All rights reserved. · 棱镜视界，创造超越想象的视界 ·
+            本站版本 v{SITE_VERSION} · 编译于 {SITE_BUILD_LABEL}（UTC+8）
+          </p>
+          <p>
+            Koring Launcher 是一个非官方的 Minecraft 启动器，与 Mojang Studios、Microsoft
+            或他们位于中国大陆的代理公司之间并无任何从属或关联。
+          </p>
+          <p>
+            “Minecraft” 以及 “我的世界” 为美国微软公司的商标。Koring Launcher
+            和本网站与美国微软公司之间没有从属关系。
+          </p>
+          <p>Koring Team 是 Lingke Network 旗下 Prism Horizon 独立运营的创意化工作室。</p>
         </div>
       </div>
-      </>
-    );
+    </footer>
+  );
 }
 
 export { Footer };
