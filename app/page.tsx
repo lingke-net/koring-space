@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { Reveal, Rise, WordReveal } from "@/components/reveal";
 
 /**
  * Koring Team 作品集
@@ -53,18 +54,18 @@ const projects = [
   },
 ];
 
-const missionPillars = [
+const pillars = [
   {
     title: "好用的工具",
-    desc: "从启动器到皮肤编辑器，把常用工具汇聚在简洁的界面里，让准备工作更轻松。",
+    desc: "启动器、皮肤编辑器，把每天都要用的东西做顺手，准备工作少折腾一点。",
   },
   {
     title: "被看见的创作",
-    desc: "通过木柴.空间与创汇基金，让优质内容与创作者获得应有的关注与回报。",
+    desc: "木柴.空间和创汇基金，让做得好的内容和创作者拿到应有的关注与回报。",
   },
   {
     title: "有归属的社区",
-    desc: "连接玩家与创作者，让每一次探索都能找到同行的人。",
+    desc: "玩家和创作者在一个地方说话、反馈、一起把事情往前推。",
   },
 ];
 
@@ -110,195 +111,221 @@ const faqs = [
   },
 ];
 
-function SectionHeading({ index, title }: { index: string; title: string }) {
+function Eyebrow({ children }: { children: string }) {
   return (
-    <h2 className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-      {index} — {title}
-    </h2>
+    <p className="text-sm font-medium text-[#c15f3c] dark:text-[#e08a63]">{children}</p>
   );
 }
 
-const rowClass =
-  "group flex items-start gap-4 md:gap-8 border-t border-border py-5 md:py-6 transition-colors";
-
 export default function HomePage() {
   return (
-    <div className="pb-8">
-      {/* ===== Hero Slogan ===== */}
-      <section className="pt-14 md:pt-24 pb-16 md:pb-24">
-        <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          Prism Horizon · 棱镜视界旗下创意工作室
-        </p>
-        <h1 className="mt-8 text-[clamp(3.5rem,10vw,7.5rem)] font-bold leading-[0.95] tracking-tight">
-          Koring Team
-          <span className="text-[#366EFA]">.</span>
+    <div>
+      {/* ===== Hero ===== */}
+      <section className="pb-24 pt-20 md:pb-32 md:pt-32">
+        <Rise>
+          <Eyebrow>Prism Horizon · 棱镜视界旗下创意工作室</Eyebrow>
+        </Rise>
+        <h1 className="mt-6 max-w-4xl font-display text-[clamp(2.5rem,6.5vw,5rem)] leading-[1.08] tracking-tight">
+          <WordReveal text="为 Minecraft 做工具，" delay={0.1} />
+          <br />
+          <WordReveal text="也为创作者留个位置。" delay={0.45} />
         </h1>
-        <p className="mt-8 max-w-xl text-lg md:text-2xl leading-relaxed text-muted-foreground">
-          创意无限。我们专注 Minecraft 生态工具与创作者服务，
-          让工具更好用，让创作被看见。
-        </p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-          <Link
-            href="/launcher"
-            className="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors"
-          >
-            了解 Koring Launcher
-            <ArrowUpRight className="size-4" />
-          </Link>
-          <a
-            href="https://community.koring.space/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            加入社区
-            <ArrowUpRight className="size-4" />
-          </a>
-        </div>
-        <p className="mt-10 font-mono text-xs text-muted-foreground">
-          Koring Launcher 预览版已发布 · 正在接受测试
-        </p>
+        <Rise delay={0.85}>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            我们是 Koring Team。从启动器到创作者赞助平台，
+            做的事情不多，就是把工具做好用，让创作被看见。
+          </p>
+        </Rise>
+        <Rise delay={1}>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <Link
+              href="/launcher"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+            >
+              了解 Koring Launcher
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href="https://community.koring.space/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm transition-colors duration-300 hover:border-foreground/30"
+            >
+              加入社区
+              <ArrowUpRight className="size-4 text-muted-foreground" />
+            </a>
+          </div>
+          <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
+            </span>
+            Koring Launcher 预览版已发布，正在接受测试
+          </p>
+        </Rise>
       </section>
 
-      {/* ===== 我们的使命 ===== */}
-      <section className="border-t border-border py-14 md:py-20">
-        <SectionHeading index="01" title="我们的使命" />
-        <p className="mt-8 max-w-3xl text-2xl md:text-4xl font-medium leading-snug tracking-tight">
-          让热爱 Minecraft 的每一个人，
-          都能找到自己的位置。
-        </p>
-        <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-          {missionPillars.map((p, i) => (
-            <div key={p.title}>
-              <span className="font-mono text-xs text-muted-foreground">
-                0{i + 1}
-              </span>
-              <h3 className="mt-3 text-lg font-medium">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {p.desc}
-              </p>
-            </div>
+      {/* ===== 使命 ===== */}
+      <section className="border-t border-border/70 py-20 md:py-28">
+        <Reveal>
+          <Eyebrow>我们的使命</Eyebrow>
+          <h2 className="mt-5 max-w-3xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
+            让热爱 Minecraft 的每一个人，
+            都能找到自己的位置。
+          </h2>
+        </Reveal>
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {pillars.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.12}>
+              <article className="group h-full rounded-3xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25">
+                <span className="font-mono text-xs text-muted-foreground">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-4 font-display text-xl">{p.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {p.desc}
+                </p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* ===== 我们的项目 ===== */}
-      <section className="border-t border-border py-14 md:py-20">
-        <SectionHeading index="02" title="我们的项目" />
-        <ul className="mt-10">
+      {/* ===== 项目 ===== */}
+      <section className="border-t border-border/70 py-20 md:py-28">
+        <Reveal>
+          <Eyebrow>我们的项目</Eyebrow>
+          <h2 className="mt-5 font-display text-3xl tracking-tight md:text-5xl">
+            正在做的事
+          </h2>
+        </Reveal>
+        <ul className="mt-12">
           {projects.map((p, i) => {
             const inner = (
               <>
-                <span className="w-6 shrink-0 pt-1.5 font-mono text-xs text-muted-foreground">
+                <span className="w-8 shrink-0 pt-1 font-mono text-xs text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className="text-lg font-medium tracking-tight">
+                    <span className="font-display text-xl tracking-tight md:text-2xl">
                       {p.name}
                     </span>
-                    <span className="text-sm text-muted-foreground">
-                      {p.label}
-                    </span>
+                    <span className="text-sm text-muted-foreground">{p.label}</span>
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
                 </div>
                 {p.status && (
-                  <span className="hidden shrink-0 pt-1.5 font-mono text-xs text-muted-foreground sm:block">
+                  <span className="hidden shrink-0 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground sm:block">
                     {p.status}
                   </span>
                 )}
-                <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                <ArrowUpRight className="mt-1 size-5 shrink-0 text-muted-foreground transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
               </>
             );
+            const rowClass =
+              "group -mx-4 flex items-start gap-4 rounded-2xl border-t border-border/70 px-4 py-6 transition-colors duration-500 hover:bg-card md:gap-8";
             return (
-              <li key={p.name} className="last:border-b last:border-border">
-                {p.href.startsWith("/") ? (
-                  <Link href={p.href} className={rowClass}>
-                    {inner}
-                  </Link>
-                ) : p.href ? (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={rowClass}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <div className={rowClass}>{inner}</div>
-                )}
-              </li>
+              <Reveal key={p.name} delay={Math.min(i * 0.07, 0.35)} y={16}>
+                <li className="last:border-b last:border-border/70">
+                  {p.href.startsWith("/") ? (
+                    <Link href={p.href} className={rowClass}>
+                      {inner}
+                    </Link>
+                  ) : p.href ? (
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" className={rowClass}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className={rowClass}>{inner}</div>
+                  )}
+                </li>
+              </Reveal>
             );
           })}
         </ul>
       </section>
 
       {/* ===== 社区 ===== */}
-      <section className="border-t border-border py-14 md:py-20">
-        <SectionHeading index="03" title="社区" />
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-          与玩家和创作者在一起——交流、反馈、一起把事情做好。
-        </p>
-        <ul className="mt-10">
-          {communityLinks.map((c) => (
-            <li key={c.name} className="last:border-b last:border-border">
+      <section className="border-t border-border/70 py-20 md:py-28">
+        <Reveal>
+          <Eyebrow>社区</Eyebrow>
+          <h2 className="mt-5 max-w-2xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
+            与玩家和创作者在一起。
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+            交流、反馈、一起把事情做好。服务状态也可以随时查看。
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {communityLinks.map((c, i) => (
+            <Reveal key={c.name} delay={i * 0.12}>
               <a
                 href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={rowClass}
+                className="group block h-full rounded-3xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25"
               >
-                <div className="min-w-0 flex-1">
-                  <span className="text-lg font-medium tracking-tight">
-                    {c.name}
-                  </span>
-                  <p className="mt-1 text-sm text-muted-foreground">{c.desc}</p>
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="font-display text-xl">{c.name}</h3>
+                  <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
                 </div>
-                <span className="hidden shrink-0 pt-1.5 font-mono text-xs text-muted-foreground md:block">
-                  {c.domain}
-                </span>
-                <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {c.desc}
+                </p>
+                <p className="mt-5 font-mono text-xs text-muted-foreground">{c.domain}</p>
               </a>
-            </li>
+            </Reveal>
           ))}
-        </ul>
+        </div>
       </section>
 
-      {/* ===== 快速问答 ===== */}
-      <section className="border-t border-border py-14 md:py-20">
-        <SectionHeading index="04" title="快速问答" />
-        <div className="mt-10">
-          {faqs.map((f) => (
-            <details
-              key={f.q}
-              className="group border-t border-border py-5 last:border-b last:border-border"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <Plus className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-45" />
-              </summary>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {f.a}
-              </p>
-            </details>
+      {/* ===== 问答 ===== */}
+      <section className="border-t border-border/70 py-20 md:py-28">
+        <Reveal>
+          <Eyebrow>快速问答</Eyebrow>
+          <h2 className="mt-5 font-display text-3xl tracking-tight md:text-5xl">
+            常见的问题
+          </h2>
+        </Reveal>
+        <div className="mt-12 max-w-3xl">
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} delay={Math.min(i * 0.06, 0.3)} y={14}>
+              <details className="group border-t border-border/70 py-5 last:border-b">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <Plus className="size-4 shrink-0 text-muted-foreground transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45" />
+                </summary>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  {f.a}
+                </p>
+              </details>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* ===== 联系 ===== */}
-      <section className="flex flex-wrap items-baseline justify-between gap-6 border-t border-border py-14 md:py-20">
-        <p className="text-2xl md:text-3xl font-medium tracking-tight">
-          下一份灵感，也许来自你。
-        </p>
-        <a
-          href="mailto:hi@lenjing.email"
-          className="inline-flex items-center gap-1.5 font-mono text-sm underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors"
-        >
-          hi@lenjing.email
-          <ArrowUpRight className="size-4" />
-        </a>
+      <section className="pb-24 pt-4 md:pb-32">
+        <Reveal>
+          <div className="rounded-[2rem] bg-foreground px-7 py-14 text-background md:px-14 md:py-20">
+            <h2 className="max-w-2xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
+              下一份灵感，
+              <br />
+              也许来自你。
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-background/70">
+              有想法、有反馈，或者想一起做点什么，写封邮件过来。
+            </p>
+            <a
+              href="mailto:hi@lenjing.email"
+              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm text-foreground transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+            >
+              hi@lenjing.email
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </Reveal>
       </section>
     </div>
   );
