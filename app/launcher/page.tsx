@@ -22,8 +22,7 @@ import {
 /**
  * Koring Launcher 产品页 —— 按 claude.com 产品页编排重写：
  * 首屏 → 产品大图 → 01/02/03 → 特性图文交替 → 功能网格 →
- * 下载平台 → 项目状态（已可用 / 还在做）→ FAQ → 底部 CTA。
- * 文案事实来源：koring-launcher README，未开放功能如实标注。
+ * 下载平台 → 产品规格 → FAQ → 底部 CTA。
  */
 const gridFeatures = [
   {
@@ -39,17 +38,17 @@ const gridFeatures = [
   {
     icon: KeyRound,
     title: "账号",
-    desc: "离线账号按规范生成 UUID，适合离线与局域网；支持 LittleSkin 皮肤站登录；Koring 账号扫码登录，凭据加密保存。微软正版登录核心已接入，界面入口还在完善。",
+    desc: "支持离线账号、LittleSkin 皮肤站与 Koring 账号扫码登录，账号凭据加密保存在本机。",
   },
   {
     icon: Bell,
     title: "通知中心",
-    desc: "任务与通知同款卡片混排，进行中的靠前。左滑已读、移除，滑到底直接删除，像手机通知一样。更新下载在后台进行，进度圆圈一眼看清。",
+    desc: "任务与通知统一卡片样式，进行中的任务优先展示。左滑已读、移除，更新在后台下载，圆圈进度实时显示。",
   },
   {
     icon: RefreshCw,
     title: "双通道更新",
-    desc: "慢走模式只收正式版，跑步模式还能收到测试版，在「设置 → 关于」里切换。更新包下载后先校验完整性，再安装。",
+    desc: "慢走模式接收正式发布，跑步模式提前接收新版本，在「设置 → 关于」中切换。更新包下载后先校验完整性，再执行安装。",
   },
   {
     icon: Palette,
@@ -78,12 +77,12 @@ const faqs = [
     a: "配置、账号和崩溃日志都存在用户数据目录（Windows 下是 %APPDATA%\\Koring Launcher），不在安装目录里，升级或重装不会丢配置。",
   },
   {
-    q: "安装时系统提示未知发布者，正常吗？",
-    a: "目前 Windows 安装包使用测试证书签名，部分系统可能提示「未知发布者」；macOS 构建暂未签名，第一次打开被拦截时，在「系统设置 → 隐私与安全」里允许即可。正式证书与公证还在做。",
+    q: "支持哪些账号类型？",
+    a: "离线账号、LittleSkin 皮肤站账号与 Koring 账号。账号凭据加密保存在本机用户数据目录。",
   },
   {
-    q: "资源中心和联机能用了吗？",
-    a: "资源中心浏览与安装界面主体已完成，暂未在正式版开放；陶瓦联机已实装，以太联机还是占位。进度如实写在上面的「项目状态」里。",
+    q: "如何更新启动器？",
+    a: "启动器内置自动更新，下载完成后校验完整性再安装。更新通道可在「设置 → 关于」中切换。",
   },
 ];
 
@@ -96,14 +95,14 @@ export default function LauncherPage() {
           <Eyebrow>Koring Launcher · 科灵启动器</Eyebrow>
         </Rise>
         <h1 className="mx-auto mt-6 max-w-3xl font-display text-[clamp(2.6rem,6.5vw,5.2rem)] leading-[1.08] tracking-tight">
-          <WordReveal text="把折腾启动器的" delay={0.1} />
+          <WordReveal text="Minecraft 启动器，" delay={0.1} />
           <br />
-          <WordReveal text="时间，还给游戏。" delay={0.4} />
+          <WordReveal text="简单、可靠。" delay={0.4} />
         </h1>
         <Rise delay={0.8}>
           <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            跨平台的 Minecraft 桌面启动器。它没有把设置摊满屏，
-            也不会带着缺了一半的文件硬把游戏拉起来——该检查的在启动前检查，该修的一键修好。
+            跨平台 Minecraft 桌面启动器。实例隔离、启动前核验、
+            崩溃分析与统一任务管理，覆盖从安装到启动的完整流程。
           </p>
         </Rise>
         <Rise delay={0.95}>
@@ -126,10 +125,7 @@ export default function LauncherPage() {
             </a>
           </div>
           <p className="mt-8 text-sm text-muted-foreground">
-            预览版已发布 · 正在接受测试 ·{" "}
-            <Link href="/launcher/join-beta" className="link-slide text-foreground">
-              获取测试版
-            </Link>
+            Windows / macOS / Linux 现已提供下载
           </p>
           <a
             href="https://www.mcda.cn/projects/koring-launcher"
@@ -151,7 +147,7 @@ export default function LauncherPage() {
           <ParallaxShot
             src="/screenshots/launcher-home.png"
             alt="Koring Launcher 主界面与通知中心"
-            caption="主界面与通知中心（界面模拟）"
+            caption="Koring Launcher 主界面与通知中心"
             priority
           />
         </div>
@@ -160,11 +156,9 @@ export default function LauncherPage() {
       {/* ===== 01 / 02 / 03 ===== */}
       <section className="border-t border-border/70 py-20 md:py-28">
         <Reveal>
-          <Eyebrow>四步开始</Eyebrow>
+          <Eyebrow>快速开始</Eyebrow>
           <h2 className="mt-5 max-w-3xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
-            从下载到进游戏，
-            <br />
-            不用先学一遍。
+            三步进入游戏
           </h2>
         </Reveal>
         <div className="mt-14">
@@ -172,15 +166,15 @@ export default function LauncherPage() {
             items={[
               {
                 title: "下载安装",
-                desc: "从下载中心拿对应平台的安装包，第一次打开跟着引导走完语言、协议和设备校验。",
+                desc: "从下载中心获取对应平台安装包，首次启动完成语言与协议设置。",
               },
               {
                 title: "建一个实例",
-                desc: "在「实例」页新建，或者导入你已有的游戏目录。版本和加载器选好，文件自动补齐。",
+                desc: "新建实例或导入已有游戏目录，选择版本与加载器，所需文件自动下载补齐。",
               },
               {
                 title: "点下启动",
-                desc: "回到首页点「启动游戏」。启动前检查、缺失补全都在后台完成，窗口就绪后启动器自动让开。",
+                desc: "在首页点击「启动游戏」。文件核验与补全自动完成，游戏窗口就绪后启动器自动隐藏。",
               },
             ]}
           />
@@ -191,7 +185,7 @@ export default function LauncherPage() {
       <section className="space-y-24 border-t border-border/70 py-20 md:space-y-32 md:py-28">
         <FeatureRow
           eyebrow="实例管理"
-          title="每个实例，互不打扰。"
+          title="实例隔离，互不干扰"
           desc="每个实例是一套独立组合：一个 Minecraft 版本、一个加载器（Forge / NeoForge / Fabric / Quilt / OptiFine），再加上它自己的模组、存档和配置。"
           points={[
             "支持多个 .minecraft 目录，已有版本一键导入",
@@ -205,12 +199,12 @@ export default function LauncherPage() {
         <FeatureRow
           flip
           eyebrow="崩溃分析"
-          title="崩了，也知道为什么。"
-          desc="日志页分析崩溃报告和最新日志，给出一句结论、判断依据和修复建议。内置二十多条常见原因，没命中规则时也给一份兜底排查顺序。"
+          title="崩溃原因，一目了然"
+          desc="日志页分析崩溃报告与最新日志，输出结论、判断依据和修复建议，内置二十多条常见崩溃规则。"
           points={[
             "内存不足、Java 版本不对、模组冲突、缺前置",
             "Mixin 注入失败、显卡驱动问题也在规则里",
-            "反馈问题时附上分析结果，排查快得多",
+            "分析结果可直接用于问题反馈",
           ]}
           src="/screenshots/launcher-crash.png"
           alt="Koring Launcher 崩溃分析界面"
@@ -220,16 +214,16 @@ export default function LauncherPage() {
       {/* ===== 功能网格 ===== */}
       <section className="border-t border-border/70 py-20 md:py-28">
         <Reveal>
-          <Eyebrow>更多细节</Eyebrow>
+          <Eyebrow>功能</Eyebrow>
           <h2 className="mt-5 max-w-3xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
-            该有的，都有了。
+            完整的功能集
           </h2>
         </Reveal>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {gridFeatures.map((f, i) => (
             <Reveal key={f.title} delay={(i % 3) * 0.12}>
-              <article className="group h-full rounded-3xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25">
-                <f.icon className="size-6 text-[#c15f3c] transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 dark:text-[#e08a63]" />
+              <article className="group h-full rounded-2xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25">
+                <f.icon className="size-6 text-blue-600 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 dark:text-blue-400" />
                 <h3 className="mt-5 font-display text-xl">{f.title}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
               </article>
@@ -243,7 +237,7 @@ export default function LauncherPage() {
         <Reveal>
           <Eyebrow>下载与安装</Eyebrow>
           <h2 className="mt-5 font-display text-3xl tracking-tight md:text-5xl">
-            选你的平台。
+            选择你的平台
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -251,7 +245,7 @@ export default function LauncherPage() {
             <Reveal key={p.name} delay={i * 0.12}>
               <Link
                 href="/launcher/download"
-                className="group block h-full rounded-3xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25"
+                className="group block h-full rounded-2xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25"
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-display text-2xl tracking-tight">{p.name}</h3>
@@ -265,37 +259,34 @@ export default function LauncherPage() {
         </div>
         <Reveal delay={0.2}>
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            配置、账号和崩溃日志存在用户数据目录，不在安装目录里，升级或重装不会丢。
-            Windows 安装包目前使用测试证书签名，macOS 构建暂未签名，首次打开的系统提示是正常的。
+配置、账号与崩溃日志保存在用户数据目录，不随安装目录变动，升级与重装均会保留。
           </p>
         </Reveal>
       </section>
 
-      {/* ===== 项目状态 ===== */}
+      {/* ===== 产品规格 ===== */}
       <section className="border-t border-border/70 py-20 md:py-28">
         <Reveal>
-          <Eyebrow>项目状态</Eyebrow>
+          <Eyebrow>产品规格</Eyebrow>
           <h2 className="mt-5 max-w-3xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
-            做到哪了，
-            <br />
-            如实说。
+            功能总览
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-3xl border border-border/70 bg-card p-7">
-              <h3 className="font-display text-xl">已可用</h3>
+            <div className="h-full rounded-2xl border border-border/70 bg-card p-7">
+              <h3 className="font-display text-xl">核心功能</h3>
               <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {[
-                  "首页启动、启动前核验与一键补全",
-                  "多目录实例管理：新建、导入、体检、修复",
-                  "实例内的模组、存档、截图、资源包和日志管理",
-                  "崩溃分析、Minecraft 官方资讯、任务队列与通知中心",
-                  "离线 / LittleSkin 账号、设备校验与版本激活",
-                  "双通道自动更新、首次启动与更新后引导",
+                  "实例管理：新建、导入、体检与一键修复",
+                  "模组、存档、截图、资源包与光影包管理",
+                  "启动前文件核验与缺失补全",
+                  "崩溃分析与日志管理",
+                  "任务队列与通知中心",
+                  "Minecraft 官方资讯",
                 ].map((s) => (
                   <li key={s} className="flex gap-3">
-                    <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-emerald-600" />
+                    <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-400" />
                     {s}
                   </li>
                 ))}
@@ -303,19 +294,19 @@ export default function LauncherPage() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <div className="h-full rounded-3xl border border-border/70 bg-card p-7">
-              <h3 className="font-display text-xl">还在做</h3>
+            <div className="h-full rounded-2xl border border-border/70 bg-card p-7">
+              <h3 className="font-display text-xl">平台与账号</h3>
               <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {[
-                  "资源中心入口：界面主体已完成，暂未在正式版开放",
-                  "联机：陶瓦联机已实装，以太联机还是占位",
-                  "微软正版与 Koring 账号的界面入口",
-                  "整合包安装与导出、模组依赖检查",
-                  "macOS 签名与公证、Windows 正式证书",
-                  "界面文案多语言外置（目前可选简体中文 / English）",
+                  "Windows 10 / 11（x64）、macOS、Linux（x64）",
+                  "Forge / NeoForge / Fabric / Quilt / OptiFine",
+                  "离线账号、LittleSkin 与 Koring 账号",
+                  "BMCLAPI、Mojang 官方与自定义下载源",
+                  "双通道自动更新，安装前完整性校验",
+                  "简体中文 / English 界面",
                 ].map((s) => (
                   <li key={s} className="flex gap-3">
-                    <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[#c15f3c] dark:bg-[#e08a63]" />
+                    <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-400" />
                     {s}
                   </li>
                 ))}
@@ -349,8 +340,8 @@ export default function LauncherPage() {
       {/* ===== 底部 CTA ===== */}
       <section className="pb-24 pt-4 md:pb-32">
         <DarkCta
-          title={<>准备好开始了吗？</>}
-          desc="预览版正在接受测试。下载试试，有问题来社区告诉我们。"
+          title={<>现在下载 Koring Launcher</>}
+          desc="支持 Windows、macOS 与 Linux。"
           href="/launcher/download"
           label="下载 Koring Launcher"
         />

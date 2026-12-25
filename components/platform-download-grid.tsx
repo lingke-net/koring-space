@@ -43,38 +43,28 @@ export function PlatformDownloadGrid({
   className,
 }: PlatformDownloadGridProps) {
   return (
-    <div className={cn("grid grid-cols-1 sm:grid-cols-3 gap-4", className)}>
+    <div className={cn("grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border/70 bg-border/70 sm:grid-cols-3", className)}>
       {platforms.map((p) => {
         const available = !!p.download?.url;
         return (
           <div
             key={p.key}
             className={cn(
-              "rounded-2xl border p-6 flex flex-col gap-4 transition-all duration-300",
-              available
-                ? "border-border/50 bg-background/60 backdrop-blur-xl hover:scale-[1.02]"
-                : "border-border/30 opacity-60"
+              "flex flex-col bg-card p-8 transition-colors duration-500",
+              available ? "hover:bg-muted/60" : "opacity-60"
             )}
           >
-            <div className="flex items-center gap-3">
-              <div
-                className={cn(
-                  "flex items-center justify-center w-10 h-10 rounded-xl",
-                  available ? "bg-primary/10" : "bg-muted"
-                )}
-              >
-                <p.icon
-                  className={cn(
-                    "size-5",
-                    available ? "text-primary" : "text-muted-foreground"
-                  )}
-                />
-              </div>
-              <span className="font-semibold text-lg">{p.label}</span>
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">平台</span>
+              <p.icon className="size-5 text-muted-foreground" />
             </div>
-            <div className="mt-auto">
+            <span className="mt-12 font-display text-2xl font-semibold tracking-tight">{p.label}</span>
+            {p.download?.name && (
+              <span className="mt-2 break-all font-mono text-xs leading-relaxed text-muted-foreground">{p.download.name}</span>
+            )}
+            <div className="mt-auto pt-10">
               <Button
-                className="w-full"
+                className="w-full rounded-full bg-foreground text-background hover:bg-foreground/90"
                 disabled={!available}
                 title={available ? undefined : "该平台暂未提供安装包"}
                 onClick={() => available && onDownload(p)}

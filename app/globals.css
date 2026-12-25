@@ -44,9 +44,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'Alimama FangYuanTi VF-SemiBold-Square', 'Inter Variable', sans-serif;
+  --font-sans: 'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-heading: var(--font-sans);
-  --font-display: Georgia, 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  --font-display: 'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -102,24 +102,24 @@
 
 :root {
   color-scheme: light;
-  /* Claude 式暖纸面：米白底、暖墨字、陶土边框，品牌蓝只做点缀 */
-  --background: oklch(0.955 0.012 85);
-  --foreground: oklch(0.22 0.008 60);
-  --card: oklch(0.985 0.008 85);
-  --card-foreground: oklch(0.22 0.008 60);
-  --popover: oklch(0.985 0.008 85);
-  --popover-foreground: oklch(0.22 0.008 60);
-  --primary: oklch(0.22 0.008 60);
-  --primary-foreground: oklch(0.97 0.01 85);
-  --secondary: oklch(0.925 0.014 85);
-  --secondary-foreground: oklch(0.28 0.01 60);
-  --muted: oklch(0.925 0.014 85);
-  --muted-foreground: oklch(0.48 0.012 65);
-  --accent: oklch(0.925 0.014 85);
-  --accent-foreground: oklch(0.28 0.01 60);
+  /* 中性色：白/浅灰底、近黑字、细灰边框，品牌蓝做唯一点缀 */
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.16 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0 0);
+  --primary: oklch(0.16 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0 0);
+  --secondary-foreground: oklch(0.25 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.25 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.87 0.018 82);
-  --input: oklch(0.87 0.018 82);
+  --border: oklch(0.91 0 0);
+  --input: oklch(0.91 0 0);
   --ring: oklch(0.55 0.16 262);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -139,20 +139,20 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.19 0.008 60);
-  --foreground: oklch(0.94 0.01 85);
-  --card: oklch(0.235 0.009 60);
-  --card-foreground: oklch(0.94 0.01 85);
-  --popover: oklch(0.235 0.009 60);
-  --popover-foreground: oklch(0.94 0.01 85);
-  --primary: oklch(0.94 0.01 85);
-  --primary-foreground: oklch(0.22 0.008 60);
-  --secondary: oklch(0.28 0.01 60);
-  --secondary-foreground: oklch(0.94 0.01 85);
-  --muted: oklch(0.28 0.01 60);
-  --muted-foreground: oklch(0.72 0.012 75);
-  --accent: oklch(0.28 0.01 60);
-  --accent-foreground: oklch(0.94 0.01 85);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.185 0 0);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.96 0 0);
+  --primary-foreground: oklch(0.16 0 0);
+  --secondary: oklch(0.23 0 0);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.23 0 0);
+  --accent-foreground: oklch(0.96 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
@@ -261,3 +261,34 @@
 @media (prefers-reduced-motion: reduce) {
   .link-slide { transition: none; }
 }
+
+/* 首页 hero 关键词下划线：细、淡、离字稍远，
+   在逐字揭示之后才从左缓缓画出，避免线先于字出现 */
+.hero-underline {
+  background-image: linear-gradient(
+    color-mix(in srgb, #2563eb 38%, transparent),
+    color-mix(in srgb, #2563eb 38%, transparent)
+  );
+  background-size: 0% 0.035em;
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 0.01em);
+  padding-bottom: 0.06em;
+  animation: hero-underline-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--u-delay, 0.6s) forwards;
+  transition: background-image 0.4s ease;
+}
+.hero-underline:hover {
+  background-image: linear-gradient(
+    color-mix(in srgb, #2563eb 75%, transparent),
+    color-mix(in srgb, #2563eb 75%, transparent)
+  );
+}
+@keyframes hero-underline-in {
+  to { background-size: 100% 0.035em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-underline { animation: none; background-size: 100% 0.035em; }
+}
+
+/* 方圆体大标题排版（原站字体，用户要求恢复） */
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+body { font-family: var(--font-sans); }

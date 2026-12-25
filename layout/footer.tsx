@@ -15,6 +15,9 @@ const columns = [
   {
     title: "资源",
     links: [
+      { label: "关于我们", href: "/about" },
+      { label: "为玩家", href: "/for-players" },
+      { label: "为创作者", href: "/for-creators" },
       { label: "Koring Community", href: "https://community.koring.space/", external: true },
       { label: "Koring Status", href: "https://status.koring.space", external: true },
       { label: "GitHub", href: "https://github.com/lingke-net", external: true },

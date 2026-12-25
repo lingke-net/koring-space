@@ -10,7 +10,7 @@ import { Reveal } from "@/components/reveal";
 
 export function Eyebrow({ children }: { children: string }) {
   return (
-    <p className="text-sm font-medium text-[#c15f3c] dark:text-[#e08a63]">{children}</p>
+    <p className="text-sm font-medium text-blue-600 dark:text-blue-400">{children}</p>
   );
 }
 
@@ -35,7 +35,7 @@ export function ParallaxShot({
   const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.97, 1]);
   return (
     <motion.div ref={ref} style={{ y, scale }}>
-      <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-[0_32px_80px_-32px_rgba(60,45,25,0.35)]">
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_24px_64px_-24px_rgba(0,0,0,0.25)]">
         <Image
           src={src}
           alt={alt}
@@ -61,7 +61,7 @@ export function NumberedProps({
     <div className="grid gap-10 md:grid-cols-3 md:gap-8">
       {items.map((it, i) => (
         <Reveal key={it.title} delay={i * 0.12}>
-          <p className="font-mono text-sm text-[#c15f3c] dark:text-[#e08a63]">
+          <p className="font-mono text-sm text-blue-600 dark:text-blue-400">
             {String(i + 1).padStart(2, "0")}
           </p>
           <h3 className="mt-4 font-display text-2xl tracking-tight">{it.title}</h3>
@@ -102,7 +102,7 @@ export function FeatureRow({
         <ul className="mt-6 space-y-3">
           {points.map((p) => (
             <li key={p} className="flex gap-3 text-[15px] leading-relaxed">
-              <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-[#c15f3c] dark:bg-[#e08a63]" />
+              <span className="mt-[9px] size-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-400" />
               <span className="text-muted-foreground">{p}</span>
             </li>
           ))}
@@ -130,7 +130,7 @@ export function DarkCta({
 }) {
   return (
     <Reveal>
-      <div className="rounded-[2rem] bg-foreground px-7 py-14 text-center text-background md:px-14 md:py-20">
+      <div className="rounded-2xl bg-foreground px-7 py-14 text-center text-background md:px-14 md:py-20">
         <h2 className="mx-auto max-w-2xl font-display text-3xl leading-snug tracking-tight md:text-5xl md:leading-[1.15]">
           {title}
         </h2>

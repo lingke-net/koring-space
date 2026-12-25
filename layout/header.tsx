@@ -1,35 +1,150 @@
 "use client";
 
 /**
- * Claude 式顶栏：静止时融入纸面，滚动后毛玻璃 + 细边框浮起。
- * 左 logo、中链接、右账户按钮与主题切换；移动端折叠为展开面板。
+ * Anthropic 式顶栏：左 logo、中类别（产品 / 策略 / 关于）展开菜单、
+ * 右端「试试 Launcher」按钮。桌面 hover 或点击类别展开大面板，
+ * 移动端折叠为分类手风琴。静止融入纸面，滚动后毛玻璃浮起。
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { EASE } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
-const links = [
-  { label: "Koring Launcher", href: "/launcher" },
-  { label: "下载中心", href: "/launcher/download" },
-  { label: "Sanshe Play", href: "https://docs.play.lenjing.work", external: true },
-  { label: "社区", href: "https://community.koring.space/", external: true },
-  { label: "GitHub", href: "https://github.com/lingke-net", external: true },
+type NavLink = { label: string; desc: string; href: string; external?: boolean };
+type Category = { label: string; intro: string; links: NavLink[] };
+
+const categories: Category[] = [
+  {
+    label: "产品",
+    intro: "为玩家与创作者构建的工具与平台。",
+    links: [
+      { label: "Koring Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
+      { label: "下载中心", desc: "Windows、macOS 与 Linux", href: "/launcher/download" },
+      { label: "为玩家", desc: "我们围绕玩家做了什么", href: "/for-players" },
+      { label: "为创作者", desc: "我们围绕创作者做了什么", href: "/for-creators" },
+      { label: "Sanshe Play", desc: "Minecraft 综合性一体化设施平台", href: "https://docs.play.lenjing.work", external: true },
+    ],
+  },
+  {
+    label: "策略",
+    intro: "降低门槛，支持创作，与社区共建。",
+    links: [
+      { label: "玩家省心", desc: "把繁琐留给工具，把简单留给玩家", href: "/for-players" },
+      { label: "创作者被看见", desc: "出处明确，支持有着落", href: "/for-creators" },
+      { label: "MCDA", desc: "Minecraft 中国开发者联盟名录", href: "https://www.mcda.cn", external: true },
+      { label: "社区", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
+      { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
+    ],
+  },
+  {
+    label: "关于",
+    intro: "Koring Team 与我们维护的项目。",
+    links: [
+      { label: "关于我们", desc: "我们是谁，在做什么", href: "/about" },
+      { label: "项目", desc: "工具、平台与创作者支持", href: "/#projects" },
+      { label: "新闻", desc: "团队与产品的最新动态", href: "/news" },
+      { label: "Koring 账户", desc: "登录与账号管理", href: "https://account.koring.space", external: true },
+      { label: "GitHub", desc: "开源代码与协作", href: "https://github.com/lingke-net", external: true },
+      { label: "联系", desc: "hi@lenjing.email", href: "mailto:hi@lenjing.email" },
+    ],
+  },
 ];
+
+function NavItem({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
+  const inner = (
+    <>
+      <span className="flex items-center gap-1.5 font-display text-base font-medium tracking-tight">
+        {link.label}
+        {link.external && (
+          <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+        )}
+      </span>
+      <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
+        {link.desc}
+      </span>
+    </>
+  );
+  const cls = "group block rounded-xl px-4 py-3 transition-colors hover:bg-secondary";
+  return link.external || link.href.startsWith("mailto:") ? (
+    <a
+      href={link.href}
+      {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={cls}
+      onClick={onNavigate}
+    >
+      {inner}
+    </a>
+  ) : (
+    <Link href={link.href} className={cls} onClick={onNavigate}>
+      {inner}
+    </Link>
+  );
+}
+
+function CategoryButton({
+  c,
+  active,
+  setActive,
+}: {
+  c: Category;
+  active: string | null;
+  setActive: (v: string | null) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-expanded={active === c.label}
+      onMouseEnter={() => setActive(c.label)}
+      onClick={() => setActive(active === c.label ? null : c.label)}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full px-4 py-2 transition-colors",
+        active === c.label
+          ? "bg-secondary text-foreground"
+          : "text-muted-foreground hover:text-foreground",
+      )}
+    >
+      {c.label}
+      <ChevronDown
+        className={cn(
+          "size-3.5 transition-transform duration-300",
+          active === c.label && "rotate-180",
+        )}
+      />
+    </button>
+  );
+}
 
 function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [morphed, setMorphed] = useState(false);
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const [mobileCat, setMobileCat] = useState<string | null>(null);
   const { theme, setTheme, resolvedTheme } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setMorphed(window.scrollY > 140);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActive(null);
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   const cycleTheme = () => {
@@ -38,53 +153,83 @@ function Header() {
     else setTheme("system");
   };
 
+  const activeCat = categories.find((c) => c.label === active);
+
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
-        scrolled || open
+        scrolled || open || active
           ? "border-b border-border/70 bg-background/80 backdrop-blur-xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent",
       )}
+      onMouseLeave={() => setActive(null)}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="font-display text-xl tracking-tight" onClick={() => setOpen(false)}>
-          Koring Team<span className="text-[#366EFA]">.</span>
+      <div className="relative mx-auto h-16 w-full max-w-6xl px-5 sm:px-8">
+        {/* Logo：初始在左；向下滚动后移到中间，字母 o 放大成为标记，
+            其余字母收起淡出。过渡 700ms 长尾缓动，reduceMotion 时直接切换。 */}
+        <Link
+          href="/"
+          aria-label="Koring Team 首页"
+          className={cn(
+            "absolute top-1/2 flex -translate-y-1/2 items-baseline font-display text-xl tracking-tight",
+            reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
+            "left-1/2 -translate-x-1/2",
+          )}
+          onClick={() => {
+            setOpen(false);
+            setActive(null);
+          }}
+        >
+          <span className={cn("overflow-hidden whitespace-nowrap", reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]", morphed ? "max-w-0 opacity-0" : "max-w-8 opacity-100")}>K</span>
+          <svg
+            viewBox="0 0 40 40"
+            aria-hidden="true"
+            className={cn(
+              "inline-block shrink-0 origin-center align-baseline",
+              reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
+              morphed ? "h-9 w-9 translate-y-[2px] self-center" : "mx-[0.03em] h-[0.52em] w-[0.52em] translate-y-[0.015em]",
+            )}
+          >
+            <circle cx="20" cy="20" r="15" fill="none" stroke={morphed ? "#366EFA" : "currentColor"} strokeWidth={morphed ? 8 : 9} className={reduceMotion ? "" : "transition-all duration-700"} />
+          </svg>
+          <span className={cn("overflow-hidden whitespace-nowrap", reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]", morphed ? "max-w-0 opacity-0" : "max-w-40 opacity-100")}>
+            ring Team<span className="text-[#366EFA]">.</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm md:flex" aria-label="主导航">
-          {links.map((l) =>
-            l.external ? (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-slide text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ) : (
-              <Link
-                key={l.label}
-                href={l.href}
-                className="link-slide text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </Link>
-            ),
+        {/* 左侧菜单（滚动形态）：产品 / 策略 */}
+        <nav
+          aria-label="主导航左"
+          className={cn(
+            "absolute left-5 top-1/2 hidden -translate-y-1/2 items-center gap-2 text-sm sm:left-8 md:flex",
+            reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
+            "translate-x-0 opacity-100",
           )}
+        >
+          {categories.map((c) => (
+            <CategoryButton key={c.label} c={c} active={active} setActive={setActive} />
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        {/* 右侧：滚动形态的「关于」+ 双按钮 + 主题/移动菜单 */}
+        <div className="absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-2 sm:right-8">
           <a
             href="https://account.koring.space"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full bg-foreground px-4 py-2 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:inline-flex"
+            className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors duration-300 hover:border-foreground/30 lg:inline-flex"
+            onClick={() => setActive(null)}
           >
-            Koring 账户
+            注册 Account
           </a>
+          <Link
+            href="/launcher/download"
+            className="hidden rounded-full bg-foreground px-4 py-2 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:inline-flex"
+            onClick={() => setActive(null)}
+          >
+            试试 Launcher
+          </Link>
           <button
             type="button"
             onClick={cycleTheme}
@@ -106,6 +251,42 @@ function Header() {
         </div>
       </div>
 
+      {/* 桌面展开菜单 */}
+      <AnimatePresence>
+        {activeCat && (
+          <motion.div
+            key={activeCat.label}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className="hidden overflow-hidden md:block"
+          >
+            <div className="mx-auto grid w-full max-w-6xl grid-cols-12 gap-10 px-5 pb-10 pt-4 sm:px-8">
+              <div className="col-span-4">
+                <p className="font-display text-2xl tracking-tight">{activeCat.label}</p>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                  {activeCat.intro}
+                </p>
+              </div>
+              <div className="col-span-8 grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-3">
+                {activeCat.links.map((l, i) => (
+                  <motion.div
+                    key={l.label}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: 0.04 + i * 0.04, ease: EASE }}
+                  >
+                    <NavItem link={l} onNavigate={() => setActive(null)} />
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 移动端分类手风琴 */}
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -113,48 +294,61 @@ function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="overflow-hidden md:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto md:hidden"
             aria-label="移动端导航"
           >
             <div className="space-y-1 px-5 pb-5">
-              {links.map((l, i) => (
-                <motion.div
-                  key={l.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.05 + i * 0.05, ease: EASE }}
-                >
-                  {l.external ? (
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-xl px-3 py-3 font-display text-lg hover:bg-secondary"
-                      onClick={() => setOpen(false)}
-                    >
-                      {l.label}
-                      <ArrowUpRight className="size-4 text-muted-foreground" />
-                    </a>
-                  ) : (
-                    <Link
-                      href={l.href}
-                      className="flex items-center justify-between rounded-xl px-3 py-3 font-display text-lg hover:bg-secondary"
-                      onClick={() => setOpen(false)}
-                    >
-                      {l.label}
-                      <ArrowUpRight className="size-4 text-muted-foreground" />
-                    </Link>
-                  )}
-                </motion.div>
+              {categories.map((c) => (
+                <div key={c.label} className="border-b border-border/60 last:border-b-0">
+                  <button
+                    type="button"
+                    aria-expanded={mobileCat === c.label}
+                    onClick={() => setMobileCat(mobileCat === c.label ? null : c.label)}
+                    className="flex w-full items-center justify-between px-3 py-3.5 font-display text-lg"
+                  >
+                    {c.label}
+                    <ChevronDown
+                      className={cn(
+                        "size-4 text-muted-foreground transition-transform duration-300",
+                        mobileCat === c.label && "rotate-180",
+                      )}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {mobileCat === c.label && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.4, ease: EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-3">
+                          {c.links.map((l) => (
+                            <NavItem key={l.label} link={l} onNavigate={() => setOpen(false)} />
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               ))}
               <a
                 href="https://account.koring.space"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm text-background"
+                className="mt-3 flex items-center justify-center rounded-full border border-border bg-card px-4 py-3 text-sm"
+                onClick={() => setOpen(false)}
               >
-                Koring 账户
+                注册 Account
               </a>
+              <Link
+                href="/launcher/download"
+                className="mt-2 flex items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm text-background"
+                onClick={() => setOpen(false)}
+              >
+                试试 Launcher
+              </Link>
             </div>
           </motion.nav>
         )}

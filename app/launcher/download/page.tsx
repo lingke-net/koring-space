@@ -211,22 +211,25 @@ export default function DownloadPage() {
 
   return (
     <div className="pb-24">
-      {/* Hero */}
-      <section className="flex flex-col items-center pt-14 md:pt-20 pb-12 text-center">
-        <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          下载中心 — Download
-        </p>
-        <h1 className="mt-8 text-4xl md:text-6xl font-bold tracking-tight">
-          下载 Koring Launcher
-        </h1>
-        <p className="mt-6 max-w-lg text-base md:text-lg leading-relaxed text-muted-foreground">
-          版本信息与自动更新机制同源（latest.yml），下载安装包即可开始使用。
-        </p>
-        {isGithub && (
-          <p className="mt-4 font-mono text-xs text-muted-foreground">
-            版本信息由 GitHub Releases 自动识别
+      {/* Hero：非对称编排，与全站一致 */}
+      <section className="grid gap-10 pb-16 pt-16 md:grid-cols-12 md:pt-24">
+        <div className="md:col-span-7">
+          <p className="text-sm font-medium text-[#366EFA]">下载中心</p>
+          <h1 className="mt-5 font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.12] tracking-tight">
+            下载 Koring Launcher
+          </h1>
+        </div>
+        <div className="flex flex-col justify-end md:col-span-5">
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
+            Windows、macOS 与 Linux。版本信息与自动更新同源，
+            下载安装包即可开始使用。
           </p>
-        )}
+          {isGithub && (
+            <p className="mt-4 font-mono text-xs text-muted-foreground">
+              版本信息由 GitHub Releases 自动识别
+            </p>
+          )}
+        </div>
       </section>
 
       {/* 版本与下载 */}
