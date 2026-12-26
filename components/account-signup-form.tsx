@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import GradientASCII from "@/components/gradient-ascii";
+import TechText from "@/components/tech-text";
 
 const ACCOUNT_SIGNUP_URL = "https://account.koring.space/auth/sign-up";
 const ACCOUNT_LOGIN_URL = "https://account.koring.space/auth/login";
@@ -116,8 +117,9 @@ export function AccountSignupForm() {
           }
         `}</style>
 
-        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
-        {/* 居左窄栏 */}
+        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[380px_minmax(0,1fr)]">
+        {/* 左：居左窄栏表单 */}
+        <div>
         <section className="w-full max-w-[380px] text-left">
           <div
             key={step}
@@ -236,6 +238,71 @@ export function AccountSignupForm() {
         <p {...rise(550)} className="signup-rise mt-16 text-xs text-white/70">
           Koring Account · Koring Team
         </p>
+        </div>
+
+        {/* 右：首页 hero 文字，TechText 渲染（移动端隐藏不挤表单） */}
+        <div className="relative hidden text-white lg:block" aria-hidden={false}>
+          <div className="relative h-[150px] w-full">
+            <TechText
+              text="为玩家与创作者"
+              fontWeight={400}
+              fontSize={96}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={6}
+              intro="metrics"
+              introDuration={2.8}
+              clickKick
+              guides
+              fontFamily="'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+              letterSpacing={-0.03}
+              accentColor="#a5d8ff"
+              reach={200}
+              softness={0.7}
+              lineStyle="solid"
+              strokeWidth={1.25}
+              speed={1}
+              bounce={0.75}
+              selection
+              labels
+              color="#ffffff"
+              align="left"
+              draggable
+              sweep
+            />
+          </div>
+          <div className="relative h-[150px] w-full">
+            <TechText
+              text="构建可靠的工具。"
+              fontWeight={400}
+              fontSize={96}
+              reveal="letter"
+              dashLength={4}
+              dashGap={2}
+              specks={6}
+              intro="metrics"
+              introDuration={2.8}
+              clickKick
+              guides
+              fontFamily="'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+              letterSpacing={-0.03}
+              accentColor="#a5d8ff"
+              reach={200}
+              softness={0.7}
+              lineStyle="solid"
+              strokeWidth={1.25}
+              speed={1}
+              bounce={0.75}
+              selection
+              labels
+              color="#ffffff"
+              align="left"
+              draggable
+              sweep
+            />
+          </div>
+        </div>
         </div>
       </div>
     </div>
