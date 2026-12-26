@@ -23,6 +23,7 @@ const categories: Category[] = [
     links: [
       { label: "Koring Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
       { label: "下载中心", desc: "Windows、macOS 与 Linux", href: "/launcher/download" },
+      { label: "注册账户", desc: "创建 Koring Account", href: "/account-signup" },
       { label: "为玩家", desc: "我们围绕玩家做了什么", href: "/for-players" },
       { label: "为创作者", desc: "我们围绕创作者做了什么", href: "/for-creators" },
       { label: "Sanshe Play", desc: "Minecraft 综合性一体化设施平台", href: "https://docs.play.lenjing.work", external: true },

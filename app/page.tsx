@@ -12,7 +12,7 @@ import { DarkCta, Eyebrow } from "@/components/showcase";
  * 产品细节在 /launcher，首页不展开。信息来自本站原有内容，不编造。
  */
 // TODO(测试素材): 用户提供的 claude webm 测试链接填这里，上线前必须替换为自有素材。
-const BANNER_VIDEO_SRC = "";
+const BANNER_VIDEO_SRC = "https://assets.claude.com/2176f442516016ae70236d426c544a7d99f46931.webm";
 
 const projects = [
   {
