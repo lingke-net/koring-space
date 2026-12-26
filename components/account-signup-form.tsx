@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { GridDistortion } from "@/components/grid-distortion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -16,6 +15,11 @@ const INPUT_CLASS =
 const BUTTON_CLASS =
   "h-auto w-full rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform duration-300 hover:scale-[1.03] hover:bg-foreground active:scale-[0.98]";
 
+/**
+ * 编排参考 Claude 登录页：居中窄栏、大标题居中、表单居中、大量留白、
+ * 细分隔线、底部小字链接。颜色与字体保持全站中性白灰 + 方圆体。
+ * 无背景图；背景只有极淡的网格线缓慢漂移（减动效时静止）。
+ */
 export function AccountSignupForm() {
   const [step, setStep] = useState<1 | 2>(1);
   const [email, setEmail] = useState("");
@@ -50,25 +54,43 @@ export function AccountSignupForm() {
 
   return (
     <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2">
-      {/* 全屏 Grid Distortion 动画背景 */}
-      <div className="relative flex min-h-[calc(100svh-64px)] items-center justify-center overflow-hidden px-5 py-14">
-        <GridDistortion
-          imageSrc="/screenshots/launcher-home.png"
-          className="absolute inset-0 h-full w-full"
+      <div className="relative flex min-h-[calc(100svh-64px)] flex-col items-center justify-center overflow-hidden px-5 py-20">
+        {/* 无图背景：极淡网格线缓慢漂移 */}
+        <div
+          aria-hidden
+          className="signup-grid-bg pointer-events-none absolute inset-0"
         />
-        <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px]" />
+        <style>{`
+          .signup-grid-bg {
+            background-image:
+              linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+              linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, black 30%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, black 30%, transparent 75%);
+            animation: signup-grid-drift 24s linear infinite;
+          }
+          @keyframes signup-grid-drift {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 72px 72px, 72px 72px; }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .signup-grid-bg { animation: none; }
+          }
+        `}</style>
 
-        {/* 居中表单 */}
-        <section className="relative w-full max-w-sm rounded-2xl border border-border bg-card/90 p-8 shadow-sm backdrop-blur">
+        {/* 居中窄栏 */}
+        <section className="relative w-full max-w-[380px] text-center">
           {step === 1 ? (
             <>
-              <h1 className="text-center font-display text-4xl font-semibold tracking-tight">
+              <h1 className="font-display text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight">
                 Hello, Welcome!
               </h1>
-              <p className="mt-3 text-center text-[15px] text-muted-foreground">
+              <p className="mt-4 text-[15px] text-muted-foreground">
                 输入您的邮箱以继续
               </p>
-              <form onSubmit={submitEmail} className="mt-8 space-y-3" noValidate>
+
+              <form onSubmit={submitEmail} className="mt-10 space-y-3" noValidate>
                 <label htmlFor="signup-email" className="sr-only">
                   邮箱
                 </label>
@@ -86,13 +108,18 @@ export function AccountSignupForm() {
                   }}
                   className={INPUT_CLASS}
                 />
-                {error ? <p className="text-xs text-destructive">{error}</p> : null}
+                {error ? (
+                  <p className="text-left text-xs text-destructive">{error}</p>
+                ) : null}
                 <Button type="submit" className={BUTTON_CLASS}>
                   注册
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </form>
-              <p className="mt-6 text-center text-sm text-muted-foreground">
+
+              <div className="my-8 h-px bg-border" aria-hidden />
+
+              <p className="text-sm text-muted-foreground">
                 已有帐户？
                 <Link
                   href={ACCOUNT_LOGIN_URL}
@@ -104,21 +131,14 @@ export function AccountSignupForm() {
             </>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={() => {
-                  setStep(1);
-                  setError(null);
-                }}
-                className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                {email.trim()}
-              </button>
-              <h1 className="text-center font-display text-4xl font-semibold tracking-tight">
+              <h1 className="font-display text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight">
                 设置一个昵称
               </h1>
-              <form onSubmit={submitNickname} className="mt-8 space-y-3" noValidate>
+              <p className="mt-4 text-[15px] text-muted-foreground">
+                这是你在 Koring 对外显示的名字
+              </p>
+
+              <form onSubmit={submitNickname} className="mt-10 space-y-3" noValidate>
                 <label htmlFor="signup-nickname" className="sr-only">
                   昵称
                 </label>
@@ -137,15 +157,36 @@ export function AccountSignupForm() {
                   }}
                   className={INPUT_CLASS}
                 />
-                {error ? <p className="text-xs text-destructive">{error}</p> : null}
+                {error ? (
+                  <p className="text-left text-xs text-destructive">{error}</p>
+                ) : null}
                 <Button type="submit" className={BUTTON_CLASS}>
                   完成
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </form>
+
+              <div className="my-8 h-px bg-border" aria-hidden />
+
+              <button
+                type="button"
+                onClick={() => {
+                  setStep(1);
+                  setError(null);
+                }}
+                className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                {email.trim()}
+              </button>
             </>
           )}
         </section>
+
+        {/* 底部小字 */}
+        <p className="relative mt-16 text-xs text-muted-foreground">
+          Koring Account · Koring Team
+        </p>
       </div>
     </div>
   );
