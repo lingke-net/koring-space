@@ -56,7 +56,7 @@ const categories: Category[] = [
       {
         title: "原则",
         links: [
-          { label: "我们的责任与做事原则", desc: "对谁负责，按什么原则做事", href: "/principles" },
+          { label: "责任与原则", desc: "对谁负责，按什么原则做事", href: "/principles" },
         ],
       },
       {

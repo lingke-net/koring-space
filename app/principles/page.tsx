@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
-  title: "我们的责任与做事原则 — Koring Team",
+  title: "责任与原则 — Koring Team",
   description: "Koring Team 对玩家、创作者与社区承担的责任，以及我们做事的原则。",
 };
 
@@ -10,7 +10,7 @@ export default function PrinciplesPage() {
   return (
     <LegalPage
       eyebrow="守则"
-      title="我们的责任与做事原则"
+      title="责任与原则"
       intro="Koring Team 为玩家与创作者构建工具。这页写下我们对谁负责、按什么原则做事——不是口号，而是我们做取舍时的依据。"
       sections={[
         { title: "对玩家负责", body: [
