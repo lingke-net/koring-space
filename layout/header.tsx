@@ -215,15 +215,13 @@ function Header() {
 
         {/* 右侧：滚动形态的「关于」+ 双按钮 + 主题/移动菜单 */}
         <div className="absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-2 sm:right-8">
-          <a
-            href="https://account.koring.space"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/account-signup"
             className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors duration-300 hover:border-foreground/30 lg:inline-flex"
             onClick={() => setActive(null)}
           >
             注册 Account
-          </a>
+          </Link>
           <Link
             href="/launcher/download"
             className="hidden rounded-full bg-foreground px-4 py-2 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:inline-flex"
@@ -334,15 +332,13 @@ function Header() {
                   </AnimatePresence>
                 </div>
               ))}
-              <a
-                href="https://account.koring.space"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/account-signup"
                 className="mt-3 flex items-center justify-center rounded-full border border-border bg-card px-4 py-3 text-sm"
                 onClick={() => setOpen(false)}
               >
                 注册 Account
-              </a>
+              </Link>
               <Link
                 href="/launcher/download"
                 className="mt-2 flex items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm text-background"
