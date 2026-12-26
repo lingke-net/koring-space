@@ -16,8 +16,8 @@ const BUTTON_CLASS =
   "h-auto w-full rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform duration-300 hover:scale-[1.03] hover:bg-foreground active:scale-[0.98]";
 
 /**
- * 编排参考 Claude 登录页：居中窄栏、大标题居中、表单居中、大量留白、
- * 细分隔线、底部小字链接。颜色与字体保持全站中性白灰 + 方圆体。
+ * 排版：窄栏居左、标题/标签/输入/按钮全部左对齐、
+ * 标签在输入框上方、细分隔线、底部小字链接。颜色与字体保持全站中性白灰 + 方圆体。
  * 无背景图；背景只有极淡的网格线缓慢漂移（减动效时静止）。
  */
 export function AccountSignupForm() {
@@ -54,7 +54,7 @@ export function AccountSignupForm() {
 
   return (
     <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2">
-      <div className="relative flex min-h-[calc(100svh-64px)] flex-col items-center justify-center overflow-hidden px-5 py-20">
+      <div className="relative flex min-h-[calc(100svh-64px)] flex-col justify-center overflow-hidden py-20">
         {/* 无图背景：极淡网格线缓慢漂移 */}
         <div
           aria-hidden
@@ -66,8 +66,8 @@ export function AccountSignupForm() {
               linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
               linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
             background-size: 72px 72px;
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, black 30%, transparent 75%);
-            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 42%, black 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 70% 60% at 28% 42%, black 30%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 28% 42%, black 30%, transparent 75%);
             animation: signup-grid-drift 24s linear infinite;
           }
           @keyframes signup-grid-drift {
@@ -79,11 +79,12 @@ export function AccountSignupForm() {
           }
         `}</style>
 
-        {/* 居中窄栏 */}
-        <section className="relative w-full max-w-[380px] text-center">
+        <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+        {/* 居左窄栏 */}
+        <section className="w-full max-w-[380px] text-left">
           {step === 1 ? (
             <>
-              <h1 className="font-display text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight">
+              <h1 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-semibold leading-[1.08] tracking-tight">
                 Hello, Welcome!
               </h1>
               <p className="mt-4 text-[15px] text-muted-foreground">
@@ -91,8 +92,8 @@ export function AccountSignupForm() {
               </p>
 
               <form onSubmit={submitEmail} className="mt-10 space-y-3" noValidate>
-                <label htmlFor="signup-email" className="sr-only">
-                  邮箱
+                <label htmlFor="signup-email" className="block text-sm font-medium">
+                  邮箱地址
                 </label>
                 <Input
                   id="signup-email"
@@ -131,7 +132,7 @@ export function AccountSignupForm() {
             </>
           ) : (
             <>
-              <h1 className="font-display text-[clamp(2.5rem,6vw,3.5rem)] font-semibold leading-[1.08] tracking-tight">
+              <h1 className="font-display text-[clamp(1.75rem,4vw,2.25rem)] font-semibold leading-[1.08] tracking-tight">
                 设置一个昵称
               </h1>
               <p className="mt-4 text-[15px] text-muted-foreground">
@@ -139,7 +140,7 @@ export function AccountSignupForm() {
               </p>
 
               <form onSubmit={submitNickname} className="mt-10 space-y-3" noValidate>
-                <label htmlFor="signup-nickname" className="sr-only">
+                <label htmlFor="signup-nickname" className="block text-sm font-medium">
                   昵称
                 </label>
                 <Input
@@ -184,9 +185,10 @@ export function AccountSignupForm() {
         </section>
 
         {/* 底部小字 */}
-        <p className="relative mt-16 text-xs text-muted-foreground">
+        <p className="mt-16 text-xs text-muted-foreground">
           Koring Account · Koring Team
         </p>
+        </div>
       </div>
     </div>
   );
