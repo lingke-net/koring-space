@@ -111,7 +111,7 @@ const categories: Category[] = [
 function NavItem({ link, onNavigate, apple }: { link: NavLink; onNavigate: () => void; apple?: boolean }) {
   const inner = (
     <>
-      <span className={apple ? "flex items-center gap-2 font-display text-[34px] font-semibold leading-[1.15] tracking-tight transition-transform duration-300 group-hover:translate-x-1" : "flex items-center gap-1.5 font-display text-base font-medium tracking-tight"}>
+      <span className={apple ? "flex items-center gap-2 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[1.08] tracking-tight transition-transform duration-300 group-hover:translate-x-1" : "flex items-center gap-1.5 font-display text-base font-medium tracking-tight"}>
         {link.label}
         {link.external && (
           <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />

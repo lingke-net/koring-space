@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
+import { ProjectCardGrid } from "@/components/project-card";
 
 export const metadata: Metadata = {
   title: "项目 — Koring Team",
@@ -117,55 +118,6 @@ const groups: { title: string; intro: string; projects: Project[] }[] = [
   },
 ];
 
-function ProjectRow({ p, index }: { p: Project; index: number }) {
-  const inner = (
-    <div className="grid items-baseline gap-x-8 gap-y-3 px-2 py-8 transition-colors duration-500 group-hover:bg-muted/50 sm:px-4 md:grid-cols-12 md:py-10">
-      <div className="flex items-baseline gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:col-span-2 md:flex-col md:gap-2">
-        <span>{String(index + 1).padStart(2, "0")}</span>
-        <span>{p.category}</span>
-      </div>
-      <div className="md:col-span-6">
-        <h3 className="font-display text-[clamp(1.7rem,3.4vw,2.6rem)] font-semibold leading-tight tracking-tight transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5">
-          {p.name}
-        </h3>
-        <p className="mt-1.5 text-sm text-muted-foreground">{p.label}</p>
-      </div>
-      <p className="max-w-md text-sm leading-relaxed text-muted-foreground md:col-span-3">
-        {p.desc}
-      </p>
-      <div className="md:col-span-1 md:justify-self-end">
-        {p.cta ? (
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium">
-            {p.cta}
-            <ArrowUpRight className="size-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-        ) : (
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
-            Koring Team
-          </span>
-        )}
-      </div>
-    </div>
-  );
-  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const cls = "group block scroll-mt-24 border-t border-border/70 last:border-b";
-  if (p.href.startsWith("/")) {
-    return (
-      <Link id={slug} href={p.href} className={cls}>
-        {inner}
-      </Link>
-    );
-  }
-  if (p.href) {
-    return (
-      <a id={slug} href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>
-        {inner}
-      </a>
-    );
-  }
-  return <div id={slug} className={cls}>{inner}</div>;
-}
-
 export default function ProjectsPage() {
   let counter = 0;
   return (
@@ -214,13 +166,12 @@ export default function ProjectsPage() {
               <p className="text-sm text-muted-foreground">{g.intro}</p>
             </div>
           </Reveal>
-          <div className="mt-8">
-            {g.projects.map((p) => (
-              <Reveal key={p.name} delay={Math.min((counter % 5) * 0.06, 0.3)}>
-                <ProjectRow p={p} index={counter++} />
-              </Reveal>
-            ))}
-          </div>
+          <ProjectCardGrid
+            className="mt-8"
+            startIndex={counter}
+            items={g.projects.map((p) => ({ ...p, id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }))}
+          />
+          <span className="hidden">{(counter += g.projects.length)}</span>
         </section>
       ))}
 

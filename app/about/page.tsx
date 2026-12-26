@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
+import { ProjectCardGrid } from "@/components/project-card";
 import { AbstractArt } from "@/components/abstract-art";
 
 export const metadata: Metadata = {
@@ -142,7 +143,7 @@ export default function AboutPage() {
             <Rise delay={0.78}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href="#projects"
+                  href="/projects"
                   className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
                 >
                   查看我们的项目
@@ -200,54 +201,8 @@ export default function AboutPage() {
             </p>
           </div>
         </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => {
-            const inner = (
-              <>
-                <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span>{p.category}</span>
-                </div>
-                <h3 className="mt-10 font-display text-xl font-semibold tracking-tight">
-                  {p.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {p.desc}
-                </p>
-                {p.cta && (
-                  <p className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium">
-                    {p.cta}
-                    <ArrowUpRight className="size-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </p>
-                )}
-              </>
-            );
-            const cardClass =
-              "group block h-full rounded-xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25";
-            return (
-              <Reveal key={p.name} delay={Math.min(i * 0.08, 0.4)}>
-                {p.href.startsWith("/") ? (
-                  <Link href={p.href} className={cardClass}>
-                    {inner}
-                  </Link>
-                ) : p.href ? (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cardClass}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <div className={cardClass}>{inner}</div>
-                )}
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
+        <ProjectCardGrid items={projects} className="mt-12" />
+        </section>
 
       {/* ===== 宣言 + 索引（与首页同构） ===== */}
       <section className="border-t border-border/70 py-20 md:py-28">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow, ParallaxShot } from "@/components/showcase";
+import { ProjectCardGrid } from "@/components/project-card";
 
 export const metadata: Metadata = {
   title: "为玩家 — Koring Team",
@@ -202,32 +203,7 @@ export default function ForPlayersPage() {
             </p>
           </div>
         </Reveal>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {efforts.map((p, i) => (
-            <Reveal key={p.name} delay={Math.min(i * 0.08, 0.4)}>
-              <Link
-                href={p.href}
-                className="group block h-full rounded-xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25"
-              >
-                <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span>{p.category}</span>
-                </div>
-                <h3 className="mt-10 font-display text-xl font-semibold tracking-tight">
-                  {p.name}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">{p.label}</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {p.desc}
-                </p>
-                <p className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium">
-                  {p.cta}
-                  <ArrowUpRight className="size-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <ProjectCardGrid items={efforts} className="mt-12" />
         <div className="mx-auto mt-20 grid max-w-5xl gap-10 md:grid-cols-2">
           <ParallaxShot
             src="/screenshots/launcher-instances.png"

@@ -18,6 +18,7 @@ import {
   NumberedProps,
   ParallaxShot,
 } from "@/components/showcase";
+import { ProjectCardGrid } from "@/components/project-card";
 
 /**
  * Koring Launcher 产品页 —— 按 claude.com 产品页编排重写：
@@ -219,17 +220,7 @@ export default function LauncherPage() {
             完整的功能集
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {gridFeatures.map((f, i) => (
-            <Reveal key={f.title} delay={(i % 3) * 0.12}>
-              <article className="group h-full rounded-2xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25">
-                <f.icon className="size-6 text-blue-600 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 dark:text-blue-400" />
-                <h3 className="mt-5 font-display text-xl">{f.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <ProjectCardGrid className="mt-14" items={gridFeatures.map((f) => ({ name: f.title, category: "功能", desc: f.desc }))} />
       </section>
 
       {/* ===== 下载平台 ===== */}
@@ -240,23 +231,7 @@ export default function LauncherPage() {
             选择你的平台
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {platforms.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.12}>
-              <Link
-                href="/launcher/download"
-                className="group block h-full rounded-2xl border border-border/70 bg-card p-7 transition-[transform,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-foreground/25"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-2xl tracking-tight">{p.name}</h3>
-                  <Download className="size-5 shrink-0 text-muted-foreground transition-all duration-500 group-hover:translate-y-0.5 group-hover:text-foreground" />
-                </div>
-                <p className="mt-2 text-sm font-medium">{p.pkg}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.note}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <ProjectCardGrid className="mt-12" items={platforms.map((p) => ({ name: p.name, label: p.pkg, category: "下载", desc: p.note, href: "/launcher/download", cta: "前往下载" }))} />
         <Reveal delay={0.2}>
           <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">
 配置、账号与崩溃日志保存在用户数据目录，不随安装目录变动，升级与重装均会保留。
@@ -272,9 +247,9 @@ export default function LauncherPage() {
             功能总览
           </h2>
         </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border/70 bg-border/70 md:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-2xl border border-border/70 bg-card p-7">
+            <div className="h-full bg-card p-8 transition-colors duration-500 hover:bg-muted/60">
               <h3 className="font-display text-xl">核心功能</h3>
               <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {[
@@ -294,7 +269,7 @@ export default function LauncherPage() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <div className="h-full rounded-2xl border border-border/70 bg-card p-7">
+            <div className="h-full bg-card p-8 transition-colors duration-500 hover:bg-muted/60">
               <h3 className="font-display text-xl">平台与账号</h3>
               <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {[

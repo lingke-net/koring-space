@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
+import { ProjectCardGrid } from "@/components/project-card";
 
 /**
  * Koring Team 首页 —— 只介绍组织与项目，编排参考 anthropic.com：
@@ -147,7 +148,7 @@ export default function HomePage() {
             <Rise delay={0.78}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href="#projects"
+                  href="/projects"
                   className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
                 >
                   查看我们的项目
@@ -222,59 +223,7 @@ export default function HomePage() {
             </p>
           </div>
         </Reveal>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border/70 bg-border/70 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => {
-            const featured = i === 0;
-            const inner = (
-              <div className="flex h-full flex-col">
-                <div className={`flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] ${featured ? "text-neutral-400" : "text-muted-foreground"}`}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span>{p.category}</span>
-                </div>
-                <h3 className={`mt-14 font-display font-semibold leading-snug tracking-tight ${featured ? "text-3xl" : "text-[1.35rem]"}`}>
-                  {p.name}
-                </h3>
-                <p className={`mt-1.5 text-sm ${featured ? "text-neutral-400" : "text-muted-foreground"}`}>{p.label}</p>
-                <p className={`mt-4 max-w-md text-sm leading-relaxed ${featured ? "text-neutral-300" : "text-muted-foreground"}`}>
-                  {p.desc}
-                </p>
-                <div className="mt-auto pt-10">
-                  {p.cta ? (
-                    <span className="inline-flex items-center gap-1.5 text-sm font-medium">
-                      {p.cta}
-                      <ArrowUpRight className="size-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  ) : (
-                    <span className={`font-mono text-[11px] uppercase tracking-[0.14em] ${featured ? "text-neutral-500" : "text-muted-foreground/70"}`}>Koring Team</span>
-                  )}
-                </div>
-              </div>
-            );
-            const cardClass = featured
-              ? "group block h-full bg-neutral-950 p-8 text-neutral-50 transition-colors duration-500 hover:bg-neutral-900 sm:col-span-2 lg:col-span-2"
-              : "group block h-full bg-card p-8 transition-colors duration-500 hover:bg-muted/60";
-            return (
-              <Reveal key={p.name} delay={Math.min(i * 0.08, 0.4)} className={featured ? "sm:col-span-2 lg:col-span-2" : i === projects.length - 1 ? "sm:col-span-2 lg:col-span-3" : undefined}>
-                {p.href.startsWith("/") ? (
-                  <Link href={p.href} className={cardClass}>
-                    {inner}
-                  </Link>
-                ) : p.href ? (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cardClass}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <div className={cardClass}>{inner}</div>
-                )}
-              </Reveal>
-            );
-          })}
-        </div>
+        <ProjectCardGrid items={projects} featuredFirst className="mt-14" />
       </section>
 
       {/* ===== 宣言 + 索引列表 ===== */}
