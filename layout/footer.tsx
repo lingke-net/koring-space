@@ -2,45 +2,115 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE_BUILD_LABEL, SITE_VERSION } from "@/lib/site-build";
 
-const columns = [
+const columns: { title: string; groups: { title?: string; links: { label: string; href: string; external?: boolean }[] }[] }[] = [
   {
     title: "产品",
-    links: [
-      { label: "Koring Launcher", href: "/launcher" },
-      { label: "项目一览", href: "/projects" },
-      { label: "下载中心", href: "/launcher/download" },
-      { label: "Sanshe Play", href: "https://docs.play.lenjing.work", external: true },
-      { label: "MChine Space", href: "https://mchine.space", external: true },
-    ],
-  },
-  {
-    title: "资源",
-    links: [
-      { label: "关于我们", href: "/about" },
-      { label: "为玩家", href: "/for-players" },
-      { label: "为创作者", href: "/for-creators" },
-      { label: "Koring Community", href: "https://community.koring.space/", external: true },
-      { label: "Koring Status", href: "https://status.koring.space", external: true },
-      { label: "GitHub", href: "https://github.com/lingke-net", external: true },
-      { label: "支持", href: "https://support.lingke.ink", external: true },
+    groups: [
+      {
+        title: "桌面工具",
+        links: [
+          { label: "Launcher", href: "/launcher" },
+          { label: "下载中心", href: "/launcher/download" },
+        ],
+      },
+      {
+        title: "账户服务",
+        links: [{ label: "Account", href: "/account-signup" }],
+      },
+      {
+        title: "服务器工具",
+        links: [{ label: "ServerFox", href: "/projects#serverfox" }],
+      },
+      {
+        title: "创作工具",
+        links: [{ label: "SkinEditer", href: "/for-creators" }],
+      },
+      {
+        title: "开发工具",
+        links: [{ label: "Pantoray UI", href: "/projects#koring-pantoray-ui" }],
+      },
+      {
+        title: "平台与支持",
+        links: [
+          { label: "Sanshe Play", href: "https://docs.play.lenjing.work", external: true },
+          { label: "MChine Space", href: "https://mchine.space", external: true },
+          { label: "Foreign Exchange Fund", href: "/projects#koring-foreign-exchange-fund" },
+        ],
+      },
     ],
   },
   {
     title: "守则",
-    links: [
-      { label: "我们的责任与做事原则", href: "/principles" },
-      { label: "隐私条款", href: "/privacy" },
-      { label: "用户协议", href: "/terms" },
-      { label: "BETA 测试协议", href: "/beta-agreement" },
+    groups: [
+      {
+        title: "原则",
+        links: [{ label: "我们的责任与做事原则", href: "/principles" }],
+      },
+      {
+        title: "协议",
+        links: [
+          { label: "用户协议", href: "/terms" },
+          { label: "BETA 测试协议", href: "/beta-agreement" },
+        ],
+      },
+      {
+        title: "隐私",
+        links: [{ label: "隐私条款", href: "/privacy" }],
+      },
+    ],
+  },
+  {
+    title: "我们",
+    groups: [
+      {
+        title: "团队",
+        links: [
+          { label: "关于我们", href: "/about" },
+          { label: "为玩家", href: "/for-players" },
+          { label: "为创作者", href: "/for-creators" },
+        ],
+      },
+      {
+        title: "项目与动态",
+        links: [
+          { label: "项目", href: "/projects" },
+          { label: "新闻", href: "/news" },
+        ],
+      },
+      {
+        title: "社区与联系",
+        links: [
+          { label: "MCDA", href: "https://www.mcda.cn", external: true },
+          { label: "GitHub", href: "https://github.com/lingke-net", external: true },
+          { label: "联系", href: "mailto:hi@lenjing.email" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "支持与社区",
+    groups: [
+      {
+        title: "围绕产品",
+        links: [
+          { label: "服务状态", href: "https://status.koring.space", external: true },
+          { label: "Community", href: "https://community.koring.space/", external: true },
+          { label: "支持", href: "https://support.lingke.ink", external: true },
+        ],
+      },
     ],
   },
   {
     title: "伙伴",
-    links: [
-      { label: "瓴克科技", href: "https://lingke.ink/", external: true },
-      { label: "棱镜视界", href: "https://lenjing.cn/", external: true },
-      { label: "RIVFOX.COM", href: "https://rivfox.com/", external: true },
-      { label: "追梦者", href: "https://dream-pep.cn/", external: true },
+    groups: [
+      {
+        links: [
+          { label: "瓴克科技", href: "https://lingke.ink/", external: true },
+          { label: "棱镜视界", href: "https://lenjing.cn/", external: true },
+          { label: "RIVFOX.COM", href: "https://rivfox.com/", external: true },
+          { label: "追梦者", href: "https://dream-pep.cn/", external: true },
+        ],
+      },
     ],
   },
 ];
@@ -49,7 +119,7 @@ function Footer() {
   return (
     <footer className="border-t border-border/70">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_repeat(5,1fr)] md:grid-cols-3">
           <div>
             <Link href="/" className="font-display text-2xl tracking-tight">
               Koring Team<span className="text-[#366EFA]">.</span>
@@ -85,26 +155,28 @@ function Footer() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h3 className="text-sm font-medium">{col.title}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    {l.external ? (
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-slide hover:text-foreground"
-                      >
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link href={l.href} className="link-slide hover:text-foreground">
-                        {l.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              {col.groups.map((g) => (
+                <div key={g.title ?? col.title} className="mt-4 first:mt-4">
+                  {g.title && (
+                    <h4 className="pb-1.5 text-xs font-medium tracking-widest text-muted-foreground/80">{g.title}</h4>
+                  )}
+                  <ul className="space-y-2.5 text-sm text-muted-foreground">
+                    {g.links.map((l) => (
+                      <li key={l.label}>
+                        {l.external ? (
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-slide hover:text-foreground">
+                            {l.label}
+                          </a>
+                        ) : (
+                          <Link href={l.href} className="link-slide hover:text-foreground">
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </nav>
           ))}
         </div>

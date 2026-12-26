@@ -38,8 +38,8 @@ const efforts = [
     label: "科灵创汇基金",
     category: "支持",
     desc: "100 万 RMB 创造力奖励基金，支持社区创作者，让创作可以持续。",
-    href: "",
-    cta: "",
+    href: "/projects#koring-foreign-exchange-fund",
+    cta: "查看项目",
   },
   {
     name: "让支持有着落",
@@ -54,16 +54,16 @@ const efforts = [
     label: "科灵绘皮 SkinEditer",
     category: "工具",
     desc: "基于 Tauri 的 Minecraft 皮肤编辑器，为角色描一副新面孔。",
-    href: "",
-    cta: "",
+    href: "/projects#koring-skinediter",
+    cta: "查看项目",
   },
   {
     name: "为开发备组件",
     label: "Pantoray UI 界面库",
     category: "开发",
     desc: "基于 Next.js 的 UI 组件库，与启动器和平台同属一个生态。",
-    href: "",
-    cta: "",
+    href: "/projects#koring-pantoray-ui",
+    cta: "查看项目",
   },
 ];
 

@@ -23,21 +23,54 @@ const categories: Category[] = [
     label: "产品",
     intro: "为玩家与创作者构建的工具与平台。",
     variant: "apple",
-    links: [
-      { label: "Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
-      { label: "Account", desc: "创建与管理 Koring Account", href: "/account-signup" },
-      { label: "ServerFox", desc: "服务器工具，见项目一览", href: "/projects" },
-      { label: "SkinEditer", desc: "Minecraft 皮肤编辑器", href: "/for-creators" },
+    links: [],
+    groups: [
+      {
+        title: "为玩家",
+        links: [
+          { label: "Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
+          { label: "Account", desc: "创建与管理 Koring Account", href: "/account-signup" },
+        ],
+      },
+      {
+        title: "为创作者",
+        links: [
+          { label: "SkinEditer", desc: "Minecraft 皮肤编辑器", href: "/for-creators" },
+        ],
+      },
+      {
+        title: "围绕产品",
+        links: [
+          { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
+          { label: "Community", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
+        ],
+      },
     ],
   },
   {
     label: "守则",
     intro: "我们对玩家、创作者与社区的承诺，写在明处。",
-    links: [
-      { label: "我们的责任与做事原则", desc: "对谁负责，按什么原则做事", href: "/principles" },
-      { label: "隐私条款", desc: "个人信息如何收集、使用与保护", href: "/privacy" },
-      { label: "用户协议", desc: "使用 Koring 产品的条款", href: "/terms" },
-      { label: "BETA 测试协议", desc: "参与 Beta 测试的规则", href: "/beta-agreement" },
+    links: [],
+    groups: [
+      {
+        title: "原则",
+        links: [
+          { label: "我们的责任与做事原则", desc: "对谁负责，按什么原则做事", href: "/principles" },
+        ],
+      },
+      {
+        title: "协议",
+        links: [
+          { label: "用户协议", desc: "使用 Koring 产品的条款", href: "/terms" },
+          { label: "BETA 测试协议", desc: "参与 Beta 测试的规则", href: "/beta-agreement" },
+        ],
+      },
+      {
+        title: "隐私",
+        links: [
+          { label: "隐私条款", desc: "个人信息如何收集、使用与保护", href: "/privacy" },
+        ],
+      },
     ],
   },
   {
@@ -315,9 +348,9 @@ function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, delay: 0.04 + gi * 0.06, ease: EASE }}
                     >
-                      <p className="px-4 pb-2 text-xs font-medium tracking-widest text-muted-foreground">{g.title}</p>
+                      <p className={cn("pb-2 text-xs font-medium tracking-widest text-muted-foreground", activeCat.variant === "apple" ? "px-2" : "px-4")}>{g.title}</p>
                       {g.links.map((l) => (
-                        <NavItem key={l.label} link={l} onNavigate={() => setActive(null)} />
+                        <NavItem key={l.label} link={l} apple={activeCat.variant === "apple"} onNavigate={() => setActive(null)} />
                       ))}
                     </motion.div>
                   ))}
@@ -382,9 +415,9 @@ function Header() {
                           {c.groups
                             ? c.groups.map((g) => (
                                 <div key={g.title} className="pt-2 first:pt-0">
-                                  <p className="px-4 pb-1 text-xs font-medium tracking-widest text-muted-foreground">{g.title}</p>
+                                  <p className={cn("pb-1 text-xs font-medium tracking-widest text-muted-foreground", c.variant === "apple" ? "px-2" : "px-4")}>{g.title}</p>
                                   {g.links.map((l) => (
-                                    <NavItem key={l.label} link={l} onNavigate={() => setOpen(false)} />
+                                    <NavItem key={l.label} link={l} apple={c.variant === "apple"} onNavigate={() => setOpen(false)} />
                                   ))}
                                 </div>
                               ))

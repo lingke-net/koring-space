@@ -147,22 +147,23 @@ function ProjectRow({ p, index }: { p: Project; index: number }) {
       </div>
     </div>
   );
-  const cls = "group block border-t border-border/70 last:border-b";
+  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const cls = "group block scroll-mt-24 border-t border-border/70 last:border-b";
   if (p.href.startsWith("/")) {
     return (
-      <Link href={p.href} className={cls}>
+      <Link id={slug} href={p.href} className={cls}>
         {inner}
       </Link>
     );
   }
   if (p.href) {
     return (
-      <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <a id={slug} href={p.href} target="_blank" rel="noopener noreferrer" className={cls}>
         {inner}
       </a>
     );
   }
-  return <div className={cls}>{inner}</div>;
+  return <div id={slug} className={cls}>{inner}</div>;
 }
 
 export default function ProjectsPage() {
