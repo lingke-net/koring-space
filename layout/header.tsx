@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Anthropic 式顶栏：左 logo、中类别（产品 / 守则 / 关于）展开菜单、
+ * Anthropic 式顶栏：左 logo、中类别（产品 / 守则 / 我们）展开菜单、
  * 右端「试试 Launcher」按钮。桌面 hover 或点击类别展开大面板，
  * 移动端折叠为分类手风琴。静止融入纸面，滚动后毛玻璃浮起。
  */
@@ -15,7 +15,8 @@ import { EASE } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
 type NavLink = { label: string; desc: string; href: string; external?: boolean };
-type Category = { label: string; intro: string; links: NavLink[]; variant?: "apple" };
+type NavGroup = { title: string; links: NavLink[] };
+type Category = { label: string; intro: string; links: NavLink[]; groups?: NavGroup[]; variant?: "apple" };
 
 const categories: Category[] = [
   {
@@ -40,19 +41,35 @@ const categories: Category[] = [
     ],
   },
   {
-    label: "关于",
+    label: "我们",
     intro: "Koring Team 与我们维护的项目。",
-    links: [
-      { label: "关于我们", desc: "我们是谁，在做什么", href: "/about" },
-      { label: "为玩家", desc: "我们围绕玩家做了什么", href: "/for-players" },
-      { label: "为创作者", desc: "我们围绕创作者做了什么", href: "/for-creators" },
-      { label: "项目", desc: "工具、平台与创作者支持", href: "/#projects" },
-      { label: "新闻", desc: "团队与产品的最新动态", href: "/news" },
-      { label: "MCDA", desc: "Minecraft 中国开发者联盟名录", href: "https://www.mcda.cn", external: true },
-      { label: "社区", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
-      { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
-      { label: "GitHub", desc: "开源代码与协作", href: "https://github.com/lingke-net", external: true },
-      { label: "联系", desc: "hi@lenjing.email", href: "mailto:hi@lenjing.email" },
+    links: [],
+    groups: [
+      {
+        title: "团队",
+        links: [
+          { label: "关于我们", desc: "我们是谁，在做什么", href: "/about" },
+          { label: "为玩家", desc: "我们围绕玩家做了什么", href: "/for-players" },
+          { label: "为创作者", desc: "我们围绕创作者做了什么", href: "/for-creators" },
+        ],
+      },
+      {
+        title: "项目与动态",
+        links: [
+          { label: "项目", desc: "工具、平台与创作者支持", href: "/#projects" },
+          { label: "新闻", desc: "团队与产品的最新动态", href: "/news" },
+        ],
+      },
+      {
+        title: "社区与联系",
+        links: [
+          { label: "MCDA", desc: "Minecraft 中国开发者联盟名录", href: "https://www.mcda.cn", external: true },
+          { label: "社区", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
+          { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
+          { label: "GitHub", desc: "开源代码与协作", href: "https://github.com/lingke-net", external: true },
+          { label: "联系", desc: "hi@lenjing.email", href: "mailto:hi@lenjing.email" },
+        ],
+      },
     ],
   },
 ];
@@ -220,7 +237,7 @@ function Header() {
           注册 Account
         </Link>
 
-        {/* 左侧菜单：产品 / 守则 / 关于 */}
+        {/* 左侧菜单：产品 / 守则 / 我们 */}
         <nav
           aria-label="主导航左"
           className={cn(
@@ -234,7 +251,7 @@ function Header() {
           ))}
         </nav>
 
-        {/* 右侧：滚动形态的「关于」+ 双按钮 + 主题/移动菜单 */}
+        {/* 右侧：双按钮 + 主题/移动菜单 */}
         <div className="absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-2 sm:right-8">
           <Link
             href="/account-signup"
@@ -289,6 +306,23 @@ function Header() {
                   {activeCat.intro}
                 </p>
               </div>
+              {activeCat.groups ? (
+                <div className="col-span-8 grid grid-cols-3 gap-x-10">
+                  {activeCat.groups.map((g, gi) => (
+                    <motion.div
+                      key={g.title}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.04 + gi * 0.06, ease: EASE }}
+                    >
+                      <p className="px-4 pb-2 text-xs font-medium tracking-widest text-muted-foreground">{g.title}</p>
+                      {g.links.map((l) => (
+                        <NavItem key={l.label} link={l} onNavigate={() => setActive(null)} />
+                      ))}
+                    </motion.div>
+                  ))}
+                </div>
+              ) : (
               <div className={activeCat.variant === "apple" ? "col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10" : "col-span-8 grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-3"}>
                 {activeCat.links.map((l, i) => (
                   <motion.div
@@ -301,6 +335,7 @@ function Header() {
                   </motion.div>
                 ))}
               </div>
+              )}
             </div>
           </motion.div>
         )}
@@ -344,9 +379,18 @@ function Header() {
                         className="overflow-hidden"
                       >
                         <div className="pb-3">
-                          {c.links.map((l) => (
-                            <NavItem key={l.label} link={l} apple={c.variant === "apple"} onNavigate={() => setOpen(false)} />
-                          ))}
+                          {c.groups
+                            ? c.groups.map((g) => (
+                                <div key={g.title} className="pt-2 first:pt-0">
+                                  <p className="px-4 pb-1 text-xs font-medium tracking-widest text-muted-foreground">{g.title}</p>
+                                  {g.links.map((l) => (
+                                    <NavItem key={l.label} link={l} onNavigate={() => setOpen(false)} />
+                                  ))}
+                                </div>
+                              ))
+                            : c.links.map((l) => (
+                                <NavItem key={l.label} link={l} apple={c.variant === "apple"} onNavigate={() => setOpen(false)} />
+                              ))}
                         </div>
                       </motion.div>
                     )}
