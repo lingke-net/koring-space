@@ -12,8 +12,8 @@ import { ProjectCardGrid } from "@/components/project-card";
  * 只借编排结构；字体无衬线、配色中性白灰、圆角克制（用户已定）。
  * 产品细节在 /launcher，首页不展开。信息来自本站原有内容，不编造。
  */
-// TODO(测试素材): 用户提供的 claude webm 测试链接填这里，上线前必须替换为自有素材。
-const BANNER_VIDEO_SRC = "https://assets.claude.com/2176f442516016ae70236d426c544a7d99f46931.webm";
+// 横幅背景视频：填自有素材链接后生效；留空为静态深色背景。
+const BANNER_VIDEO_SRC = "";
 
 const projects = [
   {
@@ -171,9 +171,7 @@ export default function HomePage() {
 
       {/* ===== 全幅深色带：代表项目（纯排版，无图） ===== */}
       <section className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-neutral-950 text-neutral-50 dark:bg-neutral-900">
-        {/* TODO(测试素材): 横幅背景视频为用户提供的 claude webm 链接，仅供测试，
-            上线前必须替换为自有素材。链接填入下方 src 后即生效；
-            未填时为静态深色背景。 */}
+        {/* 横幅背景视频：BANNER_VIDEO_SRC 填自有素材后生效，未填为静态深色背景。 */}
         {BANNER_VIDEO_SRC && (
           <video
             className="absolute inset-0 h-full w-full object-cover opacity-60 motion-reduce:hidden"
