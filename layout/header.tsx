@@ -36,12 +36,13 @@ const categories: Category[] = [
         title: "为创作者",
         links: [
           { label: "SkinEditer", desc: "Minecraft 皮肤编辑器", href: "/for-creators" },
+          { label: "ServerFox", desc: "面向 Minecraft 服务器的工具", href: "/projects#serverfox" },
         ],
       },
       {
-        title: "围绕产品",
+        title: "围绕服务",
         links: [
-          { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
+          { label: "Status", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
           { label: "Community", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
         ],
       },
@@ -110,18 +111,27 @@ const categories: Category[] = [
 function NavItem({ link, onNavigate, apple }: { link: NavLink; onNavigate: () => void; apple?: boolean }) {
   const inner = (
     <>
-      <span className={apple ? "flex items-center gap-2 font-display text-[28px] font-semibold leading-tight tracking-tight" : "flex items-center gap-1.5 font-display text-base font-medium tracking-tight"}>
+      <span className={apple ? "flex items-center gap-2 font-display text-[34px] font-semibold leading-[1.15] tracking-tight transition-transform duration-300 group-hover:translate-x-1" : "flex items-center gap-1.5 font-display text-base font-medium tracking-tight"}>
         {link.label}
         {link.external && (
-          <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+          <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
         )}
       </span>
-      <span className={apple ? "mt-1 block text-sm leading-relaxed text-muted-foreground" : "mt-0.5 block text-sm leading-relaxed text-muted-foreground"}>
-        {link.desc}
-      </span>
+      {apple ? (
+        /* 产品菜单：简介默认收起，hover / 键盘聚焦时平滑展开；移动端直接显示 */
+        <span className="grid grid-rows-[1fr] opacity-100 transition-all duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:grid-rows-[0fr] md:opacity-0 md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100 md:group-focus-visible:grid-rows-[1fr] md:group-focus-visible:opacity-100">
+          <span className="overflow-hidden">
+            <span className="block pt-1 text-sm leading-relaxed text-muted-foreground">{link.desc}</span>
+          </span>
+        </span>
+      ) : (
+        <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
+          {link.desc}
+        </span>
+      )}
     </>
   );
-  const cls = apple ? "group block border-b border-border/60 px-2 py-4 transition-colors last:border-b-0 hover:bg-secondary/60" : "group block rounded-xl px-4 py-3 transition-colors hover:bg-secondary";
+  const cls = apple ? "group block px-2 py-2.5 outline-none transition-colors" : "group block rounded-xl px-4 py-3 transition-colors hover:bg-secondary";
   return link.external || link.href.startsWith("mailto:") ? (
     <a
       href={link.href}
@@ -340,15 +350,16 @@ function Header() {
                 </p>
               </div>
               {activeCat.groups ? (
-                <div className="col-span-8 grid grid-cols-3 gap-x-10">
+                <div className={activeCat.variant === "apple" ? "col-span-8 max-w-xl" : "col-span-8 grid grid-cols-3 gap-x-10"}>
                   {activeCat.groups.map((g, gi) => (
                     <motion.div
                       key={g.title}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, delay: 0.04 + gi * 0.06, ease: EASE }}
+                      className={activeCat.variant === "apple" && gi > 0 ? "mt-7" : undefined}
                     >
-                      <p className={cn("pb-2 text-xs font-medium tracking-widest text-muted-foreground", activeCat.variant === "apple" ? "px-2" : "px-4")}>{g.title}</p>
+                      <p className={cn("pb-1 text-xs font-medium tracking-widest text-muted-foreground", activeCat.variant === "apple" ? "px-2" : "px-4 pb-2")}>{g.title}</p>
                       {g.links.map((l) => (
                         <NavItem key={l.label} link={l} apple={activeCat.variant === "apple"} onNavigate={() => setActive(null)} />
                       ))}
