@@ -343,14 +343,17 @@ function Header() {
             className="hidden overflow-hidden md:block"
           >
             <div className="mx-auto grid w-full max-w-6xl grid-cols-12 gap-10 px-5 pb-10 pt-4 sm:px-8">
-              <div className="col-span-4">
-                <p className="font-display text-2xl tracking-tight">{activeCat.label}</p>
-                <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                  {activeCat.intro}
-                </p>
-              </div>
+              {/* 产品菜单不要标题+副标题，只留分组与产品列表 */}
+              {activeCat.variant !== "apple" && (
+                <div className="col-span-4">
+                  <p className="font-display text-2xl tracking-tight">{activeCat.label}</p>
+                  <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+                    {activeCat.intro}
+                  </p>
+                </div>
+              )}
               {activeCat.groups ? (
-                <div className={activeCat.variant === "apple" ? "col-span-8 max-w-xl" : "col-span-8 grid grid-cols-3 gap-x-10"}>
+                <div className={activeCat.variant === "apple" ? "col-span-12 max-w-xl" : "col-span-8 grid grid-cols-3 gap-x-10"}>
                   {activeCat.groups.map((g, gi) => (
                     <motion.div
                       key={g.title}
