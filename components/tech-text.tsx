@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 
 type Box = { x1: number; y1: number; x2: number; y2: number };
 type Art = { image: HTMLCanvasElement; left: number; top: number };
-type Shape = { char: string; x: number; box: Box };
+type Shape = { char: string; x: number; baseline: number; row: number; rows: number; box: Box };
 type Cell = { x: number; y: number; size: number; dx: number; dy: number; start: number; land: number };
 type Glyph = Shape & {
   offset: { x: number; y: number };
@@ -70,6 +70,8 @@ const FALLOFF_STEPS = 8;
 const SPRING = 320;
 const INHERIT = /^(currentcolor|inherit)$/i;
 const INTRO_DELAY = 0.15;
+// 画布向四周外扩的绘制区（CSS px）：specks/选框/拖拽/入场动画可溢出容器不被截断
+const OVERSCAN = 160;
 const KICK_DECAY = 0.62;
 
 const approach = (current: number, target: number, dt: number, seconds: number) =>
@@ -247,15 +249,15 @@ const TechText = ({
         c.lineCap = 'butt';
         c.strokeStyle = ink;
         if (s.lineStyle !== 'solid') c.setLineDash([Math.max(1, s.dashLength), Math.max(1, s.dashGap)]);
-        c.strokeText(glyph.char, glyph.x, view.baseline);
+        c.strokeText(glyph.char, glyph.x, glyph.baseline);
         c.setLineDash([]);
         c.globalCompositeOperation = 'destination-out';
         c.fillStyle = '#000000';
-        c.fillText(glyph.char, glyph.x, view.baseline);
+        c.fillText(glyph.char, glyph.x, glyph.baseline);
         c.globalCompositeOperation = 'source-over';
       } else {
         c.fillStyle = ink;
-        c.fillText(glyph.char, glyph.x, view.baseline);
+        c.fillText(glyph.char, glyph.x, glyph.baseline);
       }
       return { image, left, top };
     };
@@ -286,87 +288,128 @@ const TechText = ({
       }
 
       const probe = scratchCtx;
+      // 多行支持：text 以 \n 分行，全部行共用一个组件实例的
+      // intro / sweep / kick 动画（glyph 顺序跨行连续）。
+      const rowTexts = s.text.split('\n');
+      const rowCount = Math.max(1, rowTexts.length);
+      const LINE_HEIGHT = 1.35;
       setFont(probe, s, s.fontSize);
-      let m = probe.measureText(s.text);
+      const probeRows = rowTexts.map((row) => probe.measureText(row || ' '));
+      const maxInkWidth0 = Math.max(
+        ...probeRows.map((r) => r.actualBoundingBoxLeft + r.actualBoundingBoxRight),
+        1,
+      );
+      const ascent0 = Math.max(...probeRows.map((r) => r.actualBoundingBoxAscent), 1);
+      const descent0 = Math.max(...probeRows.map((r) => r.actualBoundingBoxDescent), 0);
+      const totalHeight0 = ascent0 + descent0 + (rowCount - 1) * s.fontSize * LINE_HEIGHT;
       const fit = Math.min(
         1,
-        (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
-        (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
+        (width * 0.9) / maxInkWidth0,
+        (height * (rowCount > 1 ? 0.92 : 0.66)) / Math.max(totalHeight0, 1),
       );
       const size = s.fontSize * fit;
       setFont(probe, s, size);
-      m = probe.measureText(s.text);
-      const inkWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
-      const inkHeight = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      const rows = rowTexts.map((row) => probe.measureText(row || ' '));
+      const ascent = Math.max(...rows.map((r) => r.actualBoundingBoxAscent), 1);
+      const descent = Math.max(...rows.map((r) => r.actualBoundingBoxDescent), 0);
+      const lineHeight = size * LINE_HEIGHT;
+      const totalHeight = ascent + descent + (rowCount - 1) * lineHeight;
       const margin = width * 0.05;
-      const start =
-        s.align === 'left' ? margin : s.align === 'right' ? width - margin - inkWidth : (width - inkWidth) / 2;
-      const x = start + m.actualBoundingBoxLeft;
-      const baseline = (height - inkHeight) / 2 + m.actualBoundingBoxAscent;
-      const xHeight = baseline - probe.measureText('x').actualBoundingBoxAscent;
-      const capHeight = baseline - probe.measureText('H').actualBoundingBoxAscent;
-      const ascender = baseline - probe.measureText('d').actualBoundingBoxAscent;
-      const descender = baseline + probe.measureText('p').actualBoundingBoxDescent;
-      const top = baseline - m.actualBoundingBoxAscent;
-      const bottom = baseline + m.actualBoundingBoxDescent;
-      const inkTop = Math.min(top, capHeight) - 2;
-      const inkBottom = Math.max(bottom, baseline) + 2;
-      const next: Word = {
-        size,
-        baseline,
-        left: x - m.actualBoundingBoxLeft,
-        right: x + m.actualBoundingBoxRight,
-        top,
-        bottom,
-        lines: [
-          { y: baseline, label: 'baseline' },
+      const firstBaseline = (height - totalHeight) / 2 + ascent;
+      const rowBaselines = rowTexts.map((_, r) => firstBaseline + r * lineHeight);
+      const rowStarts = rows.map((r) => {
+        const inkWidth = r.actualBoundingBoxLeft + r.actualBoundingBoxRight;
+        const start =
+          s.align === 'left' ? margin : s.align === 'right' ? width - margin - inkWidth : (width - inkWidth) / 2;
+        return start + r.actualBoundingBoxLeft;
+      });
+      const xHeightAscent = probe.measureText('x').actualBoundingBoxAscent;
+      const capAscent = probe.measureText('H').actualBoundingBoxAscent;
+      const ascenderAscent = probe.measureText('d').actualBoundingBoxAscent;
+      const descenderDescent = probe.measureText('p').actualBoundingBoxDescent;
+      const top = firstBaseline - rows[0].actualBoundingBoxAscent;
+      const bottom = rowBaselines[rowCount - 1] + rows[rowCount - 1].actualBoundingBoxDescent;
+      const lines: Line[] = [];
+      const bands: Band[] = [];
+      rowBaselines.forEach((baseline, r) => {
+        const xHeight = baseline - xHeightAscent;
+        const capHeight = baseline - capAscent;
+        const ascender = baseline - ascenderAscent;
+        const descender = baseline + descenderDescent;
+        const rowTop = baseline - rows[r].actualBoundingBoxAscent;
+        const rowBottom = baseline + rows[r].actualBoundingBoxDescent;
+        const inkTop = Math.min(rowTop, capHeight) - 2;
+        const inkBottom = Math.max(rowBottom, baseline) + 2;
+        lines.push(
+          { y: baseline, label: rowCount > 1 ? `baseline ${r + 1}` : 'baseline' },
           { y: xHeight, label: 'x-height' },
           { y: capHeight, label: 'cap height' },
-          ...(capHeight - ascender > Math.max(11, size * 0.06) ? [{ y: ascender, label: 'ascender' }] : []),
-          { y: descender, label: 'descender' }
-        ],
-        bands: [
+          ...(capHeight - ascender > Math.max(11, size * 0.06)
+            ? [{ y: ascender, label: 'ascender' }]
+            : []),
+          { y: descender, label: 'descender' },
+        );
+        bands.push(
           { y0: xHeight, y1: baseline, up: true, order: 0 },
           { y0: capHeight, y1: xHeight, up: true, order: 1 },
           { y0: inkTop, y1: capHeight, up: true, order: 2 },
-          { y0: baseline, y1: inkBottom, up: false, order: 1 }
-        ].filter(band => band.y1 - band.y0 > 0.5)
+          { y0: baseline, y1: inkBottom, up: false, order: 1 },
+        );
+      });
+      const next: Word = {
+        size,
+        baseline: firstBaseline,
+        left: Math.min(...rows.map((r, i) => rowStarts[i] - r.actualBoundingBoxLeft)),
+        right: Math.max(...rows.map((r, i) => rowStarts[i] + r.actualBoundingBoxRight)),
+        top,
+        bottom,
+        lines,
+        bands: bands.filter((band) => band.y1 - band.y0 > 0.5),
       };
       word = next;
 
-      const chars = Array.from(s.text);
       const previous = glyphs;
       glyphs = [];
-      let prefix = '';
-      chars.forEach((char, i) => {
-        prefix += char;
-        const own = probe.measureText(char);
-        const gx = x + probe.measureText(prefix).width - own.width;
-        if (!char.trim()) return;
-        const base = {
-          char,
-          x: gx,
-          box: {
-            x1: gx - own.actualBoundingBoxLeft,
-            y1: baseline - own.actualBoundingBoxAscent,
-            x2: gx + own.actualBoundingBoxRight,
-            y2: baseline + own.actualBoundingBoxDescent
-          }
-        };
-        const kept = previous[glyphs.length];
-        const sameGlyph = kept?.char === char && kept.index === i;
-        glyphs.push({
-          ...base,
-          offset: sameGlyph ? kept.offset : { x: 0, y: 0 },
-          velocity: sameGlyph ? kept.velocity : { x: 0, y: 0 },
-          outline: sameGlyph ? kept.outline : 0,
-          shown: sameGlyph ? kept.shown : 1,
-          cells: null,
-          assembled: 0,
-          index: i,
-          fill: sprite(s, next, base, false, ink),
-          dashes: sprite(s, next, base, true, ink)
+      let charIndex = 0;
+      rowTexts.forEach((rowText, row) => {
+        const baseline = rowBaselines[row];
+        const x = rowStarts[row];
+        let prefix = '';
+        Array.from(rowText).forEach((char) => {
+          const i = charIndex++;
+          prefix += char;
+          const own = probe.measureText(char);
+          const gx = x + probe.measureText(prefix).width - own.width;
+          if (!char.trim()) return;
+          const base = {
+            char,
+            x: gx,
+            baseline,
+            row,
+            rows: rowCount,
+            box: {
+              x1: gx - own.actualBoundingBoxLeft,
+              y1: baseline - own.actualBoundingBoxAscent,
+              x2: gx + own.actualBoundingBoxRight,
+              y2: baseline + own.actualBoundingBoxDescent,
+            },
+          };
+          const kept = previous[glyphs.length];
+          const sameGlyph = kept?.char === char && kept.index === i;
+          glyphs.push({
+            ...base,
+            offset: sameGlyph ? kept.offset : { x: 0, y: 0 },
+            velocity: sameGlyph ? kept.velocity : { x: 0, y: 0 },
+            outline: sameGlyph ? kept.outline : 0,
+            shown: sameGlyph ? kept.shown : 1,
+            cells: null,
+            assembled: 0,
+            index: i,
+            fill: sprite(s, next, base, false, ink),
+            dashes: sprite(s, next, base, true, ink),
+          });
         });
+        charIndex++; // 换行符占一位，保持 index 跨行连续唯一
       });
       if (dragging >= 0 && glyphs[dragging]?.index !== previous[dragging]?.index) dragging = -1;
       if (frame.index >= 0 && glyphs[frame.index]?.char !== previous[frame.index]?.char) frame.index = -1;
@@ -380,7 +423,11 @@ const TechText = ({
       glyphs.forEach((glyph, i) => {
         const x1 = glyph.box.x1 + glyph.offset.x;
         const x2 = glyph.box.x2 + glyph.offset.x;
-        const d = x < x1 ? x1 - x : x > x2 ? x - x2 : 0;
+        const y1 = glyph.box.y1 + glyph.offset.y;
+        const y2 = glyph.box.y2 + glyph.offset.y;
+        const dx = x < x1 ? x1 - x : x > x2 ? x - x2 : 0;
+        const dy = y < y1 ? y1 - y : y > y2 ? y - y2 : 0;
+        const d = Math.hypot(dx, dy);
         if (d < bestDistance) {
           bestDistance = d;
           best = i;
@@ -423,15 +470,15 @@ const TechText = ({
     ) => {
       target.drawImage(
         art.image,
-        Math.round((art.left + dx) * dpr - originX),
-        Math.round((art.top + dy) * dpr - originY)
+        Math.round((art.left + dx + OVERSCAN) * dpr - originX),
+        Math.round((art.top + dy + OVERSCAN) * dpr - originY)
       );
     };
 
     const drawReveal = (s: Settings) => {
       const radius = s.reach * dpr;
-      const cx = lens.x * dpr;
-      const cy = lens.y * dpr;
+      const cx = (lens.x + OVERSCAN) * dpr;
+      const cy = (lens.y + OVERSCAN) * dpr;
       ctx.globalCompositeOperation = 'destination-out';
       ctx.fillStyle = falloff(ctx, cx, cy, radius, presence, s.softness);
       ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
@@ -531,7 +578,7 @@ const TechText = ({
       const y1 = crisp(frame.y1);
       const x2 = crisp(frame.x2);
       const y2 = crisp(frame.y2);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, OVERSCAN * dpr, OVERSCAN * dpr);
       ctx.fillStyle = accent;
       ctx.strokeStyle = accent;
       ctx.lineWidth = 1;
@@ -592,7 +639,7 @@ const TechText = ({
       const x1 = Math.round(view.left - pad);
       const x2 = Math.round(view.right + pad);
       const room = width - x2 > x1;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, OVERSCAN * dpr, OVERSCAN * dpr);
       ctx.strokeStyle = accent;
       ctx.fillStyle = accent;
       ctx.lineWidth = 1;
@@ -648,7 +695,10 @@ const TechText = ({
         }
       }
       const center = (glyph.box.x1 + glyph.box.x2) / 2;
-      const along = clamp01((center - view.left) / Math.max(1, view.right - view.left));
+      const along = clamp01(
+        (glyph.row + clamp01((center - view.left) / Math.max(1, view.right - view.left))) /
+          Math.max(1, glyph.rows),
+      );
       for (let k = 0; k < hit.length; k++) {
         if (!hit[k]) continue;
         const angle = noise(glyph.index, k, 1) * Math.PI * 2;
@@ -670,9 +720,9 @@ const TechText = ({
     };
 
     const cellRect = (x: number, y: number, size: number): [number, number, number, number] => {
-      const left = Math.round(x * dpr);
-      const top = Math.round(y * dpr);
-      return [left, top, Math.round((x + size) * dpr) - left, Math.round((y + size) * dpr) - top];
+      const left = Math.round((x + OVERSCAN) * dpr);
+      const top = Math.round((y + OVERSCAN) * dpr);
+      return [left, top, Math.round((x + size + OVERSCAN) * dpr) - left, Math.round((y + size + OVERSCAN) * dpr) - top];
     };
 
     const drawAssembling = (glyph: Glyph, progress: number, accent: string) => {
@@ -708,8 +758,8 @@ const TechText = ({
 
     const drawFilling = (glyph: Glyph, lead: number, progress: number, view: Word) => {
       const art = glyph.fill;
-      const left = Math.floor(art.left * dpr);
-      const top = Math.floor(art.top * dpr);
+      const left = Math.floor((art.left + OVERSCAN) * dpr);
+      const top = Math.floor((art.top + OVERSCAN) * dpr);
       const w = art.image.width + 2;
       const h = art.image.height + 2;
       const fill = clamp01((progress - 0.24 - 0.28 * lead) / 0.48);
@@ -718,8 +768,8 @@ const TechText = ({
         const amount = smoothstep(0.3 * band.order, 0.3 * band.order + 0.4, fill);
         if (amount <= 0) continue;
         const span = (band.y1 - band.y0) * amount;
-        const y0 = Math.round((band.up ? band.y1 - span : band.y0) * dpr);
-        const y1 = Math.round((band.up ? band.y1 : band.y0 + span) * dpr);
+        const y0 = Math.round(((band.up ? band.y1 - span : band.y0) + OVERSCAN) * dpr);
+        const y1 = Math.round(((band.up ? band.y1 : band.y0 + span) + OVERSCAN) * dpr);
         if (y1 > y0) rects.push([y0, y1 - y0]);
       }
       const outline = smoothstep(0.08 + 0.2 * lead, 0.22 + 0.2 * lead, progress);
@@ -766,8 +816,8 @@ const TechText = ({
         width = Math.max(1, container.clientWidth);
         height = Math.max(1, container.clientHeight);
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const pixelWidth = Math.round(width * dpr);
-        const pixelHeight = Math.round(height * dpr);
+        const pixelWidth = Math.round((width + OVERSCAN * 2) * dpr);
+        const pixelHeight = Math.round((height + OVERSCAN * 2) * dpr);
         if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
         if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
       }
@@ -1074,12 +1124,21 @@ const TechText = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-full touch-pan-y select-none ${className}`.trim()}
+      className={`relative w-full h-full touch-pan-y select-none overflow-visible ${className}`.trim()}
       style={style}
       role="img"
       aria-label={text}
     >
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute block"
+        style={{
+          left: -OVERSCAN,
+          top: -OVERSCAN,
+          width: `calc(100% + ${OVERSCAN * 2}px)`,
+          height: `calc(100% + ${OVERSCAN * 2}px)`,
+        }}
+      />
     </div>
   );
 };

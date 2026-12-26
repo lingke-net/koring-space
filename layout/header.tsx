@@ -7,6 +7,7 @@
  */
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
@@ -126,6 +127,7 @@ function Header() {
   const [active, setActive] = useState<string | null>(null);
   const [mobileCat, setMobileCat] = useState<string | null>(null);
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => {
@@ -177,9 +179,14 @@ function Header() {
             reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
             "left-1/2 -translate-x-1/2",
           )}
-          onClick={() => {
+          onClick={(e) => {
             setOpen(false);
             setActive(null);
+            // 仅首页且不在顶部：点击 logo 圆平滑滚回顶部，不做路由跳转
+            if (pathname === "/" && window.scrollY > 4) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+            }
           }}
         >
           <span className={cn("overflow-hidden whitespace-nowrap", reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]", morphed ? "max-w-0 opacity-0" : "max-w-8 opacity-100")}>K</span>
@@ -197,6 +204,18 @@ function Header() {
           <span className={cn("overflow-hidden whitespace-nowrap", reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]", morphed ? "max-w-0 opacity-0" : "max-w-40 opacity-100")}>
             ring Team<span className="text-[#366EFA]">.</span>
           </span>
+        </Link>
+
+        {/* 手机端：左侧「注册 Account」入口（桌面端在右端按钮组） */}
+        <Link
+          href="/account-signup"
+          className="absolute left-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1.5 text-[13px] transition-colors duration-300 hover:border-foreground/30 sm:left-5 md:hidden"
+          onClick={() => {
+            setOpen(false);
+            setActive(null);
+          }}
+        >
+          注册 Account
         </Link>
 
         {/* 左侧菜单（滚动形态）：产品 / 策略 */}

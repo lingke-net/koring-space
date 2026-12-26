@@ -62,9 +62,9 @@ export function AccountSignupForm() {
   });
 
   return (
-    <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2">
-      <div className="relative flex min-h-[calc(100svh-64px)] flex-col justify-center overflow-hidden bg-[#04060f] py-20 text-white">
-        <div className="absolute inset-0" aria-hidden>
+    <div className="relative left-1/2 w-screen max-w-none -translate-x-1/2 overflow-x-clip">
+      <div className="relative flex min-h-[calc(100svh-64px)] flex-col justify-center overflow-visible bg-[#04060f] py-20 text-white">
+        <div className="absolute inset-0 overflow-hidden" aria-hidden>
           <GradientASCII
             colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
             shape="horizon"
@@ -240,41 +240,11 @@ export function AccountSignupForm() {
         </p>
         </div>
 
-        {/* 右：首页 hero 文字，TechText 渲染（移动端隐藏不挤表单） */}
-        <div className="relative hidden text-white lg:block" aria-hidden={false}>
-          <div className="relative h-[150px] w-full">
+        {/* 右：首页 hero 文字，单个 TechText 两行统一动画（移动端隐藏不挤表单） */}
+        <div className="relative hidden text-white lg:block">
+          <div className="relative h-[300px] w-full">
             <TechText
-              text="为玩家与创作者"
-              fontWeight={400}
-              fontSize={96}
-              reveal="letter"
-              dashLength={4}
-              dashGap={2}
-              specks={6}
-              intro="metrics"
-              introDuration={2.8}
-              clickKick
-              guides
-              fontFamily="'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Microsoft YaHei', sans-serif"
-              letterSpacing={-0.03}
-              accentColor="#a5d8ff"
-              reach={200}
-              softness={0.7}
-              lineStyle="solid"
-              strokeWidth={1.25}
-              speed={1}
-              bounce={0.75}
-              selection
-              labels
-              color="#ffffff"
-              align="left"
-              draggable
-              sweep
-            />
-          </div>
-          <div className="relative h-[150px] w-full">
-            <TechText
-              text="构建可靠的工具。"
+              text={"为玩家与创作者\n构建可靠的工具。"}
               fontWeight={400}
               fontSize={96}
               reveal="letter"
