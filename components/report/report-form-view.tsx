@@ -155,12 +155,12 @@ function describeSubmitError(status: number, body: unknown): SubmitError {
   switch (code) {
     case "auth_required":
       return {
-        message: "登录授权已失效，请重新使用 Koring Account 授权后再提交。",
+        message: "授权已失效，请重新授权。",
         reauth: true,
       };
     case "session_expired":
       return {
-        message: "Koring Account 授权已过期，请重新授权后再提交。",
+        message: "授权已过期，请重新授权。",
         reauth: true,
       };
     case "rate_limited":
@@ -172,12 +172,12 @@ function describeSubmitError(status: number, body: unknown): SubmitError {
       };
     case "invalid_form_key":
       return {
-        message: "表单不存在或已下线，请返回表单列表重新选择。",
+        message: "表单已下线，请返回列表重新选择。",
         reauth: false,
       };
     case "payload_too_large":
       return {
-        message: "日志内容超过 512 KB 上限，请压缩或截取后再上传。",
+        message: "日志超过 512 KB，请截取后再上传。",
         reauth: false,
       };
     case "account_unavailable":
@@ -187,14 +187,14 @@ function describeSubmitError(status: number, body: unknown): SubmitError {
       };
     case "account_error":
       return {
-        message: message || "Account 返回异常，请稍后重试。",
+        message: message || "提交失败，请稍后再试。",
         reauth: false,
       };
     case "oauth_not_configured":
       return {
         message:
           message ||
-          "报告系统尚未完成 Koring Account 授权配置，请联系站点管理员。",
+          "授权配置未完成，请联系站点管理员。",
         reauth: false,
       };
     case "invalid_token":
@@ -202,13 +202,13 @@ function describeSubmitError(status: number, body: unknown): SubmitError {
     case "insufficient_scope":
     case "unauthorized_client":
       return {
-        message: "Koring Account 授权已失效或权限不足，请重新授权后再提交。",
+        message: "授权已失效或权限不足，请重新授权。",
         reauth: true,
       };
     default:
       if (status === 401) {
         return {
-          message: "登录授权已失效，请重新使用 Koring Account 授权后再提交。",
+          message: "授权已失效，请重新授权。",
           reauth: true,
         };
       }
@@ -287,14 +287,14 @@ export function ReportFormView({
     if (!/\.(log|txt)$/i.test(file.name) || !looksLikeText) {
       setLogErrors((previous) => ({
         ...previous,
-        [fieldName]: "仅支持 .log 或 .txt 文本日志文件。",
+        [fieldName]: "仅支持 .log / .txt 文件。",
       }));
       return;
     }
     if (file.size > MAX_LOG_BYTES) {
       setLogErrors((previous) => ({
         ...previous,
-        [fieldName]: `日志文件不能超过 512 KB（当前 ${formatBytes(file.size)}）。`,
+        [fieldName]: `日志不能超过 512 KB（当前 ${formatBytes(file.size)}）。`,
       }));
       return;
     }
@@ -305,14 +305,14 @@ export function ReportFormView({
       if (new Blob([content]).size > MAX_LOG_BYTES) {
         setLogErrors((previous) => ({
           ...previous,
-          [fieldName]: "日志文件不能超过 512 KB，请压缩或截取后再上传。",
+          [fieldName]: "日志不能超过 512 KB，请截取后再上传。",
         }));
         return;
       }
       if (!content.trim()) {
         setLogErrors((previous) => ({
           ...previous,
-          [fieldName]: "日志文件内容为空，请选择包含日志内容的文件。",
+          [fieldName]: "日志为空，请另选文件。",
         }));
         return;
       }
@@ -323,7 +323,7 @@ export function ReportFormView({
     } catch {
       setLogErrors((previous) => ({
         ...previous,
-        [fieldName]: "日志文件读取失败，请重新选择。",
+        [fieldName]: "日志读取失败，请重新选择。",
       }));
     } finally {
       setReadingLog((current) => (current === fieldName ? null : current));
@@ -411,7 +411,7 @@ export function ReportFormView({
       setSubmitError(describeSubmitError(response.status, responseBody));
     } catch {
       setSubmitError({
-        message: "网络请求失败，请检查网络连接后重试。",
+        message: "网络请求失败，请重试。",
         reauth: false,
       });
     } finally {
@@ -482,7 +482,7 @@ export function ReportFormView({
           <label
             htmlFor={fieldId}
             className={cn(
-              "flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background/60 p-3.5 text-sm leading-relaxed transition-colors hover:border-foreground/20",
+              "flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-background/60 p-4 text-sm leading-relaxed transition-colors hover:border-foreground/20",
               pending && "cursor-not-allowed opacity-60",
             )}
           >
@@ -498,7 +498,7 @@ export function ReportFormView({
               onChange={(event) =>
                 updateValue(field.name, event.target.checked)
               }
-              className="mt-0.5 size-4 shrink-0 accent-blue-600 dark:accent-blue-400"
+              className="mt-0.5 size-4 shrink-0 accent-foreground"
             />
             <span>{labelContent}</span>
           </label>
@@ -529,25 +529,25 @@ export function ReportFormView({
               event.target.value = "";
               if (file) void handleLogFile(field, file);
             }}
-            className="block w-full cursor-pointer rounded-xl border border-border bg-background/60 text-sm text-muted-foreground transition-colors file:mr-3 file:cursor-pointer file:rounded-l-xl file:border-0 file:border-r file:border-border file:bg-secondary file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-foreground hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive"
+            className="block w-full cursor-pointer rounded-full border border-border bg-background/60 text-sm text-muted-foreground transition-colors file:mr-4 file:cursor-pointer file:rounded-l-full file:border-0 file:border-r file:border-border file:bg-secondary file:px-5 file:py-3 file:text-sm file:font-medium file:text-foreground hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive"
           />
           {selected ? (
-            <div className="flex items-center gap-3 rounded-xl border border-border bg-background/60 p-3">
+            <div className="flex items-center gap-3 rounded-2xl border border-border bg-background/60 p-3.5">
               <FileText
-                className="size-4 shrink-0 text-blue-600 dark:text-blue-400"
+                className="size-4 shrink-0 text-muted-foreground"
                 aria-hidden="true"
               />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{selected.name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {formatBytes(selected.size)} · 已读取，可提交
+                  {formatBytes(selected.size)} · 已读取
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => removeLog(field.name)}
                 disabled={pending}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <X className="size-3.5" aria-hidden="true" />
                 移除
@@ -556,7 +556,7 @@ export function ReportFormView({
           ) : null}
           {reading ? (
             <p role="status" className="text-xs text-muted-foreground">
-              正在读取日志文件…
+              正在读取…
             </p>
           ) : null}
           {helpAndError}
@@ -580,7 +580,7 @@ export function ReportFormView({
             aria-describedby={describedBy}
             onChange={(event) => updateValue(field.name, event.target.value)}
             className={cn(
-              "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-[15px] outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive dark:bg-input/30",
+              "h-11 w-full rounded-full border border-input bg-background px-4 text-[15px] outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive dark:bg-input/30",
               textValue === "" && "text-muted-foreground",
             )}
           >
@@ -618,7 +618,7 @@ export function ReportFormView({
             aria-invalid={invalid}
             aria-describedby={describedBy}
             onChange={(event) => updateValue(field.name, event.target.value)}
-            className="min-h-28 rounded-xl px-3.5 py-3 text-[15px] md:text-[15px]"
+            className="min-h-28 rounded-2xl px-4 py-3.5 text-[15px] md:text-[15px]"
           />
           {helpAndError}
         </div>
@@ -643,7 +643,7 @@ export function ReportFormView({
           aria-invalid={invalid}
           aria-describedby={describedBy}
           onChange={(event) => updateValue(field.name, event.target.value)}
-          className="h-11 rounded-xl px-3.5 text-[15px] md:text-[15px]"
+          className="h-11 rounded-full px-4 text-[15px] md:text-[15px]"
         />
         {helpAndError}
       </div>
@@ -669,26 +669,25 @@ export function ReportFormView({
         // 授权门禁：未授权时不渲染表单字段
         <section
           aria-labelledby={`${idPrefix}-auth-title`}
-          className="rounded-2xl border border-border bg-card p-6 md:p-8"
+          className="rounded-xl border border-border/70 bg-card p-6 md:p-8"
         >
-          <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-blue-600 dark:text-blue-400">
+          <span className="flex size-11 items-center justify-center rounded-full bg-secondary text-foreground">
             <Lock className="size-5" aria-hidden="true" />
           </span>
           <h2
             id={`${idPrefix}-auth-title`}
             className="mt-4 font-display text-xl font-semibold tracking-tight md:text-2xl"
           >
-            填写前需要 Koring Account 授权
+            先授权，再填写
           </h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            填写前需使用 Koring Account
-            授权，授权后将显示你的账户信息，并以该身份提交。你将在 Koring Account
-            页面确认授权，我们不会在本站接触你的密码。
+            在 Koring Account
+            页面确认授权后返回此处填写。报告关联你的身份，本站不接触你的密码。
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Button
               asChild
-              className="h-11 rounded-xl px-5 text-[15px] font-semibold"
+              className="h-11 rounded-full px-6 text-[15px] font-semibold"
             >
               <a href={authorizeHref}>
                 使用 Koring Account 授权
@@ -697,12 +696,9 @@ export function ReportFormView({
             </Button>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <ShieldCheck className="size-3.5" aria-hidden="true" />
-              仅获取基本资料与提交报告的权限
+              仅获取基本资料与提交权限
             </span>
           </div>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            授权完成后会自动返回本页面，届时即可填写并提交。
-          </p>
         </section>
       ) : (
         <form
@@ -713,7 +709,7 @@ export function ReportFormView({
           className="space-y-5"
         >
           {/* 已授权：身份条 */}
-          <div className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+          <div className="rounded-xl border border-border/70 bg-card p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-3">
                 {avatarUrl ? (
@@ -758,14 +754,14 @@ export function ReportFormView({
                 className="mt-0.5 size-3.5 shrink-0"
                 aria-hidden="true"
               />
-              本次提交将使用该账户身份，我们不会在本站保存你的密码。
+              以此身份提交；本站不保存你的密码。
             </p>
           </div>
 
           {/* 表单字段 */}
           <section
             aria-label="表单内容"
-            className="rounded-2xl border border-border bg-card p-5 md:p-7"
+            className="rounded-xl border border-border/70 bg-card p-5 md:p-7"
           >
             <div className="space-y-6">
               {form.fields.map((field) => renderField(field))}
@@ -776,18 +772,15 @@ export function ReportFormView({
           {success ? (
             <div
               role="status"
-              className="rounded-2xl border border-blue-600/20 bg-blue-600/5 p-5 dark:border-blue-400/25 dark:bg-blue-400/10"
+              className="rounded-xl border border-border/70 bg-muted/50 p-5"
             >
               <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-400">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
                   <CheckCircle2 className="size-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <p className="font-display text-base font-semibold">
-                    我们已收到你的报告
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                    感谢你的反馈，我们会尽快查看并处理。
+                    已收到你的报告
                   </p>
                   {success.id ? (
                     <p className="mt-2 break-all font-mono text-xs text-muted-foreground">
@@ -828,12 +821,12 @@ export function ReportFormView({
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-muted-foreground">
-              请确认填写内容真实、完整。请勿在描述或日志中留下密码等敏感信息。
+              请勿留下密码、令牌等敏感信息。
             </p>
             <Button
               type="submit"
               disabled={pending}
-              className="h-11 shrink-0 rounded-xl px-6 text-[15px] font-semibold"
+              className="h-11 shrink-0 rounded-full px-7 text-[15px] font-semibold"
             >
               {pending ? (
                 <>

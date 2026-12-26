@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  AlertCircle,
-  ArrowRight,
-  MessagesSquare,
-  ScrollText,
-  ShieldCheck,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { AlertCircle, ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/showcase";
 import { Rise } from "@/components/reveal";
 import { reportAuthErrorMessage } from "@/components/report/auth-error-message";
@@ -18,13 +11,7 @@ import {
 
 export const metadata: Metadata = {
   title: "报告与反馈 · Koring Team",
-  description:
-    "向 Koring Team 提交问题反馈、功能建议，或上传 Koring Launcher 的日志与崩溃报告。",
-};
-
-const NAMESPACE_ICONS: Record<string, typeof MessagesSquare> = {
-  feedback: MessagesSquare,
-  log: ScrollText,
+  description: "问题、建议与日志——提交给 Koring Team。",
 };
 
 export default async function ReportPage({
@@ -64,97 +51,79 @@ export default async function ReportPage({
         </Rise>
         <Rise delay={0.1}>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            遇到问题、有新的想法，或者需要上传日志？选择下方合适的表单，填写后我们会尽快查看。提交前需要使用
-            Koring Account
-            授权，以便我们跟进你的反馈，并在需要时与你联系。
+            问题、建议，或一份日志——选一张表单，写下来。提交前需以 Koring
+            Account 授权，报告将关联你的身份。
           </p>
         </Rise>
       </div>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
-        {namespaces.map((namespace, index) => {
-          const Icon = NAMESPACE_ICONS[namespace.slug] ?? MessagesSquare;
-          return (
-            <Rise
-              key={namespace.slug}
-              delay={0.12 + index * 0.08}
-              className="h-full"
+      {/* 与全站项目卡一致：发丝线网格、编号 + 元数据 */}
+      <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border/70 bg-border/70 md:grid-cols-2">
+        {namespaces.map((namespace, index) => (
+          <Rise
+            key={namespace.slug}
+            delay={0.12 + index * 0.08}
+            className="h-full bg-card"
+          >
+            <Link
+              href={`/report/${namespace.slug}`}
+              className="group flex h-full flex-col bg-card p-8 transition-colors duration-500 hover:bg-muted/60"
             >
-              <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/20 md:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-secondary text-blue-600 dark:text-blue-400">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <Badge variant="secondary" className="rounded-full px-2.5">
-                    {namespace.forms.length} 个表单
-                  </Badge>
-                </div>
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <span>{namespace.forms.length} 张表单</span>
+              </div>
 
-                <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight">
-                  {namespace.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {namespace.description}
-                </p>
+              <h2 className="mt-10 font-display text-2xl font-semibold tracking-tight">
+                {namespace.title}
+              </h2>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+                {namespace.description}
+              </p>
 
-                <ul className="mt-5 space-y-2">
-                  {namespace.forms.map((form) => (
-                    <li
-                      key={form.id}
-                      className="flex items-center gap-2 text-sm"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-400"
-                      />
-                      <span className="font-medium">{form.title}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {REPORT_KIND_LABELS[form.kind]}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              <ul className="mt-6 divide-y divide-border/70 border-t border-border/70">
+                {namespace.forms.map((form) => (
+                  <li
+                    key={form.id}
+                    className="flex items-center justify-between gap-4 py-2.5 text-sm"
+                  >
+                    <span className="font-medium">{form.title}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                      {REPORT_KIND_LABELS[form.kind]}
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-                <div className="mt-6 flex-1" />
-                <Link
-                  href={`/report/${namespace.slug}`}
-                  className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-blue-600 underline-offset-4 hover:underline dark:text-blue-400"
-                >
-                  查看表单
-                  <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </article>
-            </Rise>
-          );
-        })}
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-medium">
+                查看表单
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          </Rise>
+        ))}
       </div>
 
-      <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
-        <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-blue-600 dark:text-blue-400">
-            <ShieldCheck className="size-5" aria-hidden="true" />
-          </span>
-          <div>
-            <p className="font-display text-base font-semibold">
-              由 Koring Account 验证身份
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              报告会关联你的 Koring Account
-              身份，方便我们跟进处理；我们不会获取或保存你的密码。
-            </p>
-          </div>
+      <div className="mt-5 flex flex-col gap-4 rounded-xl border border-border/70 bg-card p-6 sm:flex-row sm:items-center sm:justify-between md:p-7">
+        <div>
+          <p className="font-display text-base font-semibold">
+            以 Koring Account 提交
+          </p>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            报告关联你的账户身份；密码不会经过本站。
+          </p>
         </div>
         <Link
           href="https://account.koring.space"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-blue-600 underline-offset-4 hover:underline dark:text-blue-400"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-5 py-2.5 text-sm transition-colors duration-300 hover:border-foreground/30"
         >
           前往 Koring Account
-          <ArrowRight className="size-4" aria-hidden="true" />
+          <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>
       </div>
     </div>

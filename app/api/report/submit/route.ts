@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 
 /** 日志内容上限：512 KB（与 Account 的 report_submit 校验一致，按 UTF-8 字节计） */
 const MAX_LOG_BYTES = 524288;
-/** 幂等键：8..100 个安全字符；不合法时置为 null，而不是拒绝有效提交 */
+/** 幂等键：8..100 个安全字符；不合法时省略该字段，而不是拒绝有效提交 */
 const CLIENT_REQUEST_ID_PATTERN = /^[A-Za-z0-9._:-]{8,100}$/;
 const TITLE_MAX_LENGTH = 200;
 const REFRESH_THRESHOLD_MS = 60 * 1000;
@@ -83,7 +83,7 @@ export async function POST(request: Request) {
   const formId = typeof body.formId === "string" ? body.formId : "";
   const form = namespace && formId ? getReportForm(namespace, formId) : undefined;
   if (!form) {
-    return fail(400, "invalid_form_key", "表单不存在或已下线");
+    return fail(400, "invalid_form_key", "表单已下线");
   }
 
   // 4) 校验字段
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
         return fail(400, "invalid_request", "日志内容格式不正确");
       }
       if (Buffer.byteLength(rawLog, "utf8") > MAX_LOG_BYTES) {
-        return fail(413, "payload_too_large", "日志内容超过 512 KB 上限");
+        return fail(413, "payload_too_large", "日志超过 512 KB");
       }
       if (rawLog.trim().length > 0) logContent = rawLog;
     }
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
     }
   }
 
-  // 6) 幂等键：客户端每次提交生成 UUID；不合法时置 null（交给 Account 不去重）
+  // 6) 幂等键：客户端每次提交生成 UUID；不合法时省略（交给 Account 不去重）
   const rawRequestId = body.clientRequestId;
   const clientRequestId =
     typeof rawRequestId === "string" &&
@@ -145,7 +145,7 @@ export async function POST(request: Request) {
       return fail(
         500,
         "oauth_not_configured",
-        "报告系统的 Koring Account 配置不完整，请联系站点管理员。",
+        "授权配置未完成，请联系站点管理员。",
       );
     }
 
@@ -154,7 +154,7 @@ export async function POST(request: Request) {
       const expired = fail(
         401,
         "session_expired",
-        "Koring Account 授权已过期，请重新授权",
+        "授权已过期，请重新授权",
       );
       expired.cookies.set(SESSION_COOKIE, "", {
         ...SESSION_COOKIE_OPTIONS,
@@ -188,15 +188,19 @@ export async function POST(request: Request) {
   if (logFileName) metadata.log_file_name = logFileName;
   metadata.origin = "space";
 
-  const payload = {
+  // Account 的 schema 要求 log_content 为 string、client_request_id 为
+  // string（可选）：无日志时传空串，无幂等键时省略字段，绝不传 null。
+  // 其余字段均为 string / 对象（fields 的值经校验为 string|number|boolean），
+  // metadata.log_file_name 已在上方按需添加，无其他 null。
+  const payload: Record<string, unknown> = {
     kind: form.kind,
     form_key: form.formKey,
     title,
     fields: values,
-    log_content: logField ? logContent : null,
+    log_content: logContent ?? "",
     metadata,
-    client_request_id: clientRequestId,
   };
+  if (clientRequestId) payload.client_request_id = clientRequestId;
 
   // 9) 转发到 Account
   let accountResponse: Response;
@@ -235,7 +239,7 @@ export async function POST(request: Request) {
     accountJson = JSON.parse(rawBody);
   } catch {
     return attachRefreshedSession(
-      fail(502, "account_error", "Account 返回异常"),
+      fail(502, "account_error", "提交失败，请稍后再试"),
       refreshedSession,
     );
   }

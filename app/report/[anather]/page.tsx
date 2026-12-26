@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BadgeCheck,
-  Lock,
-  MessagesSquare,
-  ScrollText,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/showcase";
 import { SignOutButton } from "@/components/report/sign-out-button";
@@ -21,11 +13,6 @@ import {
 
 /** 页面会读取会话 Cookie，必须动态渲染 */
 export const dynamic = "force-dynamic";
-
-const NAMESPACE_ICONS: Record<string, typeof MessagesSquare> = {
-  feedback: MessagesSquare,
-  log: ScrollText,
-};
 
 export async function generateMetadata({
   params,
@@ -56,7 +43,6 @@ export default async function ReportNamespacePage({
   const authorizeHref = `/api/report/oauth/start?next=${encodeURIComponent(
     `/report/${namespace.slug}`,
   )}`;
-  const Icon = NAMESPACE_ICONS[namespace.slug] ?? MessagesSquare;
   const initial = session
     ? (Array.from(session.user.name.trim())[0] ?? "K").toUpperCase()
     : "K";
@@ -73,47 +59,38 @@ export default async function ReportNamespacePage({
 
       <header className="mt-6 max-w-2xl">
         <Eyebrow>Report &amp; Feedback</Eyebrow>
-        <div className="mt-4 flex items-center gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-blue-600 dark:text-blue-400">
-            <Icon className="size-5" aria-hidden="true" />
-          </span>
-          <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.12] tracking-tight">
-            {namespace.title}
-          </h1>
-        </div>
+        <h1 className="mt-4 font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.12] tracking-tight">
+          {namespace.title}
+        </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
           {namespace.description}
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          共 {namespace.forms.length} 个表单，请选择最符合你情况的表单填写。
-        </p>
       </header>
 
-      <div className="mt-9 grid gap-4 md:grid-cols-2 md:gap-5">
-        {namespace.forms.map((form) => (
+      {/* 与全站项目卡一致：发丝线网格、编号 + 元数据 */}
+      <div className="mt-9 grid gap-px overflow-hidden rounded-xl border border-border/70 bg-border/70 md:grid-cols-2">
+        {namespace.forms.map((form, index) => (
           <Link
             key={form.id}
             href={`/report/${namespace.slug}/${form.id}`}
-            className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="group flex h-full flex-col bg-card p-8 transition-colors duration-500 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <div className="flex items-center justify-between gap-3">
-              <Badge variant="secondary" className="rounded-full px-2.5">
-                {REPORT_KIND_LABELS[form.kind]}
-              </Badge>
-              <span className="font-mono text-[11px] text-muted-foreground">
-                {form.fields.length} 个字段
+            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <span>
+                {REPORT_KIND_LABELS[form.kind]} · {form.fields.length} 个字段
               </span>
             </div>
-            <h2 className="mt-4 font-display text-xl font-semibold tracking-tight">
+            <h2 className="mt-10 font-display text-[1.35rem] font-semibold leading-snug tracking-tight">
               {form.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
               {form.description}
             </p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400">
-              填写表单
-              <ArrowRight
-                className="size-4 transition-transform group-hover:translate-x-0.5"
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-10 text-sm font-medium">
+              填写
+              <ArrowUpRight
+                className="size-4 transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </span>
@@ -123,7 +100,7 @@ export default async function ReportNamespacePage({
 
       <section
         aria-label="Koring Account 授权状态"
-        className="mt-10 rounded-2xl border border-border bg-card p-5 md:p-6"
+        className="mt-5 rounded-xl border border-border/70 bg-card p-6 md:p-7"
       >
         {session ? (
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -137,7 +114,7 @@ export default async function ReportNamespacePage({
               <div className="min-w-0">
                 <p className="flex items-center gap-1.5 text-sm font-medium">
                   <BadgeCheck
-                    className="size-4 shrink-0 text-blue-600 dark:text-blue-400"
+                    className="size-4 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />
                   已授权 Koring Account
@@ -162,22 +139,21 @@ export default async function ReportNamespacePage({
         ) : (
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-blue-600 dark:text-blue-400">
-                <Lock className="size-5" aria-hidden="true" />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
+                <Lock className="size-4" aria-hidden="true" />
               </span>
               <div>
                 <p className="font-display text-base font-semibold">
-                  填写前需要 Koring Account 授权
+                  先授权，再填写
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  授权后，你的提交会与 Koring Account
-                  身份关联，方便我们跟进处理。
+                  报告将关联你的 Koring Account 身份。
                 </p>
               </div>
             </div>
             <Button
               asChild
-              className="h-10 shrink-0 rounded-xl px-4 text-sm font-semibold"
+              className="h-11 shrink-0 rounded-full px-6 text-sm font-semibold"
             >
               <a href={authorizeHref}>使用 Koring Account 授权</a>
             </Button>

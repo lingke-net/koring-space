@@ -59,9 +59,9 @@ export const REPORT_FORM_KEY_PATTERN = /^[a-z0-9][a-z0-9._:-]{0,63}$/;
 export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
   feedback: {
     slug: "feedback",
-    title: "问题反馈",
+    title: "问题与建议",
     description:
-      "遇到了 Bug、启动失败或体验问题？告诉我们具体发生了什么，我们会尽快查看并跟进。",
+      "Bug、启动失败、体验不顺——写下发生了什么。",
     forms: [
       {
         id: "bug",
@@ -69,14 +69,14 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
         kind: "feedback",
         title: "问题反馈",
         description:
-          "描述你遇到的问题。尽量写清具体表现与复现步骤，能帮助我们更快定位并修复。",
+          "写清表现与复现步骤，问题才找得到来路。",
         fields: [
           {
             name: "title",
             label: "标题",
             type: "text",
             required: true,
-            placeholder: "用一句话概括你遇到的问题",
+            placeholder: "一句话说清问题",
             maxLength: 200,
           },
           {
@@ -85,8 +85,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             type: "textarea",
             required: true,
             placeholder:
-              "请描述问题的具体表现、出现的频率，以及你期望的结果……",
-            help: "越具体越有助于我们复现和定位问题。",
+              "发生了什么，出现几次，你原本期望什么。",
             maxLength: 5000,
           },
           {
@@ -95,7 +94,6 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             type: "textarea",
             required: true,
             placeholder: "1. 打开……\n2. 点击……\n3. 出现……",
-            help: "请按顺序写出可以复现问题的操作步骤。",
             maxLength: 4000,
           },
           {
@@ -103,12 +101,11 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             label: "严重程度",
             type: "select",
             required: true,
-            help: "请选择最符合当前情况的严重程度。",
             options: [
-              { value: "low", label: "低 - 不影响正常使用" },
-              { value: "medium", label: "中 - 部分功能异常" },
-              { value: "high", label: "高 - 主要功能无法使用" },
-              { value: "critical", label: "严重 - 无法启动或数据丢失" },
+              { value: "low", label: "低 · 不影响使用" },
+              { value: "medium", label: "中 · 部分功能异常" },
+              { value: "high", label: "高 · 主要功能不可用" },
+              { value: "critical", label: "严重 · 无法启动或数据丢失" },
             ],
           },
           {
@@ -116,8 +113,8 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             label: "联系方式",
             type: "text",
             required: false,
-            placeholder: "邮箱、QQ 或其他联系方式（可选）",
-            help: "仅在需要向你补充了解情况时使用。",
+            placeholder: "邮箱或 QQ",
+            help: "仅在需要追问细节时联系你。",
             maxLength: 120,
           },
         ],
@@ -128,14 +125,14 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
         kind: "feedback",
         title: "功能建议",
         description:
-          "有想改进的地方，或者希望我们增加的新功能？欢迎把想法告诉我们。",
+          "缺了什么，哪里不顺——说说你想要的样子。",
         fields: [
           {
             name: "title",
             label: "标题",
             type: "text",
             required: true,
-            placeholder: "用一句话概括你的建议",
+            placeholder: "一句话说清建议",
             maxLength: 200,
           },
           {
@@ -144,8 +141,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             type: "textarea",
             required: true,
             placeholder:
-              "你希望增加什么功能？它解决了什么问题？可以描述你的使用场景和期望的体验……",
-            help: "可以写下你遇到的不便，以及你理想中的使用方式。",
+              "想要什么功能，解决什么问题，在什么场景下用。",
             maxLength: 5000,
           },
         ],
@@ -156,7 +152,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
     slug: "log",
     title: "日志上传",
     description:
-      "上传 Koring Launcher 的日志或崩溃报告，帮助我们定位启动失败、崩溃与兼容性问题。",
+      "启动失败或崩溃时，日志比描述更接近真相。",
     forms: [
       {
         id: "launcher-log",
@@ -164,14 +160,14 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
         kind: "log",
         title: "启动器日志上传",
         description:
-          "上传 Koring Launcher 的日志文件，并描述你遇到的问题。",
+          "上传 Launcher 日志，并写下当时发生了什么。",
         fields: [
           {
             name: "title",
             label: "标题",
             type: "text",
             required: true,
-            placeholder: "用一句话概括你遇到的问题",
+            placeholder: "一句话说清问题",
             maxLength: 200,
           },
           {
@@ -179,7 +175,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             label: "日志文件",
             type: "log",
             required: true,
-            help: "支持 .log / .txt 文本文件，最大 512 KB。日志通常位于启动器的 logs 目录中。",
+            help: ".log / .txt，最大 512 KB；通常在 Launcher 的 logs 目录。",
           },
           {
             name: "occurredAt",
@@ -187,7 +183,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             type: "text",
             required: false,
             placeholder: "例如：2026-12-26 22:00",
-            help: "大概的时间即可，方便我们对照日志内容。",
+            help: "用于与日志对照时间。",
             maxLength: 100,
           },
           {
@@ -196,7 +192,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             type: "textarea",
             required: true,
             placeholder:
-              "请描述发生了什么、你当时正在做什么，以及期望的结果……",
+              "当时在做什么，出现了什么，原本期望什么。",
             maxLength: 4000,
           },
         ],
@@ -207,14 +203,14 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
         kind: "log",
         title: "崩溃报告",
         description:
-          "游戏或启动器崩溃时，上传崩溃日志帮助我们更快定位原因。",
+          "崩溃之后，把日志留给我们。",
         fields: [
           {
             name: "title",
             label: "标题",
             type: "text",
             required: true,
-            placeholder: "用一句话概括崩溃情况",
+            placeholder: "一句话说清崩溃情况",
             maxLength: 200,
           },
           {
@@ -222,7 +218,7 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             label: "日志文件",
             type: "log",
             required: true,
-            help: "支持 .log / .txt 文本文件，最大 512 KB。",
+            help: ".log / .txt，最大 512 KB。",
           },
           {
             name: "gameVersion",
@@ -230,7 +226,6 @@ export const REPORT_NAMESPACES: Record<string, ReportNamespace> = {
             type: "text",
             required: false,
             placeholder: "例如：1.21.4 / Launcher 2.3.0",
-            help: "如果你记得的话，请填写游戏或启动器的版本号。",
             maxLength: 80,
           },
         ],

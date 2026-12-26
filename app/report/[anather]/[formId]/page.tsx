@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { ReportFormView } from "@/components/report/report-form-view";
 import { getReportSession } from "@/lib/report-auth";
 import {
@@ -79,14 +78,9 @@ export default async function ReportFormPage({
       </nav>
 
       <header className="mt-6 max-w-2xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="secondary" className="rounded-full px-2.5">
-            {REPORT_KIND_LABELS[form.kind]}
-          </Badge>
-          <span className="font-mono text-[11px] text-muted-foreground">
-            {form.fields.length} 个字段
-          </span>
-        </div>
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          {REPORT_KIND_LABELS[form.kind]} · {form.fields.length} 个字段
+        </p>
         <h1 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.15] tracking-tight">
           {form.title}
         </h1>
@@ -107,8 +101,7 @@ export default async function ReportFormPage({
       </div>
 
       <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-        提交即表示你同意 Koring Team
-        使用这些信息来跟进处理该反馈。请勿在描述或日志中留下密码、令牌等敏感信息。
+        请勿在描述或日志中留下密码、令牌等敏感信息。
       </p>
     </div>
   );
