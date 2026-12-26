@@ -25,6 +25,15 @@ const columns = [
     ],
   },
   {
+    title: "守则",
+    links: [
+      { label: "我们的责任与做事原则", href: "/principles" },
+      { label: "隐私条款", href: "/privacy" },
+      { label: "用户协议", href: "/terms" },
+      { label: "BETA 测试协议", href: "/beta-agreement" },
+    ],
+  },
+  {
     title: "伙伴",
     links: [
       { label: "瓴克科技", href: "https://lingke.ink/", external: true },
@@ -39,7 +48,7 @@ function Footer() {
   return (
     <footer className="border-t border-border/70">
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Link href="/" className="font-display text-2xl tracking-tight">
               Koring Team<span className="text-[#366EFA]">.</span>

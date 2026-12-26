@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Anthropic 式顶栏：左 logo、中类别（产品 / 策略 / 关于）展开菜单、
+ * Anthropic 式顶栏：左 logo、中类别（产品 / 守则 / 关于）展开菜单、
  * 右端「试试 Launcher」按钮。桌面 hover 或点击类别展开大面板，
  * 移动端折叠为分类手风琴。静止融入纸面，滚动后毛玻璃浮起。
  */
@@ -15,30 +15,28 @@ import { EASE } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
 type NavLink = { label: string; desc: string; href: string; external?: boolean };
-type Category = { label: string; intro: string; links: NavLink[] };
+type Category = { label: string; intro: string; links: NavLink[]; variant?: "apple" };
 
 const categories: Category[] = [
   {
     label: "产品",
     intro: "为玩家与创作者构建的工具与平台。",
+    variant: "apple",
     links: [
-      { label: "Koring Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
-      { label: "下载中心", desc: "Windows、macOS 与 Linux", href: "/launcher/download" },
-      { label: "注册账户", desc: "创建 Koring Account", href: "/account-signup" },
-      { label: "为玩家", desc: "我们围绕玩家做了什么", href: "/for-players" },
-      { label: "为创作者", desc: "我们围绕创作者做了什么", href: "/for-creators" },
-      { label: "Sanshe Play", desc: "Minecraft 综合性一体化设施平台", href: "https://docs.play.lenjing.work", external: true },
+      { label: "Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
+      { label: "Account", desc: "创建与管理 Koring Account", href: "/account-signup" },
+      { label: "ServerFox", desc: "服务器工具，见项目一览", href: "/#projects" },
+      { label: "SkinEditer", desc: "Minecraft 皮肤编辑器", href: "/for-creators" },
     ],
   },
   {
-    label: "策略",
-    intro: "降低门槛，支持创作，与社区共建。",
+    label: "守则",
+    intro: "我们对玩家、创作者与社区的承诺，写在明处。",
     links: [
-      { label: "玩家省心", desc: "把繁琐留给工具，把简单留给玩家", href: "/for-players" },
-      { label: "创作者被看见", desc: "出处明确，支持有着落", href: "/for-creators" },
-      { label: "MCDA", desc: "Minecraft 中国开发者联盟名录", href: "https://www.mcda.cn", external: true },
-      { label: "社区", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
-      { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
+      { label: "我们的责任与做事原则", desc: "对谁负责，按什么原则做事", href: "/principles" },
+      { label: "隐私条款", desc: "个人信息如何收集、使用与保护", href: "/privacy" },
+      { label: "用户协议", desc: "使用 Koring 产品的条款", href: "/terms" },
+      { label: "BETA 测试协议", desc: "参与 Beta 测试的规则", href: "/beta-agreement" },
     ],
   },
   {
@@ -46,30 +44,34 @@ const categories: Category[] = [
     intro: "Koring Team 与我们维护的项目。",
     links: [
       { label: "关于我们", desc: "我们是谁，在做什么", href: "/about" },
+      { label: "为玩家", desc: "我们围绕玩家做了什么", href: "/for-players" },
+      { label: "为创作者", desc: "我们围绕创作者做了什么", href: "/for-creators" },
       { label: "项目", desc: "工具、平台与创作者支持", href: "/#projects" },
       { label: "新闻", desc: "团队与产品的最新动态", href: "/news" },
-      { label: "Koring 账户", desc: "登录与账号管理", href: "https://account.koring.space", external: true },
+      { label: "MCDA", desc: "Minecraft 中国开发者联盟名录", href: "https://www.mcda.cn", external: true },
+      { label: "社区", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
+      { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
       { label: "GitHub", desc: "开源代码与协作", href: "https://github.com/lingke-net", external: true },
       { label: "联系", desc: "hi@lenjing.email", href: "mailto:hi@lenjing.email" },
     ],
   },
 ];
 
-function NavItem({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
+function NavItem({ link, onNavigate, apple }: { link: NavLink; onNavigate: () => void; apple?: boolean }) {
   const inner = (
     <>
-      <span className="flex items-center gap-1.5 font-display text-base font-medium tracking-tight">
+      <span className={apple ? "flex items-center gap-2 font-display text-[28px] font-semibold leading-tight tracking-tight" : "flex items-center gap-1.5 font-display text-base font-medium tracking-tight"}>
         {link.label}
         {link.external && (
           <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
         )}
       </span>
-      <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
+      <span className={apple ? "mt-1 block text-sm leading-relaxed text-muted-foreground" : "mt-0.5 block text-sm leading-relaxed text-muted-foreground"}>
         {link.desc}
       </span>
     </>
   );
-  const cls = "group block rounded-xl px-4 py-3 transition-colors hover:bg-secondary";
+  const cls = apple ? "group block border-b border-border/60 px-2 py-4 transition-colors last:border-b-0 hover:bg-secondary/60" : "group block rounded-xl px-4 py-3 transition-colors hover:bg-secondary";
   return link.external || link.href.startsWith("mailto:") ? (
     <a
       href={link.href}
@@ -218,7 +220,7 @@ function Header() {
           注册 Account
         </Link>
 
-        {/* 左侧菜单（滚动形态）：产品 / 策略 */}
+        {/* 左侧菜单：产品 / 守则 / 关于 */}
         <nav
           aria-label="主导航左"
           className={cn(
@@ -287,7 +289,7 @@ function Header() {
                   {activeCat.intro}
                 </p>
               </div>
-              <div className="col-span-8 grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-3">
+              <div className={activeCat.variant === "apple" ? "col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10" : "col-span-8 grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-3"}>
                 {activeCat.links.map((l, i) => (
                   <motion.div
                     key={l.label}
@@ -295,7 +297,7 @@ function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, delay: 0.04 + i * 0.04, ease: EASE }}
                   >
-                    <NavItem link={l} onNavigate={() => setActive(null)} />
+                    <NavItem link={l} apple={activeCat.variant === "apple"} onNavigate={() => setActive(null)} />
                   </motion.div>
                 ))}
               </div>
@@ -343,7 +345,7 @@ function Header() {
                       >
                         <div className="pb-3">
                           {c.links.map((l) => (
-                            <NavItem key={l.label} link={l} onNavigate={() => setOpen(false)} />
+                            <NavItem key={l.label} link={l} apple={c.variant === "apple"} onNavigate={() => setOpen(false)} />
                           ))}
                         </div>
                       </motion.div>

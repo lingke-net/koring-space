@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { LegalPage } from "@/components/legal-page";
+
+export const metadata: Metadata = {
+  title: "Koring Team 产品用户协议 — Koring Team",
+  description: "使用 Koring Launcher 及相关服务前请阅读本协议。",
+};
+
+export default function TermsPage() {
+  return (
+    <LegalPage
+      eyebrow="守则"
+      title="Koring Team 产品用户协议"
+      meta="更新日期：2026年7月4日 · 生效日期：2026年6月1日"
+      intro="欢迎您使用 Koring Launcher！在使用我们的产品和服务之前，请您仔细阅读本协议。"
+      sections={[
+        { title: "服务条款的接受", body: [
+          "1.1 本协议是您与深圳领科网络科技有限公司（以下简称“我们”）之间关于使用 Koring Launcher 软件及相关服务所订立的协议。",
+          "1.2 您一旦注册、登录、使用本软件及相关服务，即视为您已充分理解并同意本协议的全部内容。",
+        ]},
+        { title: "服务内容", body: [
+          "2.1 Koring Launcher 是一款 Minecraft 启动器，为您提供游戏版本管理、模组管理、实例管理等功能。",
+          "2.2 我们保留随时变更、暂停或终止部分或全部服务的权利。",
+        ]},
+        { title: "用户行为规范", body: [
+          "3.1 您在使用本软件时，应遵守中华人民共和国相关法律法规。",
+          "3.2 您不得利用本软件从事任何违法违规活动。",
+          "3.3 您应妥善保管您的账户信息，因您的原因导致的账户安全问题，我们不承担责任。",
+        ]},
+        { title: "知识产权", body: [
+          "4.1 本软件的所有知识产权归深圳领科网络科技有限公司所有。",
+          "4.2 未经授权，您不得复制、修改、传播本软件的任何部分。",
+        ]},
+        { title: "免责声明", body: [
+          "5.1 本软件按“现状”提供服务，我们不对其适用性、准确性做出任何明示或暗示的保证。",
+          "5.2 对于因不可抗力或非我们可控的原因导致的服务中断或数据丢失，我们不承担责任。",
+        ]},
+        { title: "协议修改", body: [
+          "6.1 我们有权根据需要不时修改本协议，并在本软件中公布。",
+          "6.2 修改后的协议一经公布即替代原来的协议。您应定期查阅本协议。",
+        ]},
+        { title: "联系方式", body: [
+          "如您对本协议有任何疑问，请联系我们：邮箱：support-koring-app@lenjing.email",
+        ]},
+      ]}
+    />
+  );
+}
