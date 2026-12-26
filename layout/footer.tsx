@@ -7,6 +7,7 @@ const columns = [
     title: "产品",
     links: [
       { label: "Koring Launcher", href: "/launcher" },
+      { label: "项目一览", href: "/projects" },
       { label: "下载中心", href: "/launcher/download" },
       { label: "Sanshe Play", href: "https://docs.play.lenjing.work", external: true },
       { label: "MChine Space", href: "https://mchine.space", external: true },

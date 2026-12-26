@@ -26,7 +26,7 @@ const categories: Category[] = [
     links: [
       { label: "Launcher", desc: "跨平台 Minecraft 桌面启动器", href: "/launcher" },
       { label: "Account", desc: "创建与管理 Koring Account", href: "/account-signup" },
-      { label: "ServerFox", desc: "服务器工具，见项目一览", href: "/#projects" },
+      { label: "ServerFox", desc: "服务器工具，见项目一览", href: "/projects" },
       { label: "SkinEditer", desc: "Minecraft 皮肤编辑器", href: "/for-creators" },
     ],
   },
@@ -56,7 +56,7 @@ const categories: Category[] = [
       {
         title: "项目与动态",
         links: [
-          { label: "项目", desc: "工具、平台与创作者支持", href: "/#projects" },
+          { label: "项目", desc: "工具、平台与创作者支持", href: "/projects" },
           { label: "新闻", desc: "团队与产品的最新动态", href: "/news" },
         ],
       },
