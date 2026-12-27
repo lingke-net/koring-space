@@ -44,6 +44,7 @@ const categories: Category[] = [
         links: [
           { label: "Status", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
           { label: "Community", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
+          { label: "Support", desc: "问题、建议，或一份日志", href: "/report" },
         ],
       },
     ],

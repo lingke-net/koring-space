@@ -43,7 +43,7 @@ const columns: { title: string; links: { label: string; href: string; external?:
     links: [
       { label: "服务状态", href: "https://status.koring.space", external: true },
       { label: "Community", href: "https://community.koring.space/", external: true },
-      { label: "支持", href: "https://support.lingke.ink", external: true },
+      { label: "Support", href: "/report" },
     ],
   },
   {
