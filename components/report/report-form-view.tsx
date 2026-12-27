@@ -28,7 +28,6 @@ import {
 } from "@/lib/report-forms";
 import type { ReportUser } from "@/lib/report-auth";
 import { reportAuthErrorMessage } from "@/components/report/auth-error-message";
-import { SignOutButton } from "@/components/report/sign-out-button";
 
 /** 与 /api/report/submit 保持一致：512 KB */
 const MAX_LOG_BYTES = 524288;
@@ -240,7 +239,6 @@ export function ReportFormView({
   const [pending, setPending] = useState(false);
   const [submitError, setSubmitError] = useState<SubmitError | null>(null);
   const [success, setSuccess] = useState<SubmitSuccess | null>(null);
-  const [avatarFailed, setAvatarFailed] = useState(false);
   /** 幂等键：首次提交时生成；提交成功后换新 */
   const clientRequestIdRef = useRef<string | null>(null);
 
@@ -419,11 +417,6 @@ export function ReportFormView({
     }
   }
 
-  const avatarUrl =
-    user && user.picture && !avatarFailed ? user.picture : null;
-  const initial = user
-    ? (Array.from(user.name.trim())[0] ?? "K").toUpperCase()
-    : "K";
 
   function renderField(field: ReportField): ReactNode {
     const fieldId = `${idPrefix}-${field.name}`;
@@ -512,7 +505,7 @@ export function ReportFormView({
       const reading = readingLog === field.name;
       return (
         <div key={field.name} className="space-y-2">
-          <label htmlFor={fieldId} className="block text-sm font-medium">
+          <label htmlFor={fieldId} className="block font-display text-base font-semibold tracking-tight">
             {labelContent}
           </label>
           <input
@@ -567,7 +560,7 @@ export function ReportFormView({
     if (field.type === "select") {
       return (
         <div key={field.name} className="space-y-2">
-          <label htmlFor={fieldId} className="block text-sm font-medium">
+          <label htmlFor={fieldId} className="block font-display text-base font-semibold tracking-tight">
             {labelContent}
           </label>
           <select
@@ -580,7 +573,7 @@ export function ReportFormView({
             aria-describedby={describedBy}
             onChange={(event) => updateValue(field.name, event.target.value)}
             className={cn(
-              "h-11 w-full rounded-full border border-input bg-background px-4 text-[15px] outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive dark:bg-input/30",
+              "h-12 w-full rounded-full border border-input bg-background px-5 text-[15px] outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive dark:bg-input/30",
               textValue === "" && "text-muted-foreground",
             )}
           >
@@ -603,7 +596,7 @@ export function ReportFormView({
     if (field.type === "textarea") {
       return (
         <div key={field.name} className="space-y-2">
-          <label htmlFor={fieldId} className="block text-sm font-medium">
+          <label htmlFor={fieldId} className="block font-display text-base font-semibold tracking-tight">
             {labelContent}
           </label>
           <Textarea
@@ -618,7 +611,7 @@ export function ReportFormView({
             aria-invalid={invalid}
             aria-describedby={describedBy}
             onChange={(event) => updateValue(field.name, event.target.value)}
-            className="min-h-28 rounded-2xl px-4 py-3.5 text-[15px] md:text-[15px]"
+            className="min-h-36 rounded-2xl px-5 py-4 text-[15px] md:text-[15px]"
           />
           {helpAndError}
         </div>
@@ -627,7 +620,7 @@ export function ReportFormView({
 
     return (
       <div key={field.name} className="space-y-2">
-        <label htmlFor={fieldId} className="block text-sm font-medium">
+        <label htmlFor={fieldId} className="block font-display text-base font-semibold tracking-tight">
           {labelContent}
         </label>
         <Input
@@ -643,7 +636,7 @@ export function ReportFormView({
           aria-invalid={invalid}
           aria-describedby={describedBy}
           onChange={(event) => updateValue(field.name, event.target.value)}
-          className="h-11 rounded-full px-4 text-[15px] md:text-[15px]"
+          className="h-12 rounded-full px-5 text-[15px] md:text-[15px]"
         />
         {helpAndError}
       </div>
@@ -669,9 +662,9 @@ export function ReportFormView({
         // 授权门禁：未授权时不渲染表单字段
         <section
           aria-labelledby={`${idPrefix}-auth-title`}
-          className="rounded-xl border border-border/70 bg-card p-6 md:p-8"
+          className="border-y border-border/70 py-12 text-center"
         >
-          <span className="flex size-11 items-center justify-center rounded-full bg-secondary text-foreground">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-secondary text-foreground">
             <Lock className="size-5" aria-hidden="true" />
           </span>
           <h2
@@ -680,11 +673,11 @@ export function ReportFormView({
           >
             先授权，再填写
           </h2>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground">
             在 Koring Account
             页面确认授权后返回此处填写。报告关联你的身份，本站不接触你的密码。
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Button
               asChild
               className="h-11 rounded-full px-6 text-[15px] font-semibold"
@@ -708,64 +701,19 @@ export function ReportFormView({
           aria-busy={pending || undefined}
           className="space-y-5"
         >
-          {/* 已授权：身份条 */}
-          <div className="rounded-xl border border-border/70 bg-card p-4 sm:p-5">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex min-w-0 items-center gap-3">
-                {avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={avatarUrl}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    onError={() => setAvatarFailed(true)}
-                    className="size-10 shrink-0 rounded-full border border-border object-cover"
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary font-display text-base font-semibold text-foreground"
-                  >
-                    {initial}
-                  </span>
-                )}
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">{user.name}</p>
-                  {user.email ? (
-                    <p className="truncate text-xs text-muted-foreground">
-                      {user.email}
-                    </p>
-                  ) : null}
-                </div>
-              </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-2">
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-9 rounded-full px-4 text-sm"
-                >
-                  <a href={authorizeHref}>切换账号</a>
-                </Button>
-                <SignOutButton />
-              </div>
-            </div>
-            <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
-              <ShieldCheck
-                className="mt-0.5 size-3.5 shrink-0"
-                aria-hidden="true"
-              />
-              以此身份提交；本站不保存你的密码。
-            </p>
-          </div>
-
           {/* 表单字段 */}
-          <section
-            aria-label="表单内容"
-            className="rounded-xl border border-border/70 bg-card p-5 md:p-7"
-          >
-            <div className="space-y-6">
-              {form.fields.map((field) => renderField(field))}
-            </div>
+          <section aria-label="表单内容" className="border-t border-border/70">
+            {form.fields.map((field, index) => (
+              <div
+                key={field.name}
+                className="grid gap-3 border-b border-border/70 py-7 md:grid-cols-[3rem_1fr] md:gap-6"
+              >
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground md:pt-1">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>{renderField(field)}</div>
+              </div>
+            ))}
           </section>
 
           {/* 成功回执（位于提交按钮附近，提交后立即可见） */}

@@ -53,7 +53,7 @@ export default async function ReportFormPage({
     typeof query?.auth_error === "string" ? query.auth_error : null;
 
   return (
-    <div className="pb-24 pt-10 md:pt-14">
+    <div className="mx-auto max-w-3xl pb-24 pt-8 md:pt-10">
       <nav
         aria-label="面包屑"
         className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
@@ -77,19 +77,19 @@ export default async function ReportFormPage({
         </span>
       </nav>
 
-      <header className="mt-6 max-w-2xl">
+      <header className="mt-10 text-center md:mt-14">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
           {REPORT_KIND_LABELS[form.kind]} · {form.fields.length} 个字段
         </p>
-        <h1 className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.15] tracking-tight">
+        <h1 className="mt-4 font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.15] tracking-tight">
           {form.title}
         </h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">
           {form.description}
         </p>
       </header>
 
-      <div className="mt-8 max-w-3xl">
+      <div className="mt-12">
         <ReportFormView
           key={form.id}
           form={form}
@@ -100,7 +100,7 @@ export default async function ReportFormPage({
         />
       </div>
 
-      <p className="mt-6 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">
         请勿在描述或日志中留下密码、令牌等敏感信息。
       </p>
     </div>
