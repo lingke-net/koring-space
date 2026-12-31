@@ -224,11 +224,12 @@ function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
+        "fixed inset-x-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
         scrolled || open || active
           ? "border-b border-border/70 bg-background/80 backdrop-blur-xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent",
       )}
+      style={{ top: "var(--koring-banner-h, 0px)" }}
       onMouseLeave={() => setActive(null)}
     >
       <div className="relative mx-auto h-16 w-full max-w-6xl px-5 sm:px-8">

@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     news: News;
     comments: Comment;
+    'legal-documents': LegalDocument;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
+    'legal-documents': LegalDocumentsSelect<false> | LegalDocumentsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -91,8 +93,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -221,6 +227,47 @@ export interface Comment {
   createdAt: string;
 }
 /**
+ * 用户协议与隐私策略的版本管理。前台 /terms、/privacy 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy 同步返回最新版。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-documents".
+ */
+export interface LegalDocument {
+  id: number;
+  type: 'terms' | 'privacy';
+  title: string;
+  /**
+   * 可选，如 2026-07-04 或 v2.1
+   */
+  version?: string | null;
+  /**
+   * 前台与接口取发布日期最新的一版
+   */
+  publishedAt: string;
+  /**
+   * 显示在标题下方，可选
+   */
+  intro?: string | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -259,6 +306,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'comments';
         value: number | Comment;
+      } | null)
+    | ({
+        relationTo: 'legal-documents';
+        value: number | LegalDocument;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -377,6 +428,21 @@ export interface CommentsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-documents_select".
+ */
+export interface LegalDocumentsSelect<T extends boolean = true> {
+  type?: T;
+  title?: T;
+  version?: T;
+  publishedAt?: T;
+  intro?: T;
+  body?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -414,6 +480,77 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * 全站设置。Header Banner 显示在页面最顶部。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  headerBanner?: {
+    enabled?: boolean | null;
+    /**
+     * 横幅文字，一句话为宜
+     */
+    content?: string | null;
+    /**
+     * CSS 颜色，如 #1d4ed8；非法值前台自动回退默认色
+     */
+    backgroundColor?: string | null;
+    /**
+     * CSS 颜色，如 #1d4ed8；非法值前台自动回退默认色
+     */
+    textColor?: string | null;
+    /**
+     * CSS 颜色，如 #1d4ed8；非法值前台自动回退默认色
+     */
+    buttonColor?: string | null;
+    showButton?: boolean | null;
+    buttonText?: string | null;
+    /**
+     * 站内路径或完整 URL
+     */
+    buttonLink?: string | null;
+    dismissible?: boolean | null;
+    countdownEnabled?: boolean | null;
+    /**
+     * 到时横幅自动隐藏
+     */
+    countdownTo?: string | null;
+    /**
+     * 关闭记录写入 cookie koring-banner-<ID>；换一个 ID 后已关闭的用户会重新看到横幅
+     */
+    cookieId?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  headerBanner?:
+    | T
+    | {
+        enabled?: T;
+        content?: T;
+        backgroundColor?: T;
+        textColor?: T;
+        buttonColor?: T;
+        showButton?: T;
+        buttonText?: T;
+        buttonLink?: T;
+        dismissible?: T;
+        countdownEnabled?: T;
+        countdownTo?: T;
+        cookieId?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -9,9 +9,11 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { Comments } from "./collections/Comments";
+import { LegalDocuments } from "./collections/LegalDocuments";
 import { Media } from "./collections/Media";
 import { News } from "./collections/News";
 import { Users } from "./collections/Users";
+import { SiteSettings } from "./globals/SiteSettings";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -54,7 +56,8 @@ export default buildConfig({
       },
     },
   },
-  collections: [Users, Media, News, Comments],
+  collections: [Users, Media, News, Comments, LegalDocuments],
+  globals: [SiteSettings],
   editor: lexicalEditor(),
   i18n: {
     supportedLanguages: { zh },
