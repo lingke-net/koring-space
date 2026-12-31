@@ -33,8 +33,7 @@ function Row({
 const toc = [
   { id: "tools", no: "01", label: "工具清单" },
   { id: "workflow", no: "02", label: "工作流程" },
-  { id: "provenance", no: "03", label: "出处与名录" },
-  { id: "support", no: "04", label: "支持与联系" },
+  { id: "support", no: "03", label: "支持与联系" },
 ];
 
 const tools = [
@@ -70,12 +69,12 @@ const workflow = [
     desc: "皮肤、服务器工具、界面组件——先有趁手的工具，想法才落得了地。我们把自己创作时缺的东西，做成所有人都能用的工具。",
   },
   {
-    title: "写清出处",
-    desc: "作品归谁，从一开始就写清楚。名录收录只有两条路：开发者本人上传，或联盟收录后由本人认领。防的是冒名盗运，护的是创作者的名字。",
+    title: "打磨细节",
+    desc: "工具的价值在细节里。预览、图层、配置与反馈，每一处顺手，都是替创作者省下的时间。",
   },
   {
     title: "被看见",
-    desc: "作品有了明确的出处与归属，才谈得上被发现、被引用、被尊重。社区与平台让认真做内容的人站到台前。",
+    desc: "作品完成之后，还需要被发现、被引用、被尊重。社区与平台让认真做内容的人站到台前。",
   },
   {
     title: "获得支持",
@@ -139,14 +138,14 @@ export function CreatorsPage() {
           </h1>
           <div className="lg:col-span-5 lg:pt-3">
             <p className="leading-relaxed text-muted-foreground">
-              创作不只需要灵感，还需要工具、出处与支持。
+              创作不只需要灵感，还需要工具与支持。
               我们围绕创作者做的事，都摆在这张工作台上：
-              工具清单、工作流程、名录机制与支持渠道，逐项可查。
+              工具清单、工作流程与支持渠道，逐项可查。
             </p>
             <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-border/70 pt-4 font-mono text-xs">
               {[
                 ["工具", "3 件"],
-                ["名录", "MCDA 成员"],
+                ["平台", "MChine Space"],
                 ["基金", "100 万 RMB"],
               ].map(([k, v]) => (
                 <div key={k}>
@@ -172,7 +171,7 @@ export function CreatorsPage() {
             />
           </div>
           <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
-            FIG. 01 — 搭建。工具、出处与支持，缺一不可。
+            FIG. 01 — 搭建。工具与支持，缺一不可。
           </figcaption>
         </figure>
       </Row>
@@ -262,56 +261,9 @@ export function CreatorsPage() {
             </ol>
           </section>
 
-          {/* 03 出处与名录：规格框 */}
-          <section id="provenance" className="mt-24 scroll-mt-28">
-            <SectionHead no="03" title="出处与名录" note="MCDA / MEMBER" />
-            <Row className="mt-8">
-              <div className="rounded-lg border border-border">
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border/70 px-6 py-5 md:px-8">
-                  <h3 className="font-display text-xl font-semibold">
-                    MCDA · Minecraft 中国开发者联盟
-                  </h3>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    身份：组织成员（非执行机构）
-                  </span>
-                </div>
-                <div className="grid md:grid-cols-2">
-                  <div className="border-b border-border/70 px-6 py-6 md:border-b-0 md:border-r md:px-8">
-                    <p className="font-mono text-xs text-blue-600 dark:text-blue-400">路线 A</p>
-                    <h4 className="mt-2 font-display text-lg font-semibold">本人上传</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      开发者亲自把作品收录进名录，出处从第一天起就明确。
-                    </p>
-                  </div>
-                  <div className="px-6 py-6 md:px-8">
-                    <p className="font-mono text-xs text-blue-600 dark:text-blue-400">路线 B</p>
-                    <h4 className="mt-2 font-display text-lg font-semibold">事后认领</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      联盟先行收录，开发者随后认领。谁的作品，写得清清楚楚。
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 px-6 py-5 md:px-8">
-                  <p className="text-sm text-muted-foreground">
-                    来源机制防的是冒名盗运。我们作为成员参与其中。
-                  </p>
-                  <a
-                    href="https://www.mcda.cn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm text-blue-600 hover:underline dark:text-blue-400"
-                  >
-                    访问名录 mcda.cn
-                    <ArrowUpRight className="size-4" />
-                  </a>
-                </div>
-              </div>
-            </Row>
-          </section>
-
-          {/* 04 支持与联系 */}
+          {/* 03 支持与联系 */}
           <section id="support" className="mt-24 scroll-mt-28">
-            <SectionHead no="04" title="支持与联系" note="SUPPORT / 4 ENTRIES" />
+            <SectionHead no="03" title="支持与联系" note="SUPPORT / 4 ENTRIES" />
             {support.map((item, i) => (
               <Row key={item.name} delay={i * 0.06}>
                 <a
@@ -337,7 +289,7 @@ export function CreatorsPage() {
             ))}
             <Row className="mt-12">
               <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-                作品的归属清楚，支持的路径畅通，
+                工具趁手，支持的路径畅通，
                 创作才不是一个人的事。
               </p>
             </Row>

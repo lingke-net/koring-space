@@ -4,7 +4,7 @@ import { CreatorsPage } from "@/components/for-creators/creators-page";
 export const metadata: Metadata = {
   title: "为创作者 — Koring Team",
   description:
-    "把作品做出来，也让它被看见。创作工具、工作流程、MCDA 名录出处机制与创作者支持，逐项可查。",
+    "把作品做出来，也让它被看见。创作工具、工作流程与创作者支持，逐项可查。",
 };
 
 /**
