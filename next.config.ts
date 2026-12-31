@@ -4,7 +4,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // OpenTunnel 测试站的 HMR 跨源放行（仅 dev 生效）
   allowedDevOrigins: ["koring.xb7wbchlow5p.opentunnel.xyz"],
-  // Next 16.3 起 viewTransition 已稳定，无需 experimental 开关
+  experimental: {
+    // 客户端路由缓存：切回刚看过的页面不重新请求，切换更跟手
+    staleTimes: { dynamic: 30, static: 180 },
+  },
   // 允许用 NEXT_DIST_DIR 把构建产物与 dev 的 .next 分开，避免互相覆盖
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // 静态素材长缓存：public 下图片/截图文件名不变时浏览器与 CDN 直接复用，

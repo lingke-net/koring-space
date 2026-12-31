@@ -32,6 +32,13 @@ export function HeaderBanner({ settings }: { settings: HeaderBannerSettings }) {
   const expired = countdownTo !== null && now >= countdownTo;
 
   useEffect(() => {
+    // 已关闭过则不显示（cookie 由关闭动作写入）
+    if (document.cookie.includes(`${bannerCookieName(settings.cookieId)}=`)) {
+      setVisible(false);
+    }
+  }, [settings.cookieId]);
+
+  useEffect(() => {
     if (countdownTo === null) return;
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);

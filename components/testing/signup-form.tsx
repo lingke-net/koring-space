@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export type SignupField = {
@@ -60,9 +61,9 @@ export function TestingSignupForm({
       <div className="rounded-xl border border-border bg-[#f5f5f7] px-6 py-8 dark:bg-[#1d1d1f]">
         <p className="font-display text-lg font-semibold">报名已提交</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{message}</p>
-        <a href="/testing/my" className="mt-4 inline-block text-sm text-blue-600 hover:underline dark:text-blue-400">
+        <Link href="/testing/my" className="mt-4 inline-block text-sm text-blue-600 hover:underline dark:text-blue-400">
           查看我的报名
-        </a>
+        </Link>
       </div>
     );
   }
