@@ -26,6 +26,9 @@ importers:
       '@payloadcms/translations':
         specifier: ^3.97.0
         version: 3.97.0
+      '@payloadcms/ui':
+        specifier: 3.97.0
+        version: 3.97.0(@types/react@19.2.17)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.7)(@types/node@20.19.43)(babel-plugin-macros@3.1.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(sass@1.77.4))(payload@3.97.0(graphql@16.16.0)(typescript@5.9.3))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(typescript@5.9.3)
       '@radix-ui/react-use-controllable-state':
         specifier: ^1.2.2
         version: 1.2.3(@types/react@19.2.17)(react@19.2.9)
@@ -7321,7 +7324,7 @@ snapshots:
 
   '@floating-ui/react-dom@2.1.8(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
     dependencies:
-      '@floating-ui/dom': 1.7.6
+      '@floating-ui/dom': 1.8.1
       react: 19.2.9
       react-dom: 19.2.9(react@19.2.9)
 
@@ -12528,7 +12531,7 @@ snapshots:
       '@babel/runtime': 7.29.20
       '@emotion/cache': 11.14.0
       '@emotion/react': 11.14.0(@types/react@19.2.17)(react@19.2.9)
-      '@floating-ui/dom': 1.7.6
+      '@floating-ui/dom': 1.8.1
       '@types/react-transition-group': 4.4.12(@types/react@19.2.17)
       memoize-one: 6.0.0
       prop-types: 15.8.1
