@@ -63,6 +63,7 @@ const categories: Category[] = [
       {
         title: "协议",
         links: [
+          { label: "全部协议", desc: "全部协议与当前版本", href: "/agreements" },
           { label: "用户协议", desc: "使用 Koring 产品的条款", href: "/terms" },
           { label: "BETA 测试协议", desc: "参与 Beta 测试的规则", href: "/beta-agreement" },
         ],

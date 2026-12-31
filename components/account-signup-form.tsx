@@ -236,7 +236,15 @@ export function AccountSignupForm() {
 
         {/* 底部小字 */}
         <p {...rise(550)} className="signup-rise mt-16 text-xs text-white/70">
-          Koring Account · Koring Team
+          继续注册表示您同意我们的
+          <Link
+            href="/agreements"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+          >
+            协议
+          </Link>
         </p>
         </div>
 

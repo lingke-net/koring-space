@@ -20,6 +20,7 @@ const columns: { title: string; links: { label: string; href: string; external?:
     title: "守则",
     links: [
       { label: "责任与原则", href: "/principles" },
+      { label: "全部协议", href: "/agreements" },
       { label: "用户协议", href: "/terms" },
       { label: "BETA 测试协议", href: "/beta-agreement" },
       { label: "隐私条款", href: "/privacy" },
