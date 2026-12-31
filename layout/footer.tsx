@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_BUILD_LABEL, SITE_VERSION } from "@/lib/site-build";
+import { StatusWidget } from "@/components/status-widget";
 
 const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
   {
@@ -93,6 +94,7 @@ function Footer() {
                   className="h-auto w-32"
                 />
               </a>
+              <StatusWidget />
             </div>
           </div>
 

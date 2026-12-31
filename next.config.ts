@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   },
   // 允许用 NEXT_DIST_DIR 把构建产物与 dev 的 .next 分开，避免互相覆盖
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // Flashduty RUM 错误堆栈还原：生产构建产出浏览器 sourcemap，
+  // 构建后由 scripts/upload-sourcemaps.mjs 上传（Vercel build:vercel 串联）
+  productionBrowserSourceMaps: true,
   // 静态素材长缓存：public 下图片/截图文件名不变时浏览器与 CDN 直接复用，
   // 避免重复下载计费。换图请换文件名，否则最长一天后才更新。
   async headers() {

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev --turbo",
     "build": "next build",
+    "build:vercel": "next build && node scripts/upload-sourcemaps.mjs",
     "start": "next start",
     "lint": "eslint",
     "payload": "payload",
@@ -16,6 +17,7 @@
     "migrate:status": "PAYLOAD_USE_DIRECT=true payload migrate:status"
   },
   "dependencies": {
+    "@flashcatcloud/browser-rum": "0.8.3",
     "@floating-ui/dom": "^1.7.6",
     "@payloadcms/db-postgres": "^3.97.0",
     "@payloadcms/next": "^3.97.0",
