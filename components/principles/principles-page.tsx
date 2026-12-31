@@ -7,131 +7,77 @@ import { motion, useReducedMotion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/**
- * 原则页专属动画：章节分隔线从左向右展开，
- * 序号与标题随之逐章显现，像一份报告逐页翻开。
- */
-function Chapter({
-  no,
-  title,
-  body,
-  flip,
+/** 与玩家页同族的入场：文字短距离上浮，图片轻微缩放落定。 */
+function Settle({
+  children,
+  delay = 0,
+  className,
 }: {
-  no: string;
-  title: string;
-  body: string[];
-  flip?: boolean;
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
 }) {
   const reduce = useReducedMotion();
   return (
-    <section className="relative py-14 md:py-20">
-      <motion.div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px origin-left bg-foreground/70 dark:bg-foreground/50"
-        initial={reduce ? false : { scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 1.1, ease: EASE }}
-      />
-      <div
-        className={`grid gap-8 md:grid-cols-12 md:gap-10 ${
-          flip ? "md:[direction:rtl]" : ""
-        }`}
-      >
-        <motion.div
-          className="md:col-span-3 md:[direction:ltr]"
-          initial={reduce ? false : { opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <span className="font-mono text-sm text-blue-600 dark:text-blue-400">
-            原则 {no} / 05
-          </span>
-          <span
-            aria-hidden
-            className="mt-2 block font-display text-[6rem] font-semibold leading-none text-foreground/10 dark:text-foreground/15 md:text-[8rem]"
-          >
-            {no}
-          </span>
-        </motion.div>
-        <motion.div
-          className="md:col-span-9 md:[direction:ltr]"
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.9, delay: 0.12, ease: EASE }}
-        >
-          <h2 className="font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.15]">
-            {title}
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-10">
-            {body.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-[1.05rem] leading-[1.9] text-muted-foreground"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </section>
+    <motion.div
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
 const principles = [
   {
-    no: "01",
-    title: "对玩家负责",
+    title: "站在用户角度",
     body: [
-      "工具的职责是把繁琐留给自己，把简单留给玩家。启动游戏、管理实例、维护账号，每一步都应当清楚、可靠、可预期。",
-      "玩家的账号凭据与游戏数据属于玩家。凭据加密保存在本机，数据处理以隐私条款为准；我们不以收集数据为目的做产品。",
+      "做每一个决定之前，先站在使用它的人那边想一遍：这一步是否清楚，代价由谁承担，出了问题找谁。工具的职责是把繁琐留给自己，把简单留给用户。",
+      "站在用户角度，不是一句姿态。功能取舍、默认设置与文案措辞，都以使用者的实际处境为准，而不是以我们的方便为准。",
     ],
   },
   {
-    no: "02",
-    title: "对创作者负责",
+    title: "明辨是非",
     body: [
-      "创作者的作品应当有明确的出处。我们是 MCDA（Minecraft 中国开发者联盟）的成员。",
-      "平台与基金服务于同一件事：让认真做内容的人获得支持，让好作品抵达更多玩家。支持的规则与结果应当公开、可查。",
+      "对的就坚持，错的就改，不含糊。不夸大，不编造：用户数量、性能数据与合作关系，只写经得起核对的内容；做不到的事，明确说做不到。",
+      "涉及他人作品与署名时，分清归属、尊重规则。我们是 MCDA（Minecraft 中国开发者联盟）的成员，与社区协作时尊重各自的规则与署名。",
     ],
   },
   {
-    no: "03",
-    title: "把产品当正式产品做",
+    title: "隐私保护",
     body: [
-      "发布即承诺。功能以正式产品的标准交付：说明准确、行为稳定、问题有人回应。测试版本明确标注风险，参与规则写在 Beta 测试协议里。",
-      "不夸大，不编造。用户数量、性能数据与合作关系，只写经得起核对的内容；做不到的事，明确说做不到。",
+      "用户的数据属于用户。我们不收集非必要信息，不以收集数据为目的做产品；确需处理的数据，以隐私条款为准，写在明处。",
+      "账号凭据加密保存在本机。能留在用户设备上的，就不送到服务器；能不问的，就不问。",
     ],
   },
   {
-    no: "04",
-    title: "公开与可问责",
+    title: "公开与责任",
     body: [
-      "产品动态与服务状态公开，问题在社区里直接沟通。出错时先说明影响与处理，再谈原因；修复后留下记录。",
-      "协议与条款写在明处：用户协议、隐私条款与本页共同构成我们的守则。变更时注明日期，重大变更显著提示。",
+      "我们为所有公开信息承担责任。产品动态、服务状态与守则文件公开可查；发布即承诺，说明准确、行为稳定、问题有人回应。",
+      "出错时先说明影响与处理，再谈原因；修复后留下记录。协议与条款变更时注明日期，重大变更显著提示。",
     ],
   },
   {
-    no: "05",
     title: "与社区共建",
     body: [
       "成员来自 Minecraft 玩家与开发者社区。反馈是产品的一部分：认真读，逐条回应，采纳与否都给出理由。",
-      "我们是生态的参与者，不是旁观者。与联盟、开发者和玩家社区协作时，尊重各自的规则与署名。",
+      "我们是生态的参与者，不是旁观者。与玩家、开发者和社区一起，把工具做得更好，也让认真做内容的人获得支持。",
     ],
   },
 ];
 
 const commitments = [
-  "账号凭据加密保存在本机",
-  "不以收集数据为目的做产品",
-  "测试版本明确标注风险",
-  "不夸大，不编造，只写经得起核对的内容",
+  "站在用户角度，思考我们的所作所为",
+  "明辨是非，对的坚持，错的就改",
+  "不收集非必要信息，能留在本机的不送上服务器",
+  "为所有公开信息承担责任，只写经得起核对的内容",
+  "与社区共同建造，反馈逐条回应并给出理由",
+  "测试版本明确标注风险，参与规则写在协议里",
   "出错先说明影响与处理，修复后留下记录",
   "守则变更注明日期，重大变更显著提示",
-  "反馈逐条回应，采纳与否都给出理由",
 ];
 
 const documents = [
@@ -151,84 +97,125 @@ const documents = [
   { name: "Support", note: "问题反馈与支持入口", href: "/report" },
 ];
 
+function PrincipleCard({
+  index,
+  title,
+  body,
+  wide = false,
+}: {
+  index: number;
+  title: string;
+  body: string[];
+  wide?: boolean;
+}) {
+  return (
+    <article className="h-full overflow-hidden rounded-xl bg-[#f5f5f7] dark:bg-[#1d1d1f]">
+      <div className="px-7 py-10 md:px-10 md:py-12">
+        <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+          原则 {String(index + 1).padStart(2, "0")}
+        </p>
+        <h3 className="mt-3 font-display text-2xl font-semibold leading-snug md:text-3xl">
+          {title}
+        </h3>
+        <div
+          className={`mt-4 grid gap-4 leading-relaxed text-muted-foreground ${
+            wide ? "md:grid-cols-2 md:gap-10" : ""
+          }`}
+        >
+          {body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function PrinciplesPage() {
   const reduce = useReducedMotion();
   return (
-    <div className="pb-28 pt-14 md:pb-36 md:pt-20">
-      {/* 宣言开场 */}
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: EASE }}
-      >
-        <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-          守则
-        </p>
-        <h1 className="mt-5 font-display text-[clamp(2.9rem,7.5vw,6rem)] font-semibold leading-[1.08]">
-          责任写在明处，
-          <br />
-          原则落在取舍里。
-        </h1>
-        <div className="mt-10 grid gap-6 md:grid-cols-12">
-          <p className="text-lg leading-[1.9] text-muted-foreground md:col-span-7">
-            Koring Team 为玩家与创作者构建工具。
-            这页写下我们对谁负责、按什么原则做事——
-            不是口号，而是我们做取舍时的依据。
+    <div className="pb-28 md:pb-36">
+      {/* 宣言 */}
+      <section className="pt-20 md:pt-28">
+        <Settle>
+          <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
+            守则
           </p>
-          <p className="font-mono text-xs leading-relaxed text-muted-foreground md:col-span-5 md:pt-2 md:text-right">
-            五条原则 · 一份承诺清单
+          <h1 className="mt-5 font-display text-[clamp(2.9rem,7.5vw,6rem)] font-semibold leading-[1.08]">
+            责任写在明处，
             <br />
-            守则文件索引附于页末
+            原则落在取舍里。
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            Koring Team 为玩家与创作者构建工具。
+            这页写下我们做事的五条原则——不是口号，
+            而是每一次取舍时的依据。
           </p>
-        </div>
-      </motion.div>
+        </Settle>
+      </section>
 
       {/* 整幅配图 + 图注 */}
-      <motion.figure
-        className="mt-16"
-        initial={reduce ? false : { opacity: 0, scale: 0.985 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 1, ease: EASE }}
-      >
-        <div className="overflow-hidden rounded-xl border border-border/70">
-          <Image
-            src="/images/principles.webp"
-            alt="抽象几何形体在水平基准线上精确平衡的编辑插画"
-            width={2048}
-            height={1152}
-            priority
-            className="h-auto w-full dark:brightness-90"
-          />
+      <section className="relative left-1/2 mt-16 w-screen -translate-x-1/2 md:mt-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <figure>
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 1.1, ease: EASE }}
+              className="overflow-hidden rounded-xl border border-border/70"
+            >
+              <Image
+                src="/images/principles.webp"
+                alt="抽象几何形体在水平基准线上精确平衡的编辑插画"
+                width={2048}
+                height={1152}
+                priority
+                className="h-auto w-full dark:brightness-90"
+              />
+            </motion.div>
+            <figcaption className="mt-3 text-right text-xs text-muted-foreground">
+              平衡不是静止，是每一次取舍都回到基准线。
+            </figcaption>
+          </figure>
         </div>
-        <figcaption className="mt-3 text-right text-xs text-muted-foreground">
-          平衡不是静止，是每一次取舍都回到基准线。
-        </figcaption>
-      </motion.figure>
+      </section>
 
-      {/* 五条原则：编号大章节，左右交错 */}
-      <div className="mt-10">
-        {principles.map((principle, i) => (
-          <Chapter key={principle.no} {...principle} flip={i % 2 === 1} />
-        ))}
-      </div>
+      {/* 五条原则：浅灰卡片 */}
+      <section className="pt-24 md:pt-36">
+        <Settle>
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.15]">
+            五条原则。
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            站在用户角度、明辨是非、隐私保护、公开与责任、与社区共建。
+            顺序即是取舍的顺序。
+          </p>
+        </Settle>
+
+        <Settle className="mt-12">
+          <PrincipleCard index={0} {...principles[0]} wide />
+        </Settle>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {principles.slice(1).map((principle, i) => (
+            <Settle key={principle.title} delay={(i % 2) * 0.12}>
+              <PrincipleCard index={i + 1} {...principle} />
+            </Settle>
+          ))}
+        </div>
+      </section>
 
       {/* 承诺清单 */}
-      <section className="border-t border-foreground/70 pt-14 dark:border-foreground/50 md:pt-20">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <h2 className="font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.15]">
-            承诺清单
+      <section className="pt-24 md:pt-36">
+        <Settle>
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.15]">
+            承诺清单。
           </h2>
-          <p className="mt-4 max-w-2xl leading-[1.9] text-muted-foreground">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             五条原则落到日常，就是下面这些可以逐项核对的事。
           </p>
-        </motion.div>
-        <ul className="mt-10">
+        </Settle>
+        <ul className="mt-12 border-t border-border/70">
           {commitments.map((item, i) => (
             <motion.li
               key={item}
@@ -248,21 +235,16 @@ export function PrinciplesPage() {
       </section>
 
       {/* 守则文件索引 */}
-      <section className="mt-24 md:mt-32">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <h2 className="font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.15]">
-            守则文件
+      <section className="pt-24 md:pt-36">
+        <Settle>
+          <h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.15]">
+            守则文件。
           </h2>
-          <p className="mt-4 max-w-2xl leading-[1.9] text-muted-foreground">
-            本页与下列文件共同构成我们的守则。变更时注明日期，重大变更显著提示。
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            本页与下列文件共同构成我们的守则。
           </p>
-        </motion.div>
-        <div className="mt-10 border-t border-border/70">
+        </Settle>
+        <div className="mt-12 border-t border-border/70">
           {documents.map((doc, i) => {
             const row = (
               <>
@@ -308,10 +290,12 @@ export function PrinciplesPage() {
             );
           })}
         </div>
-        <p className="mt-16 max-w-xl text-lg leading-[1.9] text-muted-foreground">
-          原则的意义，不在写下它的那一天，
-          而在每一次取舍时，仍然照它做。
-        </p>
+        <Settle className="mt-16">
+          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+            原则的意义，不在写下它的那一天，
+            而在每一次取舍时，仍然照它做。
+          </p>
+        </Settle>
       </section>
     </div>
   );
