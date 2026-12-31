@@ -15,15 +15,9 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // 把路径传给根布局：/admin（Payload 后台）需要绕过官网的页眉页脚布局，
-  // 由 Payload 自己的根布局渲染 html/body。
-  const headers = new Headers(request.headers);
-  headers.set("x-pathname", pathname);
-  return NextResponse.next({ request: { headers } });
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|ttf|woff2?)$).*)",
-  ],
+  matcher: "/rivfox-admin/:path*",
 };

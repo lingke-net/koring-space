@@ -58,7 +58,8 @@ export default buildConfig({
     pool: {
       connectionString,
       max: 5,
-      connectionTimeoutMillis: 5000,
+      // Supabase 冷连接 TLS 握手较慢，5s 会误报超时
+      connectionTimeoutMillis: 30000,
       ...(needsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
     },
     // 开发环境自动同步表结构；生产环境走迁移文件（pnpm migrate）

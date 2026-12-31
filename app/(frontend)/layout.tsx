@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { headers } from "next/headers";
 import "./globals.css";
 import { Header } from "@/layout/header";
 import { Footer } from "@/layout/footer";
@@ -9,13 +8,13 @@ import { Providers } from "./providers";
 import { PageTransition } from "@/components/page-transition";
 
 const alimamaFangYuan = localFont({
-  src: "../public/font/Alimama.ttf",
+  src: "../../public/font/Alimama.ttf",
   variable: "--font-sans",
   display: "swap",
 });
 
 const geistMono = localFont({
-  src: "../public/font/GeistMono-Variable.woff2",
+  src: "../../public/font/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
   weight: "100 900",
   style: "normal",
@@ -40,18 +39,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Payload 后台（/admin）自带根布局渲染 html/body，这里直接透传，
-  // 避免官网页眉页脚与后台的 html/body 嵌套。路径由 middleware 注入。
-  const pathname = (await headers()).get("x-pathname") ?? "";
-  if (pathname.startsWith("/admin")) {
-    return <>{children}</>;
-  }
-
   return (
     <html
         lang="zh-CN"
