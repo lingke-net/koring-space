@@ -1,9 +1,13 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import {
   Monitor,
   Apple,
   Terminal,
   Download,
+  Gauge,
+  ChevronDown,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,14 +38,18 @@ export interface PlatformSlot {
 interface PlatformDownloadGridProps {
   platforms: PlatformSlot[];
   onDownload: (slot: PlatformSlot) => void;
+  /** 镜像下载（展开确认后触发）；不传则不显示镜像入口 */
+  onMirrorDownload?: (slot: PlatformSlot) => void;
   className?: string;
 }
 
 export function PlatformDownloadGrid({
   platforms,
   onDownload,
+  onMirrorDownload,
   className,
 }: PlatformDownloadGridProps) {
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
   return (
     <div className={cn("grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border/70 bg-border/70 sm:grid-cols-3", className)}>
       {platforms.map((p) => {
@@ -72,6 +80,48 @@ export function PlatformDownloadGrid({
                 <Download className="size-4" />
                 下载
               </Button>
+              {available && onMirrorDownload && (
+                <>
+                  <Button
+                    variant="outline"
+                    className="mt-2 w-full rounded-full"
+                    aria-expanded={expandedKey === p.key}
+                    onClick={() =>
+                      setExpandedKey(expandedKey === p.key ? null : p.key)
+                    }
+                  >
+                    <Gauge className="size-4" />
+                    镜像下载
+                    <ChevronDown
+                      className={cn(
+                        "size-4 transition-transform duration-300",
+                        expandedKey === p.key && "rotate-180"
+                      )}
+                    />
+                  </Button>
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      expandedKey === p.key
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pt-3 text-xs leading-relaxed text-muted-foreground">
+                        将自动检测各镜像速度，选择最快的镜像开始下载。
+                      </p>
+                      <Button
+                        variant="secondary"
+                        className="mt-3 w-full rounded-full"
+                        onClick={() => onMirrorDownload(p)}
+                      >
+                        开始测速下载
+                      </Button>
+                    </div>
+                  </div>
+                </>
+              )}
               {!available && (
                 <p className="mt-2 text-center text-xs text-muted-foreground">
                   {p.hint || "暂未提供此平台版本"}

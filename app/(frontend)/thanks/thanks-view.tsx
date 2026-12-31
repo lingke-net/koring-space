@@ -22,7 +22,9 @@ import { cn } from "@/lib/utils";
 import {
   DOWNLOAD_SOURCES,
   DOWNLOAD_OS_META,
+  extractGithubUrl,
   isAllowedDownloadUrl,
+  mirrorUrlsFor,
   type DownloadOsKey,
 } from "@/lib/download-sources";
 
@@ -32,10 +34,23 @@ const OS_ICON: Record<string, LucideIcon> = {
   linux: Terminal,
 };
 
+type MirrorResult = {
+  key: string;
+  label: string;
+  url: string;
+  status: "testing" | "ok" | "fail";
+  ms?: number;
+};
+
 export function ThanksView() {
   const searchParams = useSearchParams();
   const [autoStarted, setAutoStarted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mirrorResults, setMirrorResults] = useState<MirrorResult[]>([]);
+  const [mirrorPhase, setMirrorPhase] = useState<
+    "idle" | "testing" | "done" | "fallback"
+  >("idle");
+  const [chosenMirror, setChosenMirror] = useState<MirrorResult | null>(null);
 
   const url = searchParams.get("url");
   const osParam = searchParams.get("os") || "";
@@ -53,17 +68,25 @@ export function ThanksView() {
   const OsIcon = OS_ICON[os];
 
   const allowed = isAllowedDownloadUrl(url);
+  const isMirror = sourceKey === "mirror";
   const sourceLabel = useMemo(() => {
+    if (isMirror) {
+      if (mirrorPhase === "testing") return "镜像测速中";
+      if (chosenMirror) return chosenMirror.label;
+      if (mirrorPhase === "fallback") return "镜像不可用，已回落 GitHub 官方";
+      return "镜像测速";
+    }
     const s = DOWNLOAD_SOURCES.find((d) => d.key === sourceKey);
     if (s) return s.label;
     return sourceKey === "legacy" ? "官方缓存源" : sourceKey || "默认源";
-  }, [sourceKey]);
+  }, [sourceKey, isMirror, mirrorPhase, chosenMirror]);
 
   /** 触发浏览器下载（隐藏 a 标签，同页不离开） */
-  const triggerDownload = () => {
-    if (!allowed || !url) return;
+  const triggerDownload = (target?: string) => {
+    const href = target || url;
+    if (!allowed || !href || !isAllowedDownloadUrl(href)) return;
     const a = document.createElement("a");
-    a.href = url;
+    a.href = href;
     a.rel = "noopener noreferrer";
     a.style.display = "none";
     document.body.appendChild(a);
@@ -71,14 +94,71 @@ export function ThanksView() {
     a.remove();
   };
 
-  // 自动开始下载
+  /**
+   * 镜像测速：根据原始 GitHub 链接拼接各镜像 URL，逐个发请求计时
+   * （no-cors 测响应到达时间，拿到响应头即中断，避免真的下载安装包），
+   * 选最快的发起下载；全部失败回落 GitHub 官方链接。
+   */
+  const runMirrorSpeedTest = async () => {
+    if (!url) return;
+    const githubUrl = extractGithubUrl(url);
+    const mirrors = mirrorUrlsFor(githubUrl);
+    setMirrorPhase("testing");
+    setChosenMirror(null);
+    setMirrorResults(
+      mirrors.map((m) => ({ ...m, status: "testing" as const }))
+    );
+
+    const probe = async (m: (typeof mirrors)[number]) => {
+      const started = performance.now();
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        await fetch(m.url, {
+          method: "GET",
+          mode: "no-cors",
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        controller.abort();
+        return { ...m, status: "ok" as const, ms: Math.round(performance.now() - started) };
+      } catch {
+        return { ...m, status: "fail" as const };
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const results = await Promise.all(mirrors.map(probe));
+    setMirrorResults(results);
+    const fastest = results
+      .filter((r) => r.status === "ok")
+      .sort((a, b) => (a.ms ?? Infinity) - (b.ms ?? Infinity))[0];
+
+    if (fastest) {
+      setChosenMirror(fastest);
+      setMirrorPhase("done");
+      setAutoStarted(true);
+      triggerDownload(fastest.url);
+    } else {
+      setMirrorPhase("fallback");
+      setAutoStarted(true);
+      triggerDownload(githubUrl);
+    }
+  };
+
+  // 自动开始下载（镜像模式先测速）
   useEffect(() => {
-    if (!allowed || !url || autoStarted) return;
+    if (!allowed || !url || autoStarted || mirrorPhase !== "idle") return;
+    if (isMirror) {
+      void runMirrorSpeedTest();
+      return;
+    }
     setAutoStarted(true);
-    const timer = setTimeout(triggerDownload, 800);
+    const timer = setTimeout(() => triggerDownload(), 800);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [url, allowed]);
+  }, [url, allowed, isMirror]);
 
   const copySha = async () => {
     if (!sha512) return;
@@ -104,9 +184,13 @@ export function ThanksView() {
               感谢下载 Koring Launcher
             </h1>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              {autoStarted
-                ? "下载已自动开始，如果未弹出请点击下方按钮"
-                : "下载即将自动开始…"}
+              {isMirror && mirrorPhase === "testing"
+                ? "正在检测镜像速度，选择最快的镜像下载…"
+                : isMirror && mirrorPhase === "fallback"
+                  ? "镜像均不可用，已改用 GitHub 官方链接下载"
+                  : autoStarted
+                    ? "下载已自动开始，如果未弹出请点击下方按钮"
+                    : "下载即将自动开始…"}
             </p>
 
             {/* 下载内容摘要 */}
@@ -136,6 +220,38 @@ export function ThanksView() {
                 </div>
               </div>
 
+              {isMirror && mirrorResults.length > 0 && (
+                <div className="rounded-xl border border-border/50 p-3">
+                  <p className="text-xs text-muted-foreground">镜像测速</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {mirrorResults.map((r) => (
+                      <li
+                        key={r.key}
+                        className="flex items-center justify-between text-sm"
+                      >
+                        <span
+                          className={
+                            chosenMirror?.key === r.key
+                              ? "font-medium text-foreground"
+                              : "text-muted-foreground"
+                          }
+                        >
+                          {r.label}
+                          {chosenMirror?.key === r.key ? " · 已选用" : ""}
+                        </span>
+                        <span className="font-mono text-xs text-muted-foreground">
+                          {r.status === "testing"
+                            ? "测速中…"
+                            : r.status === "ok"
+                              ? `${r.ms} ms`
+                              : "不可用"}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={copySha}
@@ -160,13 +276,20 @@ export function ThanksView() {
 
             {/* 操作 */}
             <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button size="lg" onClick={triggerDownload}>
+              <Button
+                size="lg"
+                onClick={() =>
+                  isMirror
+                    ? void runMirrorSpeedTest()
+                    : triggerDownload()
+                }
+              >
                 <RotateCw className="size-4" />
                 重新下载
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <Link href="/launcher/download">
-                  返回下载中心
+                  返回下载页
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>
@@ -186,7 +309,7 @@ export function ThanksView() {
             <div className="mt-7">
               <Button variant="outline" size="lg" asChild>
                 <Link href="/launcher/download">
-                  返回下载中心
+                  返回下载页
                   <ArrowRight className="size-4" />
                 </Link>
               </Button>

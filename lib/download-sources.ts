@@ -13,6 +13,30 @@ export function resolveDownloadUrl(source: DownloadSourceKey, url: string) {
   return s ? s.url(url) : url;
 }
 
+/** 镜像源（不含 GitHub 官方），拼接规则：{镜像}/{GitHub 直链} */
+export const MIRROR_SOURCES = DOWNLOAD_SOURCES.filter(
+  (d) => d.key !== "github"
+);
+
+/** 从镜像链接还原原始 GitHub 直链（已是官方直链则原样返回） */
+export function extractGithubUrl(url: string) {
+  for (const m of MIRROR_SOURCES) {
+    const prefix = m.url("");
+    if (url.startsWith(prefix)) return url.slice(prefix.length);
+  }
+  return url;
+}
+
+/** 根据原始 GitHub 资源链接拼接全部镜像 URL */
+export function mirrorUrlsFor(githubUrl: string) {
+  const original = extractGithubUrl(githubUrl);
+  return MIRROR_SOURCES.map((m) => ({
+    key: m.key,
+    label: m.label,
+    url: m.url(original),
+  }));
+}
+
 /** 服务端拉取 GitHub 数据（yml / release 页面）时使用的镜像前缀 */
 export const DATA_MIRRORS = [
   "https://gh.ddlc.top",
