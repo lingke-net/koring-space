@@ -177,12 +177,8 @@ const CardNav: React.FC<CardNavProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isExpanded]);
 
-  // 主题切换：system → dark → light → system，默认跟随系统
-  const cycleTheme = () => {
-    if (theme === "system") setTheme("dark");
-    else if (theme === "dark") setTheme("light");
-    else setTheme("system");
-  };
+  // 主题切换：浅色 / 深色两档，默认浅色
+  const cycleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
 
   const isDark = resolvedTheme === "dark";
 
@@ -251,7 +247,7 @@ const CardNav: React.FC<CardNavProps> = ({
               className="theme-toggle"
               onClick={cycleTheme}
               aria-label="Toggle theme"
-              title={`当前主题：${theme === "system" ? "跟随系统" : theme === "dark" ? "深色" : "浅色"}`}
+              title={`当前主题：${resolvedTheme === "dark" ? "深色" : "浅色"}`}
             >
               {isDark ? (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

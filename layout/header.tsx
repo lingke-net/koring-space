@@ -194,7 +194,7 @@ function Header({ user }: { user: AccountUser | null }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [mobileCat, setMobileCat] = useState<string | null>(null);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -218,11 +218,10 @@ function Header({ user }: { user: AccountUser | null }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const cycleTheme = () => {
-    if (theme === "system") setTheme("dark");
-    else if (theme === "dark") setTheme("light");
-    else setTheme("system");
-  };
+  const [themeMounted, setThemeMounted] = useState(false);
+  useEffect(() => setThemeMounted(true), []);
+  const isDark = themeMounted && resolvedTheme === "dark";
+  const cycleTheme = () => setTheme(isDark ? "light" : "dark");
 
   const activeCat = categories.find((c) => c.label === active);
   // Support / Testing 有二级顶栏自带账户区，主顶栏不再重复显示 usernav，
@@ -340,10 +339,10 @@ function Header({ user }: { user: AccountUser | null }) {
             type="button"
             onClick={cycleTheme}
             aria-label="切换主题"
-            title={`当前主题：${theme === "system" ? "跟随系统" : theme === "dark" ? "深色" : "浅色"}`}
+            title={themeMounted ? `当前主题：${isDark ? "深色" : "浅色"}` : "切换主题"}
             className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
-            {resolvedTheme === "dark" ? <Moon className="size-4" /> : <Sun className="size-4" />}
+            {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
           </button>
           <button
             type="button"
