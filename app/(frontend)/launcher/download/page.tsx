@@ -202,7 +202,7 @@ export default function DownloadPage() {
       <section className="grid gap-10 pb-16 pt-16 md:grid-cols-12 md:pt-24">
         <div className="md:col-span-7">
           <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.12]">
-            下载
+            Download 下载
             <br />
             Koring Launcher
           </h1>
