@@ -281,3 +281,8 @@
 /* 方圆体大标题排版（原站字体，用户要求恢复） */
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 body { font-family: var(--font-sans); }
+
+/* 方圆体字面宽，Tailwind tracking-tight 的负字距会让汉字互相压叠，统一收回 */
+.tracking-tight {
+  letter-spacing: 0;
+}
