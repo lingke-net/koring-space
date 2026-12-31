@@ -286,3 +286,8 @@ body { font-family: var(--font-sans); }
 .tracking-tight {
   letter-spacing: 0;
 }
+
+/* 注册页保持原样，不受上面的字距修正影响 */
+.signup-page .tracking-tight {
+  letter-spacing: -0.025em;
+}
