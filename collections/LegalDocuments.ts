@@ -11,7 +11,7 @@ export const LegalDocuments: CollectionConfig = {
     defaultColumns: ["title", "type", "version", "publishedAt", "_status"],
     group: "内容",
     description:
-      "用户协议与隐私策略的版本管理。前台 /terms、/privacy 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy 同步返回最新版。",
+      "用户协议、隐私策略与 Beta 测试协议的版本管理。前台 /terms、/privacy、/beta-agreement 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy、/api/legal/beta 同步返回最新版。",
   },
   versions: {
     drafts: true,
@@ -38,6 +38,7 @@ export const LegalDocuments: CollectionConfig = {
       options: [
         { label: "用户协议", value: "terms" },
         { label: "隐私策略", value: "privacy" },
+        { label: "Beta 测试协议", value: "beta" },
       ],
     },
     {

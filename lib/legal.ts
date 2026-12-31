@@ -10,7 +10,7 @@ import type { LegalType } from "@/lib/legal-fallback";
 export type { LegalType };
 
 export function isLegalType(value: string): value is LegalType {
-  return value === "terms" || value === "privacy";
+  return value === "terms" || value === "privacy" || value === "beta";
 }
 
 /** 取某类型最新已发布版本（publishedAt 倒序第一篇）；无则 null。 */

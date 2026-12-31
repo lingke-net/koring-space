@@ -233,14 +233,14 @@ export interface Comment {
   createdAt: string;
 }
 /**
- * 用户协议与隐私策略的版本管理。前台 /terms、/privacy 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy 同步返回最新版。
+ * 用户协议、隐私策略与 Beta 测试协议的版本管理。前台 /terms、/privacy、/beta-agreement 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy、/api/legal/beta 同步返回最新版。
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "legal-documents".
  */
 export interface LegalDocument {
   id: number;
-  type: 'terms' | 'privacy';
+  type: 'terms' | 'privacy' | 'beta';
   title: string;
   /**
    * 可选，如 2026-07-04 或 v2.1

@@ -1,8 +1,9 @@
 /**
- * 种子：把现有 terms/privacy 静态文本写入 CMS 作为首个已发布版本，
+ * 种子：把 lib/legal-fallback.ts 的协议文本写入 CMS 作为已发布版本，
  * 并确保网站设置存在一条默认关闭的 header banner。
  * 运行：PAYLOAD_USE_DIRECT=true pnpm payload run scripts/seed-legal.ts
- * 幂等：某类型已有已发布版本则跳过。
+ * 幂等：某类型最新已发布版本的 version 与回退文本一致则跳过；
+ * 回退文本更新为新版时，运行本脚本即发布新版，旧版保留在 CMS 历史中。
  */
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -12,20 +13,21 @@ import { LEGAL_FALLBACK, type LegalType } from "@/lib/legal-fallback";
 
 const payload = await getPayload({ config });
 
-for (const type of ["terms", "privacy"] as LegalType[]) {
+for (const type of ["terms", "privacy", "beta"] as LegalType[]) {
   const existing = await payload.find({
     collection: "legal-documents",
     where: {
       and: [{ type: { equals: type } }, { _status: { equals: "published" } }],
     },
+    sort: "-publishedAt",
     limit: 1,
     overrideAccess: true,
   });
-  if (existing.docs.length > 0) {
-    console.log(`[seed] ${type} 已有已发布版本，跳过`);
+  const fallback = LEGAL_FALLBACK[type];
+  if (existing.docs[0]?.version === fallback.version) {
+    console.log(`[seed] ${type} 最新已发布版本已是 ${fallback.version}，跳过`);
     continue;
   }
-  const fallback = LEGAL_FALLBACK[type];
   const doc = await payload.create({
     collection: "legal-documents",
     data: {
