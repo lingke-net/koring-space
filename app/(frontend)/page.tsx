@@ -234,9 +234,9 @@ export default function HomePage() {
           <Reveal className="lg:col-span-5">
             <Eyebrow>我们的立场</Eyebrow>
             <h2 className="mt-5 font-display text-3xl font-semibold leading-snug tracking-tight md:text-[2.6rem] md:leading-[1.2]">
-              降低游玩与创作的门槛，
+              降低创作门槛，
               <br />
-              让好作品被看见。
+              让好作被看见。
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
               Koring Team 的成员来自 Minecraft 玩家与开发者社区，
