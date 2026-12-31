@@ -92,7 +92,7 @@ const categories: Category[] = [
         title: "项目与动态",
         links: [
           { label: "项目", desc: "工具、平台与创作者支持", href: "/projects" },
-          { label: "新闻", desc: "团队与产品的最新动态", href: "/news" },
+          { label: "Newsroom", desc: "团队与产品的最新动态", href: "/newsroom" },
         ],
       },
       {

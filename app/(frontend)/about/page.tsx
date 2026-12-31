@@ -1,85 +1,92 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
 import { ProjectCardGrid } from "@/components/project-card";
-import { AbstractArt } from "@/components/abstract-art";
+import { EditorialImage } from "@/components/editorial-image";
 
 export const metadata: Metadata = {
-  title: "为创作者 — Koring Team",
+  title: "关于我们 — Koring Team",
   description:
-    "我们围绕创作者做了什么：支持作品出处，为创作给支持，为创作做工具。MCDA、创汇基金与 MChine Space。",
+    "Koring Team 是 Lingke Network 旗下 Prism Horizon 独立运营的创意工作室，为玩家与创作者构建可靠的工具。",
 };
 
 /**
- * 「为创作者」—— 与首页完全同一套版式语言（anthropic 编排）：
- * 非对称首屏宣言 → 全幅深色带 → 带元数据的卡片网格 →
- * 宣言 + 索引列表 → 编号原则 → 联系 CTA。
- * 内容定位：介绍我们围绕创作者做了什么，而非功能清单。
+ * 「关于我们」—— 参考 anthropic.com/company 编排，与首页同一套版式语言：
+ * 非对称首屏（使命）→ 全幅深色带 → 我们维护的项目网格 →
+ * 宣言 + 索引 → 编号原则 → 加入我们 CTA。
+ * 团队叙事：本站以团队为主，产品细节在 /launcher。
  */
-const efforts = [
+const projects = [
   {
-    name: "支持作品出处",
-    label: "MCDA 开发者名录（我们是成员）",
-    category: "名录",
-    desc: "MCDA 名录收录第三方国际版资源，开发者本人上传或事后认领。我们作为成员参与其中。",
-    href: "https://www.mcda.cn",
-    cta: "访问名录",
+    name: "Koring Launcher",
+    label: "科灵启动器",
+    category: "桌面工具",
+    desc: "跨平台 Minecraft 桌面启动器，支持 Windows、macOS 与 Linux。",
+    href: "/launcher",
+    cta: "查看产品",
   },
   {
-    name: "防冒名盗运",
-    label: "来源机制",
-    category: "机制",
-    desc: "收录只有两条路：本人上传，或事后认领。谁的作品，写得清清楚楚。",
-    href: "https://www.mcda.cn",
-    cta: "了解 MCDA",
+    name: "Koring Sanshe Play",
+    label: "科灵散射",
+    category: "平台服务",
+    desc: "Minecraft 综合性一体化设施平台。",
+    href: "https://docs.play.lenjing.work",
+    cta: "访问项目",
   },
   {
-    name: "为创作给支持",
-    label: "科灵创汇基金",
-    category: "支持",
-    desc: "100 万 RMB 创造力奖励基金，支持社区创作者，让创作可以持续。",
-    href: "/projects#koring-foreign-exchange-fund",
+    name: "Koring Pantoray UI",
+    label: "科灵潘途锐界面库",
+    category: "开发工具",
+    desc: "基于 Next.js 的 UI 组件库。",
+    href: "/projects#koring-pantoray-ui",
     cta: "查看项目",
   },
   {
-    name: "让支持有着落",
-    label: "MChine Space",
-    category: "平台",
-    desc: "Minecraft 创作者赞助平台，独立运营。喜欢一个作品，就支持它的作者。",
-    href: "https://mchine.space",
-    cta: "访问平台",
-  },
-  {
-    name: "为创作做工具",
-    label: "科灵绘皮 SkinEditer",
-    category: "工具",
-    desc: "基于 Tauri 的 Minecraft 皮肤编辑器，为角色描一副新面孔。",
+    name: "Koring SkinEditer",
+    label: "科灵绘皮",
+    category: "创作工具",
+    desc: "基于 Tauri 的 Minecraft 皮肤编辑器。",
     href: "/projects#koring-skinediter",
     cta: "查看项目",
   },
   {
-    name: "为开发备组件",
-    label: "Pantoray UI 界面库",
-    category: "开发",
-    desc: "基于 Next.js 的 UI 组件库，与启动器和平台同属一个生态。",
-    href: "/projects#koring-pantoray-ui",
+    name: "Koring Foreign Exchange Fund",
+    label: "科灵创汇基金",
+    category: "创作者支持",
+    desc: "100 万 RMB 创造力奖励基金。",
+    href: "/projects#koring-foreign-exchange-fund",
     cta: "查看项目",
+  },
+  {
+    name: "MChine Space",
+    label: "木柴.空间",
+    category: "创作者平台",
+    desc: "Minecraft 创作者赞助平台，独立运营。",
+    href: "https://mchine.space",
+    cta: "访问项目",
   },
 ];
 
 const index = [
   {
-    name: "MCDA",
-    desc: "Minecraft 中国开发者联盟，Koring Team 为组织成员",
-    tag: "开发者联盟",
-    href: "https://www.mcda.cn",
+    name: "为玩家",
+    desc: "我们围绕玩家做了什么",
+    tag: "受众",
+    href: "/for-players",
   },
   {
-    name: "MChine Space",
-    desc: "Minecraft 创作者赞助平台，独立运营",
-    tag: "创作者平台",
-    href: "https://mchine.space",
+    name: "为创作者",
+    desc: "我们围绕创作者做了什么",
+    tag: "受众",
+    href: "/for-creators",
+  },
+  {
+    name: "MCDA",
+    desc: "Minecraft 中国开发者联盟，Koring Team 为其成员",
+    tag: "开发者联盟",
+    href: "https://www.mcda.cn",
   },
   {
     name: "Koring Community",
@@ -87,22 +94,16 @@ const index = [
     tag: "社区",
     href: "https://community.koring.space/",
   },
-  {
-    name: "hi@lenjing.email",
-    desc: "合作、媒体与项目咨询",
-    tag: "联系",
-    href: "mailto:hi@lenjing.email",
-  },
 ];
 
 const principles = [
   {
-    title: "出处明确",
-    desc: "作品归谁，从一开始就写清楚。来源机制防的是冒名盗运，护的是创作者的名字。",
+    title: "玩家省心",
+    desc: "工具把繁琐留给自己，把简单留给玩家。从启动游戏到管理实例，每一步都应当清楚、可靠。",
   },
   {
-    title: "支持实在",
-    desc: "基金与赞助平台服务于同一件事：让认真做内容的人获得支持，让创作可以持续。",
+    title: "创作者被看见",
+    desc: "平台与基金服务于同一件事：让认真做内容的人获得支持，让好作品抵达更多玩家。",
   },
   {
     title: "与社区共建",
@@ -110,41 +111,43 @@ const principles = [
   },
 ];
 
-export default function ForCreatorsPage() {
+export default function AboutPage() {
   return (
     <div>
-      {/* ===== 首屏：非对称宣言（与首页同构） ===== */}
+      {/* ===== 首屏：使命（与首页同构） ===== */}
       <section className="pb-24 pt-20 md:pb-32 md:pt-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h1 className="font-display text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.12] tracking-tight">
-              <WordReveal text="让好作品" delay={0.1} />
+            <Rise>
+              <Eyebrow>关于我们</Eyebrow>
+            </Rise>
+            <h1 className="mt-7 font-display text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.12] tracking-tight">
+              <WordReveal text="我们先是玩家，" delay={0.1} />
               <br />
-              <WordReveal text="被看见。" delay={0.3} />
+              <WordReveal text="然后是开发者。" delay={0.35} />
             </h1>
           </div>
           <div className="lg:col-span-4 lg:col-start-9 lg:pt-14">
             <Rise delay={0.6}>
               <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
-                模组、皮肤、服务器、内容——每一份认真做出来的作品，
-                都值得有明确的出处、稳定的支持，
-                和抵达玩家的路。
+                Koring Team 是 Lingke Network 旗下 Prism Horizon
+                独立运营的创意工作室。成员来自 Minecraft
+                玩家与开发者社区，也是 MCDA（Minecraft
+                中国开发者联盟）的成员。
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                我们围绕创作者所做的一切，
-                都是为了让这三件事成立。
+                我们的使命很简单：为玩家与创作者，
+                构建可靠的工具。
               </p>
             </Rise>
             <Rise delay={0.78}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href="https://www.mcda.cn"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/projects"
                   className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
                 >
-                  前往 MCDA 名录
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  查看我们的项目
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </a>
                 <a
                   href="https://community.koring.space/"
@@ -160,70 +163,63 @@ export default function ForCreatorsPage() {
           </div>
         </div>
         <Reveal>
-          <div className="mx-auto mt-20 max-w-5xl overflow-hidden rounded-xl border border-border">
-            <AbstractArt variant="arcs" />
-          </div>
+          <EditorialImage
+            src="/images/about-team.webp"
+            alt="抽象几何形体向中心汇聚成整体的编辑插画"
+            priority
+            className="mx-auto mt-20 max-w-5xl"
+          />
         </Reveal>
       </section>
 
-      {/* ===== 全幅深色带（与首页同构） ===== */}
+      {/* ===== 全幅深色带：使命（与首页同构） ===== */}
       <section className="relative left-1/2 w-screen -translate-x-1/2 bg-neutral-950 text-neutral-50 dark:bg-neutral-900">
         <div className="mx-auto max-w-6xl px-5 py-24 text-center sm:px-8 md:py-32">
           <Reveal>
-            <p className="text-sm font-medium text-neutral-400">我们为创作者做的事</p>
+            <p className="text-sm font-medium text-neutral-400">我们的使命</p>
             <h2 className="mt-6 font-display text-[clamp(2.4rem,6vw,4.8rem)] font-semibold leading-[1.1] tracking-tight">
-              谁的作品，写得清清楚楚。
+              降低游玩与创作的门槛。
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-neutral-400 md:text-lg">
-              MCDA 名录以来源机制收录作品：本人上传，或事后认领。
-              我们是 MCDA 的成员，认同并参与这件事。
+              每个项目独立运营，共同服务于同一件事：
+              让玩家只管玩，让好作品被看见。
             </p>
-            <a
-              href="https://www.mcda.cn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-10 inline-flex items-center gap-2 rounded-full bg-neutral-50 px-7 py-3.5 text-sm text-neutral-950 transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              访问 mcda.cn
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </a>
           </Reveal>
         </div>
       </section>
 
-      {/* ===== 努力：带元数据的三列卡片（与首页项目网格同构） ===== */}
-      <section className="py-20 md:py-28">
+      {/* ===== 我们维护的项目（与首页项目网格同构） ===== */}
+      <section id="projects" className="scroll-mt-24 py-20 md:py-28">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Eyebrow>我们为创作者做的事</Eyebrow>
+              <Eyebrow>项目</Eyebrow>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-                围绕创作者，我们做了这些
+                我们维护的项目
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              名录、支持与工具。各项目独立运营，
-              共同服务于 Minecraft 创作者。
+              工具、平台与创作者支持。各项目独立运营，
+              共同服务于 Minecraft 生态。
             </p>
           </div>
         </Reveal>
-        <ProjectCardGrid items={efforts} className="mt-12" />
+        <ProjectCardGrid items={projects} className="mt-12" />
         </section>
 
-      {/* ===== 宣言 + 索引列表（与首页同构） ===== */}
+      {/* ===== 宣言 + 索引（与首页同构） ===== */}
       <section className="border-t border-border/70 py-20 md:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-5">
             <Eyebrow>我们的立场</Eyebrow>
             <h2 className="mt-5 font-display text-3xl font-semibold leading-snug tracking-tight md:text-[2.6rem] md:leading-[1.2]">
-              降低创作的门槛，
+              工具应当可靠，
               <br />
-              让好作品被看见。
+              创作应当被支持。
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-              Koring Team 是 MCDA（Minecraft 中国开发者联盟）组织成员，
-              成员来自 Minecraft 玩家与开发者社区。
-              社区交流与服务状态始终公开。
+              这是我们做每一个项目时，都会回头确认的两件事。
+              产品动态、服务状态与社区交流始终公开。
             </p>
           </Reveal>
           <Reveal delay={0.12} className="lg:col-span-6 lg:col-start-7">
@@ -286,14 +282,21 @@ export default function ForCreatorsPage() {
         </div>
       </section>
 
-      {/* ===== CTA（与首页同构） ===== */}
+      {/* ===== 加入我们 ===== */}
       <section className="pb-24 pt-4 md:pb-32">
         <DarkCta
-          title={<>与 Koring Team 联系</>}
-          desc="合作、媒体与项目咨询，欢迎来信。"
-          href="mailto:hi@lenjing.email"
-          label="hi@lenjing.email"
-        />
+          title={<>加入我们</>}
+          desc="社区里有产品动态、使用交流与问题反馈。合作、媒体与项目咨询，欢迎来信。"
+          href="https://community.koring.space/"
+          label="加入社区"
+        >
+          <p className="mt-6 text-sm text-background/60">
+            或写信至{" "}
+            <a href="mailto:hi@lenjing.email" className="link-slide">
+              hi@lenjing.email
+            </a>
+          </p>
+        </DarkCta>
       </section>
     </div>
   );

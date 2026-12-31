@@ -12,6 +12,10 @@ export default function PrinciplesPage() {
       eyebrow="守则"
       title="责任与原则"
       intro="Koring Team 为玩家与创作者构建工具。这页写下我们对谁负责、按什么原则做事——不是口号，而是我们做取舍时的依据。"
+      image={{
+        src: "/images/principles.webp",
+        alt: "抽象几何形体在水平基准线上精确平衡的编辑插画",
+      }}
       sections={[
         { title: "对玩家负责", body: [
           "工具的职责是把繁琐留给自己，把简单留给玩家。启动游戏、管理实例、维护账号，每一步都应当清楚、可靠、可预期。",

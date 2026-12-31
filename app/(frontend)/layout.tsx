@@ -8,13 +8,13 @@ import { Providers } from "./providers";
 import { PageTransition } from "@/components/page-transition";
 
 const alimamaFangYuan = localFont({
-  src: "../public/font/Alimama.ttf",
+  src: "../../public/font/Alimama.ttf",
   variable: "--font-sans",
   display: "swap",
 });
 
 const geistMono = localFont({
-  src: "../public/font/GeistMono-Variable.woff2",
+  src: "../../public/font/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
   weight: "100 900",
   style: "normal",

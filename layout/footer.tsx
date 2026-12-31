@@ -32,7 +32,7 @@ const columns: { title: string; links: { label: string; href: string; external?:
       { label: "为玩家", href: "/for-players" },
       { label: "为创作者", href: "/for-creators" },
       { label: "项目", href: "/projects" },
-      { label: "新闻", href: "/news" },
+      { label: "Newsroom", href: "/newsroom" },
       { label: "MCDA", href: "https://www.mcda.cn", external: true },
       { label: "GitHub", href: "https://github.com/lingke-net", external: true },
       { label: "联系", href: "mailto:hi@lenjing.email" },
