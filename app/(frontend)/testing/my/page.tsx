@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { getReportSession } from "@/lib/report-auth";
+import { TestingReveal, TestingRise } from "@/components/testing/testing-motion";
 import {
   APPLICATION_STATUS_LABELS,
   TESTING_TYPE_LABELS,
@@ -26,7 +27,8 @@ export default async function MyTestingPage() {
   const applications = await getMyApplications(session.user.sub);
 
   return (
-    <div className="pb-28 pt-14 md:pb-36 md:pt-20">
+    <div className="pb-28 pt-12 md:pb-36 md:pt-16">
+      <TestingRise>
       <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Testing</p>
       <h1 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-semibold leading-[1.12]">
         我的报名
@@ -35,6 +37,7 @@ export default async function MyTestingPage() {
         {session.user.name}
         {session.user.email ? ` · ${session.user.email}` : ""}
       </p>
+      </TestingRise>
 
       {applications.length === 0 ? (
         <div className="mt-14 rounded-2xl border border-border bg-[#f5f5f7] px-6 py-14 text-center dark:bg-[#1d1d1f]">
@@ -51,13 +54,14 @@ export default async function MyTestingPage() {
         </div>
       ) : (
         <ul className="mt-12 divide-y divide-border/70 border-y border-border/70">
-          {applications.map((application) => {
+          {applications.map((application, index) => {
             const project =
               application.project && typeof application.project === "object"
                 ? (application.project as TestingProject)
                 : null;
             return (
-              <li key={application.id} className="py-6">
+              <li key={application.id}>
+              <TestingReveal delay={Math.min(index, 6) * 0.06} className="py-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                   {project ? (
                     <Link
@@ -93,6 +97,7 @@ export default async function MyTestingPage() {
                     {application.reviewNote}
                   </p>
                 ) : null}
+              </TestingReveal>
               </li>
             );
           })}

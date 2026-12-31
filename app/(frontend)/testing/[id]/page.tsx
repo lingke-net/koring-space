@@ -5,6 +5,11 @@ import { notFound } from "next/navigation";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 
 import { TestingSignupForm } from "@/components/testing/signup-form";
+import {
+  TestingImageSettle,
+  TestingReveal,
+  TestingRise,
+} from "@/components/testing/testing-motion";
 import { getReportSession } from "@/lib/report-auth";
 import {
   APPLICATION_STATUS_LABELS,
@@ -52,7 +57,8 @@ export default async function TestingDetailPage({
   const loginHref = `/api/report/oauth/start?next=${encodeURIComponent(`/testing/${project.slug}`)}`;
 
   return (
-    <div className="pb-28 pt-14 md:pb-36 md:pt-20">
+    <div className="pb-28 pt-10 md:pb-36 md:pt-14">
+      <TestingRise>
       <Link href="/testing" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
         ← Testing
       </Link>
@@ -72,9 +78,11 @@ export default async function TestingDetailPage({
       <p className="mt-5 text-sm text-muted-foreground">
         {formatDateTime(project.startsAt)} — {formatDateTime(project.endsAt)}
       </p>
+      </TestingRise>
 
       {image?.url ? (
         <div className="mt-10 overflow-hidden rounded-2xl border border-border">
+          <TestingImageSettle>
           <Image
             src={image.url}
             alt={image.alt || project.title}
@@ -83,16 +91,18 @@ export default async function TestingDetailPage({
             priority
             className="aspect-[16/9] w-full object-cover"
           />
+          </TestingImageSettle>
         </div>
       ) : null}
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-12">
+      <TestingReveal className="mt-12">
+      <div className="grid gap-12 lg:grid-cols-12">
         <article className="min-w-0 leading-relaxed lg:col-span-7 [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_li]:ml-5 [&_li]:list-disc [&_p]:mb-4 [&_ul]:mb-4">
           <RichText data={project.content} />
         </article>
 
         <aside className="lg:col-span-5">
-          <div className="rounded-2xl border border-border bg-[#f5f5f7] px-6 py-7 dark:bg-[#1d1d1f] lg:sticky lg:top-28">
+          <div className="rounded-2xl border border-border bg-[#f5f5f7] px-6 py-7 dark:bg-[#1d1d1f] lg:sticky lg:top-36">
             {existing ? (
               <>
                 <h2 className="font-display text-xl font-semibold">你已参与该测试</h2>
@@ -173,6 +183,7 @@ export default async function TestingDetailPage({
           </div>
         </aside>
       </div>
+      </TestingReveal>
     </div>
   );
 }
