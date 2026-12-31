@@ -255,7 +255,7 @@ export function AccountSignupForm() {
               introDuration={2.8}
               clickKick
               guides
-              fontFamily="'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+              fontFamily="var(--font-alimama), 'PingFang SC', 'Microsoft YaHei', sans-serif"
               letterSpacing={-0.03}
               accentColor="#a5d8ff"
               reach={200}

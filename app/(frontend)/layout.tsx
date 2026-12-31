@@ -7,14 +7,17 @@ import { cn } from "@/lib/utils";
 import { Providers } from "./providers";
 import { PageTransition } from "@/components/page-transition";
 
+// 字体只走 next/font 一条路：产物带哈希、CDN immutable 长缓存，
+// 不要再在 CSS 里 @font-face 引 public 路径，否则同一字体下两遍。
 const alimamaFangYuan = localFont({
-  src: "../../public/font/Alimama.ttf",
-  variable: "--font-sans",
+  src: "./fonts/Alimama.woff2",
+  variable: "--font-alimama",
   display: "swap",
+  declarations: [{ prop: "font-variation-settings", value: "'BEVL' 0" }],
 });
 
 const geistMono = localFont({
-  src: "../../public/font/GeistMono-Variable.woff2",
+  src: "./fonts/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
   weight: "100 900",
   style: "normal",
