@@ -68,10 +68,10 @@ export default async function TestingInvitePage({
 
   return (
     <div className="pb-28 pt-14 md:pb-36 md:pt-20">
-      <div className="mx-auto max-w-3xl text-center">
+      <div className="mx-auto max-w-4xl text-center">
         <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Testing</p>
-        <h1 className="mt-4 font-display text-[clamp(2.2rem,5.5vw,4rem)] font-semibold leading-[1.12]">
-          Koring Team 邀请您参与测试
+        <h1 className="mx-auto mt-4 line-clamp-2 max-w-3xl text-balance font-display text-[clamp(1.9rem,4.5vw,3.4rem)] font-semibold leading-[1.15]">
+          Koring Team 邀请您参与 {project.product} 测试
         </h1>
         <p className="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
           {project.product} · {formatDateTime(project.startsAt)} —{" "}
