@@ -1,7 +1,7 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
-import type { News } from "@/payload-types";
+import type { Comment, News } from "@/payload-types";
 
 export const NEWS_CATEGORY_LABELS: Record<string, string> = {
   product: "产品更新",
@@ -53,5 +53,32 @@ export async function getNewsBySlug(slug: string): Promise<News | null> {
   } catch (error) {
     console.error("[news] 读取文章失败：", error);
     return null;
+  }
+}
+
+/** 读取某篇文章已批准的评论（公开接口只读 approved）。 */
+export async function getApprovedComments(
+  articleId: number,
+): Promise<Comment[]> {
+  if (!process.env.DATABASE_URI) return [];
+  try {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: "comments",
+      where: {
+        and: [
+          { article: { equals: articleId } },
+          { status: { equals: "approved" } },
+        ],
+      },
+      sort: "createdAt",
+      limit: 200,
+      depth: 0,
+      overrideAccess: false,
+    });
+    return result.docs;
+  } catch (error) {
+    console.error("[news] 读取评论失败，返回空列表：", error);
+    return [];
   }
 }

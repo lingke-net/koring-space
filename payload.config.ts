@@ -8,6 +8,7 @@ import { zh } from "@payloadcms/translations/languages/zh";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 
+import { Comments } from "./collections/Comments";
 import { Media } from "./collections/Media";
 import { News } from "./collections/News";
 import { Users } from "./collections/Users";
@@ -41,10 +42,19 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
-      titleSuffix: "- Koring CMS",
+      titleSuffix: "— Koring Newsroom",
+      icons: {
+        icon: "/run.svg",
+      },
+    },
+    components: {
+      graphics: {
+        Logo: "@/components/payload/Logo#Logo",
+        Icon: "@/components/payload/Icon#Icon",
+      },
     },
   },
-  collections: [Users, Media, News],
+  collections: [Users, Media, News, Comments],
   editor: lexicalEditor(),
   i18n: {
     supportedLanguages: { zh },
