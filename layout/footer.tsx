@@ -78,24 +78,6 @@ function Footer() {
             >
               hi@lenjing.email
             </a>
-            <div className="mt-6">
-              <a
-                href="https://www.mcda.cn/organizations/koring"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="MCDA 组织成员"
-                className="inline-flex rounded-lg transition-opacity hover:opacity-80"
-              >
-                <Image
-                  src="/mcda/members.svg"
-                  alt="MCDA 组织成员"
-                  width={1711}
-                  height={388}
-                  className="h-auto w-32"
-                />
-              </a>
-              <StatusWidget />
-            </div>
           </div>
 
           {columns.map((col) => (
@@ -120,20 +102,42 @@ function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 space-y-2 border-t border-border/70 pt-8 text-xs leading-relaxed text-muted-foreground/80">
-          <p>
-            © {new Date().getFullYear()} Koring Team. All rights reserved. · 棱镜视界，创造超越想象的视界 ·
-            本站版本 v{SITE_VERSION} · 编译于 {SITE_BUILD_LABEL}（UTC+8）
-          </p>
-          <p>
-            Koring Launcher 是一个非官方的 Minecraft 启动器，与 Mojang Studios、Microsoft
-            或他们位于中国大陆的代理公司之间并无任何从属或关联。
-          </p>
-          <p>
-            “Minecraft” 以及 “我的世界” 为美国微软公司的商标。Koring Launcher
-            和本网站与美国微软公司之间没有从属关系。
-          </p>
-          <p>Koring Team 是 Lingke Network 旗下 Prism Horizon 独立运营的创意化工作室。</p>
+        <div className="mt-16 flex flex-wrap items-start justify-between gap-x-10 gap-y-6 border-t border-border/70 pt-8">
+          <div className="min-w-64 flex-1 space-y-2 text-xs leading-relaxed text-muted-foreground/80">
+            <p>
+              © {new Date().getFullYear()} Koring Team. All rights reserved. · 棱镜视界，创造超越想象的视界 ·
+              本站版本 v{SITE_VERSION} · 编译于 {SITE_BUILD_LABEL}（UTC+8）
+            </p>
+            <p>
+              Koring Launcher 是一个非官方的 Minecraft 启动器，与 Mojang Studios、Microsoft
+              或他们位于中国大陆的代理公司之间并无任何从属或关联。
+            </p>
+            <p>
+              “Minecraft” 以及 “我的世界” 为美国微软公司的商标。Koring Launcher
+              和本网站与美国微软公司之间没有从属关系。
+            </p>
+            <p>Koring Team 是 Lingke Network 旗下 Prism Horizon 独立运营的创意化工作室。</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a
+              href="https://www.mcda.cn/organizations/koring"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="MCDA 组织成员"
+              className="inline-flex rounded-lg transition-opacity hover:opacity-80"
+            >
+              <Image
+                src="/mcda/members.svg"
+                alt="MCDA 组织成员"
+                width={1711}
+                height={388}
+                className="h-auto w-32"
+              />
+            </a>
+            <div className="-mt-4">
+              <StatusWidget />
+            </div>
+          </div>
         </div>
       </div>
     </footer>
