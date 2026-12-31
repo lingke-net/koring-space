@@ -27,14 +27,10 @@ import {
   Apple,
   Terminal,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { ReleaseNotes } from "@/components/release-notes";
 import { PlatformDownloadGrid } from "@/components/platform-download-grid";
 import {
-  DOWNLOAD_SOURCES,
-  resolveDownloadUrl,
   buildDownloadThanksUrl,
-  type DownloadSourceKey,
   type DownloadOsKey,
 } from "@/lib/download-sources";
 
@@ -98,7 +94,8 @@ export default function JoinBetaPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [activePlatform, setActivePlatform] = useState<PlatformInfo | null>(null);
   const [pendingOs, setPendingOs] = useState<DownloadOsKey>("windows");
-  const [downloadSource, setDownloadSource] = useState<DownloadSourceKey>("github");
+  /** 待确认下载是否为镜像测速（同意协议后同样走该流程） */
+  const [pendingMirror, setPendingMirror] = useState(false);
   /** null = 最新预览版（顶层数据），否则为 data.versions 中的历史版本号 */
   const [selectedVersion, setSelectedVersion] = useState<string | null>(null);
 
@@ -129,47 +126,49 @@ export default function JoinBetaPage() {
   }, [data, selectedVersion]);
 
   const isGithub = active?.source === "github";
-  const hasAnyDownload = !!(
-    active &&
-    PLATFORM_SLOTS.some((k) => active.app[k].DownlodeURL)
-  );
 
   const formatDate = (d?: string) =>
     d ? new Date(d).toLocaleDateString("zh-CN") : "未知";
 
-  /** 跳转感谢下载页（携带 链接/平台/SHA512/加速类型），由该页自动下载 */
-  const goThanks = (url: string, os: DownloadOsKey) => {
+  /**
+   * 跳转感谢下载页，由该页自动下载。
+   * 官方：直接使用 GitHub 直链；镜像：source=mirror 携带原始 GitHub 链接，
+   * 感谢页拼接各镜像 URL 测速后选最快下载。
+   */
+  const goThanks = (url: string, os: DownloadOsKey, mirror = false) => {
     router.push(
       buildDownloadThanksUrl({
         url,
         os,
-        source: downloadSource,
+        source: mirror ? "mirror" : "github",
         version: active?.version,
       })
     );
   };
 
-  const handleDownload = (platform: PlatformInfo, os: DownloadOsKey) => {
+  const handleDownload = (
+    platform: PlatformInfo,
+    os: DownloadOsKey,
+    mirror = false
+  ) => {
     if (!platform.DownlodeURL) return;
-    const url = resolveDownloadUrl(downloadSource, platform.DownlodeURL);
     if (platform.licence.isNeedAgreat === "true") {
       setActivePlatform(platform);
       setPendingOs(os);
+      setPendingMirror(mirror);
       setDialogOpen(true);
     } else {
-      goThanks(url, os);
+      goThanks(platform.DownlodeURL, os, mirror);
     }
   };
 
   const confirmDownload = () => {
     if (activePlatform?.DownlodeURL) {
-      goThanks(
-        resolveDownloadUrl(downloadSource, activePlatform.DownlodeURL),
-        pendingOs
-      );
+      goThanks(activePlatform.DownlodeURL, pendingOs, pendingMirror);
     }
     setDialogOpen(false);
     setActivePlatform(null);
+    setPendingMirror(false);
   };
 
   if (loading) {
@@ -221,35 +220,20 @@ export default function JoinBetaPage() {
 
   return (
     <div className="pb-24">
-      {/* Hero */}
-      <section className="pt-14 md:pt-20 pb-12">
-        <p className="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          Beta 测试 · Koring Launcher
-        </p>
-        <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight">
-          抢先体验 Koring Launcher
-        </h1>
-        <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-muted-foreground">
-          参与 Beta 测试计划，抢先体验最新功能，帮助我们把启动器做得更好。
-        </p>
-        {isGithub && (
-          <p className="mt-4 font-mono text-xs text-muted-foreground">
-            版本信息由 GitHub Releases 自动识别
-            {active.htmlUrl && (
-              <>
-                {" · "}
-                <a
-                  href={active.htmlUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-4 decoration-border hover:decoration-foreground transition-colors"
-                >
-                  GitHub 发布页
-                </a>
-              </>
-            )}
+      {/* Hero：非对称编排，与下载页一致 */}
+      <section className="grid gap-10 pb-16 pt-16 md:grid-cols-12 md:pt-24">
+        <div className="md:col-span-7">
+          <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.12]">
+            Join Beta 抢先体验
+            <br />
+            Koring Launcher
+          </h1>
+        </div>
+        <div className="flex flex-col justify-end md:col-span-5">
+          <p className="max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
+            参与 Beta 测试计划，抢先体验最新功能，帮助我们把启动器做得更好。
           </p>
-        )}
+        </div>
       </section>
 
       {/* 版本信息 — 编辑式，无卡片 */}
@@ -259,14 +243,22 @@ export default function JoinBetaPage() {
             <h2 className="text-2xl md:text-3xl font-medium tracking-tight">
               {active.version}
             </h2>
-            <span className="font-mono text-xs text-muted-foreground">
-              预览版
-            </span>
           </div>
-          <div className="flex items-center gap-2 flex-wrap text-sm text-muted-foreground">
+          <div className="flex items-center gap-4 flex-wrap text-sm text-muted-foreground">
             <span className="font-mono">
               {isGithub ? formatDate(active.builddate) : active.builddate}
             </span>
+            {active.htmlUrl && (
+              <a
+                href={active.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+              >
+                GitHub 发布页
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            )}
           </div>
         </div>
 
@@ -287,28 +279,6 @@ export default function JoinBetaPage() {
               ))}
             </select>
           </label>
-        )}
-
-        {/* 下载源切换 */}
-        {isGithub && hasAnyDownload && (
-          <div className="mt-8 flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-xs text-muted-foreground">下载源</span>
-            {DOWNLOAD_SOURCES.map((s) => (
-              <button
-                key={s.key}
-                type="button"
-                onClick={() => setDownloadSource(s.key)}
-                className={cn(
-                  "rounded-full border px-3 py-1 text-xs transition-colors",
-                  downloadSource === s.key
-                    ? "border-foreground text-foreground"
-                    : "border-border text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {s.label}
-              </button>
-            ))}
-          </div>
         )}
 
         {/* 平台下载 */}
@@ -347,6 +317,15 @@ export default function JoinBetaPage() {
               const info = active.app[slot.key as keyof AppInfo];
               if (info?.DownlodeURL) handleDownload(info, slot.key as DownloadOsKey);
             }}
+            onMirrorDownload={
+              isGithub
+                ? (slot) => {
+                    const info = active.app[slot.key as keyof AppInfo];
+                    if (info?.DownlodeURL)
+                      handleDownload(info, slot.key as DownloadOsKey, true);
+                  }
+                : undefined
+            }
           />
         </div>
       </section>
