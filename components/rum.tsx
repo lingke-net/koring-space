@@ -21,7 +21,7 @@ export function Rum() {
       service: "koring_space",
       env: "prod",
       version: "0.1.0",
-      sessionSampleRate: 10,
+      sessionSampleRate: 100,
       sessionReplaySampleRate: 10,
       defaultPrivacyLevel: "mask-user-input",
       trackResources: true,
