@@ -241,7 +241,7 @@ function Header() {
           href="/"
           aria-label="Koring Team 首页"
           className={cn(
-            "absolute top-1/2 flex -translate-y-1/2 items-baseline font-display text-xl tracking-tight",
+            "absolute top-1/2 flex -translate-y-1/2 items-baseline font-display text-xl font-bold tracking-tight",
             reduceMotion ? "" : "transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
             "left-1/2 -translate-x-1/2",
           )}

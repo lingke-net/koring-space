@@ -65,7 +65,7 @@ function Footer() {
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_repeat(5,1fr)] md:grid-cols-3">
           <div>
-            <Link href="/" className="font-display text-2xl tracking-tight">
+            <Link href="/" className="font-display text-2xl font-bold tracking-tight">
               Koring Team<span className="text-[#366EFA]">.</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
