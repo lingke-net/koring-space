@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
 import { ProjectCardGrid } from "@/components/project-card";
+import { EditorialImage } from "@/components/editorial-image";
 
 export const metadata: Metadata = {
   title: "项目 — Koring Team",
@@ -153,6 +154,14 @@ export default function ProjectsPage() {
             </Rise>
           </div>
         </div>
+        <Reveal>
+          <EditorialImage
+            src="/images/projects-hero.webp"
+            alt="抽象几何模块由细线连接成网络的编辑插画"
+            priority
+            className="mx-auto mt-16 max-w-5xl"
+          />
+        </Reveal>
       </section>
 
       {/* ===== 分组项目列表：大字行 ===== */}

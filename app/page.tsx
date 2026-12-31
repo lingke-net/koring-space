@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
 import { ProjectCardGrid } from "@/components/project-card";
+import { EditorialImage } from "@/components/editorial-image";
 
 /**
  * Koring Team 首页 —— 只介绍组织与项目，编排参考 anthropic.com：
@@ -167,6 +168,14 @@ export default function HomePage() {
             </Rise>
           </div>
         </div>
+        <Reveal>
+          <EditorialImage
+            src="/images/home-hero.webp"
+            alt="抽象几何方块层叠搭建成工具台的编辑插画"
+            priority
+            className="mx-auto mt-20 max-w-5xl"
+          />
+        </Reveal>
       </section>
 
       {/* ===== 全幅深色带：代表项目（纯排版，无图） ===== */}

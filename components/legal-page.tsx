@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Rise } from "@/components/reveal";
 import { Eyebrow } from "@/components/showcase";
+import { EditorialImage } from "@/components/editorial-image";
 
 export type LegalSection = { title: string; body: string[] };
 
@@ -11,6 +12,7 @@ export function LegalPage({
   intro,
   meta,
   sections,
+  image,
   children,
 }: {
   eyebrow: string;
@@ -18,6 +20,7 @@ export function LegalPage({
   intro?: string;
   meta?: string;
   sections: LegalSection[];
+  image?: { src: string; alt: string };
   children?: ReactNode;
 }) {
   return (
@@ -36,6 +39,14 @@ export function LegalPage({
           <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">{intro}</p>
         )}
       </div>
+
+      {image && (
+        <EditorialImage
+          src={image.src}
+          alt={image.alt}
+          className="mt-12 max-w-3xl"
+        />
+      )}
 
       <div className="mt-14 max-w-3xl">
         {sections.map((s, i) => (

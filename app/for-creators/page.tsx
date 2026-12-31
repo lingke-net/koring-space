@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, Rise, WordReveal } from "@/components/reveal";
 import { DarkCta, Eyebrow } from "@/components/showcase";
 import { ProjectCardGrid } from "@/components/project-card";
-import { AbstractArt } from "@/components/abstract-art";
+import { EditorialImage } from "@/components/editorial-image";
 
 export const metadata: Metadata = {
   title: "为创作者 — Koring Team",
@@ -160,9 +160,12 @@ export default function ForCreatorsPage() {
           </div>
         </div>
         <Reveal>
-          <div className="mx-auto mt-20 max-w-5xl overflow-hidden rounded-xl border border-border">
-            <AbstractArt variant="arcs" />
-          </div>
+          <EditorialImage
+            src="/images/for-creators.webp"
+            alt="抽象方块被弧线与光束托起展示的编辑插画"
+            priority
+            className="mx-auto mt-20 max-w-5xl"
+          />
         </Reveal>
       </section>
 
