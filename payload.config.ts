@@ -12,6 +12,9 @@ import { Comments } from "./collections/Comments";
 import { LegalDocuments } from "./collections/LegalDocuments";
 import { Media } from "./collections/Media";
 import { News } from "./collections/News";
+import { TestingApplications } from "./collections/TestingApplications";
+import { TestingInvites } from "./collections/TestingInvites";
+import { TestingProjects } from "./collections/TestingProjects";
 import { Users } from "./collections/Users";
 import { SiteSettings } from "./globals/SiteSettings";
 
@@ -56,7 +59,16 @@ export default buildConfig({
       },
     },
   },
-  collections: [Users, Media, News, Comments, LegalDocuments],
+  collections: [
+    Users,
+    Media,
+    News,
+    Comments,
+    LegalDocuments,
+    TestingProjects,
+    TestingApplications,
+    TestingInvites,
+  ],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   i18n: {

@@ -72,6 +72,9 @@ export interface Config {
     news: News;
     comments: Comment;
     'legal-documents': LegalDocument;
+    'testing-projects': TestingProject;
+    'testing-applications': TestingApplication;
+    'testing-invites': TestingInvite;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +87,9 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     comments: CommentsSelect<false> | CommentsSelect<true>;
     'legal-documents': LegalDocumentsSelect<false> | LegalDocumentsSelect<true>;
+    'testing-projects': TestingProjectsSelect<false> | TestingProjectsSelect<true>;
+    'testing-applications': TestingApplicationsSelect<false> | TestingApplicationsSelect<true>;
+    'testing-invites': TestingInvitesSelect<false> | TestingInvitesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -268,6 +274,135 @@ export interface LegalDocument {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * 前台 /testing 列表与 /testing/<唯一ID> 详情。报名类型开放动态表单；邀请类型凭邀请链接参与；公开类型直接显示参与信息。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testing-projects".
+ */
+export interface TestingProject {
+  id: number;
+  title: string;
+  /**
+   * 详情页路径 /testing/<唯一ID>，小写字母、数字与连字符
+   */
+  slug: string;
+  product: string;
+  type: 'signup' | 'invite' | 'public';
+  startsAt: string;
+  endsAt: string;
+  headerImage?: (number | null) | Media;
+  /**
+   * 显示在列表卡片与详情页标题下方，一到两句话
+   */
+  summary?: string | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * 仅公开类型显示：参与方式、下载入口说明等。报名/邀请类型可留空。
+   */
+  publicInfo?: string | null;
+  /**
+   * 报名类型使用。逐项添加要收集的信息，前台自动渲染成表单。
+   */
+  formFields?:
+    | {
+        /**
+         * 英文标识，如 platform、mcVersion
+         */
+        key: string;
+        label: string;
+        fieldType: 'text' | 'textarea' | 'select' | 'radio' | 'checkbox' | 'email' | 'number';
+        required?: boolean | null;
+        options?:
+          | {
+              label: string;
+              value: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * 审核：按项目/状态筛选，逐条修改审核状态并填写备注，用户在「我的报名」查看结果。记录由前台登录报名或接受邀请自动生成，请勿手工新建。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testing-applications".
+ */
+export interface TestingApplication {
+  id: number;
+  project: number | TestingProject;
+  accountSub: string;
+  nickname?: string | null;
+  email?: string | null;
+  /**
+   * 报名时填写的动态表单内容（JSON）
+   */
+  formData?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  source: 'signup' | 'invite';
+  status: 'pending' | 'approved' | 'rejected';
+  /**
+   * 会显示给报名用户
+   */
+  reviewNote?: string | null;
+  appliedAt: string;
+  dedupeKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * 为邀请制项目生成邀请链接：新建记录选项目、填可用次数与备注，token 留空自动生成。链接格式 /testing/invite/<token>，保存后复制 token 拼到域名后发给受邀人。
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testing-invites".
+ */
+export interface TestingInvite {
+  id: number;
+  project: number | TestingProject;
+  /**
+   * 留空自动生成。邀请链接：/testing/invite/<token>
+   */
+  token?: string | null;
+  maxUses: number;
+  usedCount: number;
+  /**
+   * 留空为不过期
+   */
+  expiresAt?: string | null;
+  /**
+   * 如发给谁、什么渠道
+   */
+  note?: string | null;
+  disabled?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -310,6 +445,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'legal-documents';
         value: number | LegalDocument;
+      } | null)
+    | ({
+        relationTo: 'testing-projects';
+        value: number | TestingProject;
+      } | null)
+    | ({
+        relationTo: 'testing-applications';
+        value: number | TestingApplication;
+      } | null)
+    | ({
+        relationTo: 'testing-invites';
+        value: number | TestingInvite;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -440,6 +587,74 @@ export interface LegalDocumentsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testing-projects_select".
+ */
+export interface TestingProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  product?: T;
+  type?: T;
+  startsAt?: T;
+  endsAt?: T;
+  headerImage?: T;
+  summary?: T;
+  content?: T;
+  publicInfo?: T;
+  formFields?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        fieldType?: T;
+        required?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testing-applications_select".
+ */
+export interface TestingApplicationsSelect<T extends boolean = true> {
+  project?: T;
+  accountSub?: T;
+  nickname?: T;
+  email?: T;
+  formData?: T;
+  source?: T;
+  status?: T;
+  reviewNote?: T;
+  appliedAt?: T;
+  dedupeKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testing-invites_select".
+ */
+export interface TestingInvitesSelect<T extends boolean = true> {
+  project?: T;
+  token?: T;
+  maxUses?: T;
+  usedCount?: T;
+  expiresAt?: T;
+  note?: T;
+  disabled?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

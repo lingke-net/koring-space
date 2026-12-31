@@ -254,26 +254,33 @@ export function decodeOAuthState(
 /* -------------------------------------------------------------------------- */
 
 /**
- * 校验授权完成后的回跳地址。只接受站内 `/report` 路径：
- *  - 必须以 `/report` 开头（`/report`、`/report/...`、`/report?...`、`/report#...`）
+ * 校验授权完成后的回跳地址。只接受站内 `/report` 与 `/testing` 路径：
  *  - 不能以 `//` 开头，不能含反斜杠或控制字符（避免开放重定向）
  * 返回安全路径，否则返回 fallback。
  */
-export function sanitizeReportNext(
+export function sanitizeSiteNext(
   value: string | null | undefined,
   fallback = "/report",
 ): string {
   if (!value || typeof value !== "string") return fallback;
   if (value.length > 2048) return fallback;
-  if (!value.startsWith("/report")) return fallback;
   if (value.startsWith("//")) return fallback;
-  // 反斜杠（浏览器可能归一化为 `/`）与控制字符一律拒绝
   if (/[\\\u0000-\u001f\u007f]/.test(value)) return fallback;
-  const nextChar = value.charAt("/report".length);
-  if (nextChar && nextChar !== "/" && nextChar !== "?" && nextChar !== "#") {
-    return fallback;
+  for (const prefix of ["/report", "/testing"]) {
+    if (!value.startsWith(prefix)) continue;
+    const nextChar = value.charAt(prefix.length);
+    if (!nextChar || nextChar === "/" || nextChar === "?" || nextChar === "#") {
+      return value;
+    }
   }
-  return value;
+  return fallback;
+}
+
+export function sanitizeReportNext(
+  value: string | null | undefined,
+  fallback = "/report",
+): string {
+  return sanitizeSiteNext(value, fallback);
 }
 
 /* -------------------------------------------------------------------------- */
