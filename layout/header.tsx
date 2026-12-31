@@ -13,6 +13,10 @@ import { useTheme } from "next-themes";
 import { ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { EASE } from "@/components/reveal";
 import { cn } from "@/lib/utils";
+import {
+  AccountMenu,
+  type AccountUser,
+} from "@/components/account/account-menu";
 
 type NavLink = { label: string; desc: string; href: string; external?: boolean };
 type NavGroup = { title: string; links: NavLink[] };
@@ -183,7 +187,7 @@ function CategoryButton({
   );
 }
 
-function Header() {
+function Header({ user }: { user: AccountUser | null }) {
   const [scrolled, setScrolled] = useState(false);
   const [morphed, setMorphed] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -221,6 +225,14 @@ function Header() {
   };
 
   const activeCat = categories.find((c) => c.label === active);
+  // Support / Testing 有二级顶栏自带账户区，主顶栏不再重复显示 usernav，
+  // 已登录时注册按钮也不出现（该处留空，试试 Launcher 保留）。
+  const hasSubheader =
+    pathname === "/report" ||
+    pathname.startsWith("/report/") ||
+    pathname === "/testing" ||
+    pathname.startsWith("/testing/");
+  const showUserNav = Boolean(user) && !hasSubheader;
 
   return (
     <header
@@ -271,7 +283,8 @@ function Header() {
           </span>
         </Link>
 
-        {/* 手机端：左侧「注册 Account」入口（桌面端在右端按钮组） */}
+        {/* 手机端：左侧「注册 Account」入口（桌面端在右端按钮组）；已登录时隐藏 */}
+        {!user && (
         <Link
           href="/account-signup"
           className="absolute left-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1.5 text-[13px] transition-colors duration-300 hover:border-foreground/30 sm:left-5 md:hidden"
@@ -282,6 +295,7 @@ function Header() {
         >
           注册 Account
         </Link>
+        )}
 
         {/* 左侧菜单：产品 / 守则 / 我们 */}
         <nav
@@ -299,13 +313,22 @@ function Header() {
 
         {/* 右侧：双按钮 + 主题/移动菜单 */}
         <div className="absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-2 sm:right-8">
-          <Link
-            href="/account-signup"
-            className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors duration-300 hover:border-foreground/30 lg:inline-flex"
-            onClick={() => setActive(null)}
-          >
-            注册 Account
-          </Link>
+          {showUserNav && user ? (
+            <AccountMenu
+              user={user}
+              loginNext={pathname}
+              showMyTesting
+              signOutLabel="退出登录"
+            />
+          ) : !user ? (
+            <Link
+              href="/account-signup"
+              className="hidden rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors duration-300 hover:border-foreground/30 lg:inline-flex"
+              onClick={() => setActive(null)}
+            >
+              注册 Account
+            </Link>
+          ) : null}
           <Link
             href="/launcher/download"
             className="hidden rounded-full bg-foreground px-4 py-2 text-sm text-background transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] sm:inline-flex"
@@ -447,13 +470,34 @@ function Header() {
                   </AnimatePresence>
                 </div>
               ))}
-              <Link
-                href="/account-signup"
-                className="mt-3 flex items-center justify-center rounded-full border border-border bg-card px-4 py-3 text-sm"
-                onClick={() => setOpen(false)}
-              >
-                注册 Account
-              </Link>
+              {user ? (
+                <>
+                  <Link
+                    href="/testing/my"
+                    className="mt-3 flex items-center justify-center rounded-full border border-border bg-card px-4 py-3 text-sm"
+                    onClick={() => setOpen(false)}
+                  >
+                    我的报名
+                  </Link>
+                  <a
+                    href="https://account.koring.space"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 flex items-center justify-center rounded-full border border-border bg-card px-4 py-3 text-sm"
+                    onClick={() => setOpen(false)}
+                  >
+                    管理 Koring Account
+                  </a>
+                </>
+              ) : (
+                <Link
+                  href="/account-signup"
+                  className="mt-3 flex items-center justify-center rounded-full border border-border bg-card px-4 py-3 text-sm"
+                  onClick={() => setOpen(false)}
+                >
+                  注册 Account
+                </Link>
+              )}
               <Link
                 href="/launcher/download"
                 className="mt-2 flex items-center justify-center rounded-full bg-foreground px-4 py-3 text-sm text-background"

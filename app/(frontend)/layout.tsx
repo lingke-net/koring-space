@@ -8,6 +8,7 @@ import { Providers } from "./providers";
 import { PageTransition } from "@/components/page-transition";
 import { HeaderBanner } from "@/components/header-banner";
 import { getHeaderBanner } from "@/lib/site-settings";
+import { getReportSession } from "@/lib/report-auth";
 
 // 字体只走 next/font 一条路：产物带哈希、CDN immutable 长缓存，
 // 不要再在 CSS 里 @font-face 引 public 路径，否则同一字体下两遍。
@@ -50,6 +51,15 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const banner = await getHeaderBanner();
+  // 顶栏账户状态：服务端读全站会话 Cookie 传给 Header，首帧即正确状态不闪烁。
+  const session = await getReportSession();
+  const headerUser = session
+    ? {
+        name: session.user.name,
+        email: session.user.email,
+        picture: session.user.picture,
+      }
+    : null;
   // 关闭状态由 HeaderBanner 客户端读 cookie 判断，layout 不读 cookie，
   // 避免每页导航都把 layout 拉成动态渲染。
   const bannerExpired = Boolean(
@@ -74,7 +84,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Providers>
         {showBanner && banner && <HeaderBanner settings={banner} />}
-        <Header />
+        <Header user={headerUser} />
         <div style={{ height: "calc(64px + var(--koring-banner-h, 0px))" }} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
           <PageTransition>{children}</PageTransition>
