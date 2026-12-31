@@ -17,10 +17,7 @@ import { cn } from "@/lib/utils";
 import { ReleaseNotes } from "@/components/release-notes";
 import { PlatformDownloadGrid } from "@/components/platform-download-grid";
 import {
-  DOWNLOAD_SOURCES,
-  resolveDownloadUrl,
   buildDownloadThanksUrl,
-  type DownloadSourceKey,
   type DownloadOsKey,
 } from "@/lib/download-sources";
 
@@ -51,8 +48,8 @@ interface DownloadData {
 }
 
 const CHANNEL_META = [
-  { key: "stable" as const, label: "正式版", desc: "稳定渠道，与自动更新的慢走模式一致" },
-  { key: "preview" as const, label: "预览版", desc: "抢先体验新功能，可能存在不稳定因素" },
+  { key: "stable" as const, label: "正式版" },
+  { key: "preview" as const, label: "预览版" },
 ];
 
 type Selection =
@@ -65,8 +62,6 @@ export default function DownloadPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
-  const [downloadSource, setDownloadSource] =
-    useState<DownloadSourceKey>("github");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -111,11 +106,7 @@ export default function DownloadPage() {
     return data[effectiveSelection.channel];
   }, [data, effectiveSelection, allVersions]);
 
-  const isGithub = data?.source === "github";
   const win = active?.windows || null;
-  const hasAnyDownload = !!(
-    active && (active.windows?.url || active.macos?.url || active.linux?.url)
-  );
 
   const formatSize = (bytes?: number) =>
     bytes ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : "未知";
@@ -133,8 +124,12 @@ export default function DownloadPage() {
     }
   };
 
-  /** 点击下载 -> 跳转感谢下载页（携带 链接/平台/SHA512/加速类型），由该页自动下载 */
-  const startThanksDownload = (os: DownloadOsKey) => {
+  /**
+   * 点击下载 -> 跳转感谢下载页，由该页自动下载。
+   * 官方：直接使用 GitHub 直链；镜像：source=mirror 携带原始 GitHub 链接，
+   * 感谢页拼接各镜像 URL 测速后选最快下载。
+   */
+  const startThanksDownload = (os: DownloadOsKey, mirror = false) => {
     const info = (
       {
         windows: active?.windows,
@@ -145,9 +140,9 @@ export default function DownloadPage() {
     if (!info?.url) return;
     router.push(
       buildDownloadThanksUrl({
-        url: resolveDownloadUrl(downloadSource, info.url),
+        url: info.url,
         os,
-        source: downloadSource,
+        source: mirror ? "mirror" : "github",
         sha512: info.sha512,
         name: info.name,
         version: active?.version,
@@ -200,23 +195,16 @@ export default function DownloadPage() {
     );
   }
 
-  const activeChannelLabel =
-    active.channel === "preview"
-      ? CHANNEL_META[1].label
-      : CHANNEL_META[0].label;
-  const activeIsLatest = effectiveSelection.kind === "latest";
-  const activeDesc = activeIsLatest
-    ? CHANNEL_META.find((c) => c.key === effectiveSelection.channel)?.desc
-    : "历史版本，安装包与更新内容保留展示";
 
   return (
     <div className="pb-24">
       {/* Hero：非对称编排，与全站一致 */}
       <section className="grid gap-10 pb-16 pt-16 md:grid-cols-12 md:pt-24">
         <div className="md:col-span-7">
-          <p className="text-sm font-medium text-[#366EFA]">下载中心</p>
-          <h1 className="mt-5 font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.12] tracking-tight">
-            下载 Koring Launcher
+          <h1 className="font-display text-[clamp(2.4rem,5vw,4rem)] font-semibold leading-[1.12]">
+            下载
+            <br />
+            Koring Launcher
           </h1>
         </div>
         <div className="flex flex-col justify-end md:col-span-5">
@@ -224,11 +212,6 @@ export default function DownloadPage() {
             Windows、macOS 与 Linux。版本信息与自动更新同源，
             下载安装包即可开始使用。
           </p>
-          {isGithub && (
-            <p className="mt-4 font-mono text-xs text-muted-foreground">
-              版本信息由 GitHub Releases 自动识别
-            </p>
-          )}
         </div>
       </section>
 
@@ -291,14 +274,9 @@ export default function DownloadPage() {
         {/* 版本信息 */}
         <div className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <div className="flex items-baseline gap-3">
-              <h2 className="text-2xl md:text-3xl font-medium tracking-tight">
-                {active.version}
-              </h2>
-              <span className="font-mono text-xs text-muted-foreground">
-                {activeChannelLabel}
-              </span>
-            </div>
+            <h2 className="text-2xl md:text-3xl font-medium">
+              {active.version}
+            </h2>
             {active.htmlUrl && (
               <a
                 href={active.htmlUrl}
@@ -311,7 +289,6 @@ export default function DownloadPage() {
               </a>
             )}
           </div>
-          <p className="mt-2 text-sm text-muted-foreground">{activeDesc}</p>
 
           {/* 元信息 */}
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -341,28 +318,6 @@ export default function DownloadPage() {
               </button>
             </div>
           </div>
-
-          {/* 下载源切换 */}
-          {isGithub && hasAnyDownload && (
-            <div className="mt-8 flex items-center gap-2 flex-wrap">
-              <span className="font-mono text-xs text-muted-foreground">下载源</span>
-              {DOWNLOAD_SOURCES.map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  onClick={() => setDownloadSource(s.key)}
-                  className={cn(
-                    "rounded-full border px-3 py-1 text-xs transition-colors",
-                    downloadSource === s.key
-                      ? "border-foreground text-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          )}
 
           {/* 平台下载 */}
           <div className="mt-8">
@@ -395,6 +350,9 @@ export default function DownloadPage() {
               ]}
               onDownload={(p) =>
                 startThanksDownload(p.key as DownloadOsKey)
+              }
+              onMirrorDownload={(p) =>
+                startThanksDownload(p.key as DownloadOsKey, true)
               }
             />
           </div>
