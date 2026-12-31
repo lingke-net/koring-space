@@ -22,6 +22,7 @@ export function Rum() {
       env: "prod",
       version: "0.1.0",
       sessionSampleRate: 20,
+      remoteConfigurationEnabled: true,
       sessionReplaySampleRate: 10,
       defaultPrivacyLevel: "mask-user-input",
       trackResources: true,
