@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@flashcatcloud/browser-rum':
+        specifier: 0.8.3
+        version: 0.8.3
       '@floating-ui/dom':
         specifier: ^1.7.6
         version: 1.7.6
@@ -1008,6 +1011,20 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  '@flashcatcloud/browser-core@0.8.3':
+    resolution: {integrity: sha512-5SNW8/PNzOkuhwSRP+jn3/K8fnPKmJgmuNEUV5dPmooO1y4DGHGVa+GnoInn77bMrJzPnzkaIUg8Qza29yREyw==}
+
+  '@flashcatcloud/browser-rum-core@0.8.3':
+    resolution: {integrity: sha512-viNXMxdM2Lf7hxba0WPzm3GtXPkFwti9h4pe6Y80fXNopAbudm/PR2/PgWENaDCCSG0nABBf2ifl80lb2qKt1w==}
+
+  '@flashcatcloud/browser-rum@0.8.3':
+    resolution: {integrity: sha512-7NBP+zmb7ooAaRLFuSwEXI1eEv08mw98HUp0UuvVXt7ytBT2d/ZfQq9Xx+yPVQjbVNm6JzQnhwUDw3Cqbbg7Yg==}
+    peerDependencies:
+      '@flashcatcloud/browser-logs': 0.8.3
+    peerDependenciesMeta:
+      '@flashcatcloud/browser-logs':
+        optional: true
 
   '@floating-ui/core@1.7.5':
     resolution: {integrity: sha512-1Ih4WTWyw0+lKyFMcBHGbb5U5FtuHJuujoyyr5zTaWS5EYMeT6Jb2AuDeftsCsEuchO+mM2ij5+q9crhydzLhQ==}
@@ -7297,6 +7314,17 @@ snapshots:
     dependencies:
       react: 19.2.9
       react-dom: 19.2.9(react@19.2.9)
+
+  '@flashcatcloud/browser-core@0.8.3': {}
+
+  '@flashcatcloud/browser-rum-core@0.8.3':
+    dependencies:
+      '@flashcatcloud/browser-core': 0.8.3
+
+  '@flashcatcloud/browser-rum@0.8.3':
+    dependencies:
+      '@flashcatcloud/browser-core': 0.8.3
+      '@flashcatcloud/browser-rum-core': 0.8.3
 
   '@floating-ui/core@1.7.5':
     dependencies:
