@@ -318,6 +318,7 @@ function Header({ user }: { user: AccountUser | null }) {
               loginNext={pathname}
               showMyTesting
               signOutLabel="退出登录"
+              hideName
             />
           ) : !user ? (
             <Link

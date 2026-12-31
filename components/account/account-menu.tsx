@@ -25,6 +25,7 @@ export function AccountMenu({
   loginNext,
   showMyTesting = false,
   signOutLabel = "退出授权",
+  hideName = false,
 }: {
   user: AccountUser | null;
   /** 登录/切换账号后回跳的站内路径 */
@@ -32,6 +33,8 @@ export function AccountMenu({
   /** 浮层里是否显示「我的报名」入口（Testing） */
   showMyTesting?: boolean;
   signOutLabel?: string;
+  /** 按钮上只显示头像、不显示用户名（主顶栏 usernav） */
+  hideName?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -76,7 +79,7 @@ export function AccountMenu({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={`${user.name} 的账户`}
-        className="flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1 transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:pr-3"
+        className={`flex items-center gap-2.5 rounded-full py-1 pl-1 pr-1 transition hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 ${hideName ? "" : "sm:pr-3"}`}
       >
         <span className="flex size-9 items-center justify-center overflow-hidden rounded-full bg-secondary font-display text-sm font-semibold ring-border">
           {user.picture ? (
@@ -92,9 +95,11 @@ export function AccountMenu({
             initial
           )}
         </span>
-        <span className="hidden max-w-32 truncate text-sm font-medium sm:block">
-          {user.name}
-        </span>
+        {!hideName && (
+          <span className="hidden max-w-32 truncate text-sm font-medium sm:block">
+            {user.name}
+          </span>
+        )}
       </button>
 
       {open ? (
