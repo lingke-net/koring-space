@@ -42,7 +42,6 @@ const categories: Category[] = [
       {
         title: "围绕服务",
         links: [
-          { label: "Status", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
           { label: "Community", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
           { label: "Support", desc: "问题、建议，或一份日志", href: "/report" },
         ],
@@ -102,7 +101,7 @@ const categories: Category[] = [
         links: [
           { label: "MCDA", desc: "Minecraft 中国开发者联盟名录", href: "https://www.mcda.cn", external: true },
           { label: "社区", desc: "产品动态、使用交流与问题反馈", href: "https://community.koring.space/", external: true },
-          { label: "服务状态", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
+          { label: "Status", desc: "各服务的实时运行状态", href: "https://status.koring.space", external: true },
           { label: "GitHub", desc: "开源代码与协作", href: "https://github.com/lingke-net", external: true },
           { label: "联系", desc: "hi@lenjing.email", href: "mailto:hi@lenjing.email" },
         ],
