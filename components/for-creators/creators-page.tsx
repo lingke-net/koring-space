@@ -142,18 +142,6 @@ export function CreatorsPage() {
               我们围绕创作者做的事，都摆在这张工作台上：
               工具清单、工作流程与支持渠道，逐项可查。
             </p>
-            <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-border/70 pt-4 font-mono text-xs">
-              {[
-                ["工具", "3 件"],
-                ["平台", "MChine Space"],
-                ["基金", "100 万 RMB"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-muted-foreground">{k}</dt>
-                  <dd className="mt-1 text-sm text-foreground">{v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </Row>
