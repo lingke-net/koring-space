@@ -124,13 +124,13 @@ export default function HomePage() {
             </Rise>
             <h1 className="mt-7 font-display text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.12] tracking-tight">
               <WordReveal text="为" delay={0.1} />
-              <a href="/for-players" className={underline} style={{ "--u-delay": "0.65s" } as CSSProperties}>
+              <Link href="/for-players" className={underline} style={{ "--u-delay": "0.65s" } as CSSProperties}>
                 <WordReveal text="玩家" delay={0.16} />
-              </a>
+              </Link>
               <WordReveal text="与" delay={0.26} />
-              <a href="/for-creators" className={underline} style={{ "--u-delay": "0.85s" } as CSSProperties}>
+              <Link href="/for-creators" className={underline} style={{ "--u-delay": "0.85s" } as CSSProperties}>
                 <WordReveal text="创作者" delay={0.32} />
-              </a>
+              </Link>
               <WordReveal text="，构建可靠的工具。" delay={0.46} />
             </h1>
           </div>

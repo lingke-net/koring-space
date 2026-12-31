@@ -7,9 +7,7 @@ import { cn } from "@/lib/utils";
 import { Providers } from "./providers";
 import { PageTransition } from "@/components/page-transition";
 import { HeaderBanner } from "@/components/header-banner";
-import { bannerCookieName } from "@/lib/banner-utils";
 import { getHeaderBanner } from "@/lib/site-settings";
-import { cookies } from "next/headers";
 
 // 字体只走 next/font 一条路：产物带哈希、CDN immutable 长缓存，
 // 不要再在 CSS 里 @font-face 引 public 路径，否则同一字体下两遍。
@@ -52,22 +50,19 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const banner = await getHeaderBanner();
-  const cookieStore = await cookies();
-  const bannerDismissed = banner
-    ? cookieStore.has(bannerCookieName(banner.cookieId))
-    : false;
+  // 关闭状态由 HeaderBanner 客户端读 cookie 判断，layout 不读 cookie，
+  // 避免每页导航都把 layout 拉成动态渲染。
   const bannerExpired = Boolean(
     banner?.countdownEnabled &&
       banner.countdownTo &&
       Date.now() >= new Date(banner.countdownTo).getTime(),
   );
   const showBanner = Boolean(
-    banner?.enabled && banner.content && !bannerDismissed && !bannerExpired,
+    banner?.enabled && banner.content && !bannerExpired,
   );
   return (
     <html
         lang="zh-CN"
-        data-vt-scope="route"
         suppressHydrationWarning
         className={cn("h-full", "antialiased", alimamaFangYuan.variable, geistMono.variable, "font-sans")}
         style={
