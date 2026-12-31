@@ -233,14 +233,14 @@ export interface Comment {
   createdAt: string;
 }
 /**
- * 用户协议与隐私策略的版本管理。前台 /terms、/privacy 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy 同步返回最新版。
+ * 用户协议、隐私策略与 Beta 测试协议的版本管理。前台 /terms、/privacy、/beta-agreement 显示各自最新已发布版本；纯文本接口 /api/legal/terms、/api/legal/privacy、/api/legal/beta 同步返回最新版。
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "legal-documents".
  */
 export interface LegalDocument {
   id: number;
-  type: 'terms' | 'privacy';
+  type: 'terms' | 'privacy' | 'beta';
   title: string;
   /**
    * 可选，如 2026-07-04 或 v2.1
@@ -376,7 +376,7 @@ export interface TestingApplication {
   createdAt: string;
 }
 /**
- * 为邀请制项目生成邀请链接：新建记录选项目、填可用次数与备注，token 留空自动生成。链接格式 /testing/invite/<token>，保存后复制 token 拼到域名后发给受邀人。
+ * 为邀请制项目生成邀请链接：新建记录选项目、填可用次数与备注，点「生成链接」生成 token（或留空保存时自动生成），保存后在编辑页或列表页点「复制链接」即可发给受邀人。
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testing-invites".
@@ -385,7 +385,7 @@ export interface TestingInvite {
   id: number;
   project: number | TestingProject;
   /**
-   * 留空自动生成。邀请链接：/testing/invite/<token>
+   * 留空保存时自动生成。邀请链接：/testing/invite/<token>
    */
   token?: string | null;
   maxUses: number;

@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { AcceptInviteButton } from "@/components/testing/accept-invite";
+import {
+  TestingImageSettle,
+  TestingRise,
+} from "@/components/testing/testing-motion";
 import { getReportSession } from "@/lib/report-auth";
 import {
   findApplication,
@@ -40,7 +44,7 @@ export default async function TestingInvitePage({
 
   if (!invite || !project || project._status !== "published") {
     return (
-      <div className="pb-28 pt-20 md:pb-36">
+      <div className="pb-28 pt-16 md:pb-36">
         <div className="mx-auto max-w-xl rounded-2xl border border-border bg-[#f5f5f7] px-6 py-14 text-center dark:bg-[#1d1d1f]">
           <h1 className="font-display text-2xl font-semibold">邀请链接无效</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -67,8 +71,8 @@ export default async function TestingInvitePage({
   const loginHref = `/api/report/oauth/start?next=${encodeURIComponent(`/testing/invite/${token}`)}`;
 
   return (
-    <div className="pb-28 pt-14 md:pb-36 md:pt-20">
-      <div className="mx-auto max-w-4xl text-center">
+    <div className="pb-28 pt-12 md:pb-36 md:pt-16">
+      <TestingRise className="mx-auto max-w-4xl text-center">
         <p className="text-sm font-medium text-blue-600 dark:text-blue-400">Testing</p>
         <h1 className="mx-auto mt-4 line-clamp-2 max-w-3xl text-balance font-display text-[clamp(1.9rem,4.5vw,3.4rem)] font-semibold leading-[1.15]">
           Koring Team 邀请您参与 {project.product} 测试
@@ -77,10 +81,11 @@ export default async function TestingInvitePage({
           {project.product} · {formatDateTime(project.startsAt)} —{" "}
           {formatDateTime(project.endsAt)}
         </p>
-      </div>
+      </TestingRise>
 
       {image?.url ? (
         <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-border">
+          <TestingImageSettle>
           <Image
             src={image.url}
             alt={image.alt || project.title}
@@ -89,10 +94,11 @@ export default async function TestingInvitePage({
             priority
             className="aspect-[16/9] w-full object-cover"
           />
+          </TestingImageSettle>
         </div>
       ) : null}
 
-      <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-border bg-[#f5f5f7] px-6 py-8 dark:bg-[#1d1d1f] md:px-10">
+      <TestingRise delay={0.12} className="mx-auto mt-10 max-w-3xl rounded-2xl border border-border bg-[#f5f5f7] px-6 py-8 dark:bg-[#1d1d1f] md:px-10">
         <h2 className="font-display text-2xl font-semibold">{project.title}</h2>
         {project.summary ? (
           <p className="mt-3 leading-relaxed text-muted-foreground">{project.summary}</p>
@@ -142,7 +148,7 @@ export default async function TestingInvitePage({
             </>
           )}
         </div>
-      </div>
+      </TestingRise>
     </div>
   );
 }

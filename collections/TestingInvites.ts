@@ -6,10 +6,10 @@ export const TestingInvites: CollectionConfig = {
   labels: { singular: "邀请链接", plural: "测试邀请链接" },
   admin: {
     useAsTitle: "note",
-    defaultColumns: ["note", "project", "usedCount", "maxUses", "expiresAt", "disabled"],
+    defaultColumns: ["note", "project", "token", "usedCount", "maxUses", "expiresAt", "disabled"],
     group: "Testing",
     description:
-      "为邀请制项目生成邀请链接：新建记录选项目、填可用次数与备注，token 留空自动生成。链接格式 /testing/invite/<token>，保存后复制 token 拼到域名后发给受邀人。",
+      "为邀请制项目生成邀请链接：新建记录选项目、填可用次数与备注，点「生成链接」生成 token（或留空保存时自动生成），保存后在编辑页或列表页点「复制链接」即可发给受邀人。",
   },
   access: {
     read: ({ req }) => Boolean(req.user),
@@ -42,7 +42,13 @@ export const TestingInvites: CollectionConfig = {
       label: "Token",
       unique: true,
       index: true,
-      admin: { description: "留空自动生成。邀请链接：/testing/invite/<token>" },
+      admin: {
+        description: "留空保存时自动生成。邀请链接：/testing/invite/<token>",
+        components: {
+          Field: "@/components/payload/InviteLinkField#InviteTokenField",
+          Cell: "@/components/payload/InviteLinkField#InviteLinkCell",
+        },
+      },
     },
     {
       name: "maxUses",

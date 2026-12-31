@@ -9,7 +9,7 @@ import {
 
 /**
  * 无需鉴权的协议纯文本接口：
- * GET /api/legal/terms | /api/legal/privacy
+ * GET /api/legal/terms | /api/legal/privacy | /api/legal/beta
  * 返回最新已发布版本的标题、版本号、发布日期、纯文本与文本 MD5。
  */
 export async function GET(
