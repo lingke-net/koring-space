@@ -213,7 +213,15 @@ const TechText = ({
       invalidateLayout();
     };
 
-    const family = (s: Settings) => s.fontFamily || getComputedStyle(container).fontFamily || 'sans-serif';
+    // Canvas font 不支持 CSS var()：传入 var(--font-alimama) 时先解析为真实字体名，
+    // 否则 font 赋值被浏览器忽略、回落到默认 10px，文字会被压成一小簇。
+    const family = (s: Settings) => {
+      const raw = s.fontFamily || getComputedStyle(container).fontFamily || 'sans-serif';
+      return raw.replace(/var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)/g, (_m, name) => {
+        const value = getComputedStyle(container).getPropertyValue(name).trim();
+        return value || 'sans-serif';
+      });
+    };
     const fontFor = (s: Settings, size: number) => `${s.fontWeight} ${size}px ${family(s)}`;
 
     const palette = (s: Settings) => {
