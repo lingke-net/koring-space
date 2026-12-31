@@ -12,8 +12,9 @@ import { ProjectCardGrid } from "@/components/project-card";
  * 只借编排结构；字体无衬线、配色中性白灰、圆角克制（用户已定）。
  * 产品细节在 /launcher，首页不展开。信息来自本站原有内容，不编造。
  */
-// 横幅背景视频：填自有素材链接后生效；留空为静态深色背景。
-const BANNER_VIDEO_SRC = "";
+// TODO(测试素材): 用户提供的 claude webm 测试链接，上线前必须替换为自有素材。
+const BANNER_VIDEO_SRC =
+  "https://assets.claude.com/2176f442516016ae70236d426c544a7d99f46931.webm";
 
 const projects = [
   {

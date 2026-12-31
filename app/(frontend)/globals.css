@@ -16,17 +16,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face {
-  font-family: 'Alimama FangYuanTi VF-SemiBold-Square';
-  src: url('/font/Alimama.ttf') format('truetype');
-  font-weight: 500;
-  font-stretch: condensed;
-  font-display: swap;
-  font-style: normal;
-  /* 可变字体参数：Bevel 轴设为 0（未指定的轴仍由 font-weight 等标准属性控制） */
-  font-variation-settings: "BEVL" 0;
-}
-
 @theme {
   /* 动效基线 — 苹果式 spring / iOS 曲线 */
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
@@ -44,9 +33,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-sans: var(--font-alimama), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-heading: var(--font-sans);
-  --font-display: 'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-display: var(--font-alimama), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -292,3 +281,13 @@
 /* 方圆体大标题排版（原站字体，用户要求恢复） */
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
 body { font-family: var(--font-sans); }
+
+/* 方圆体字面宽，Tailwind tracking-tight 的负字距会让汉字互相压叠，统一收回 */
+.tracking-tight {
+  letter-spacing: 0;
+}
+
+/* 注册页保持原样，不受上面的字距修正影响 */
+.signup-page .tracking-tight {
+  letter-spacing: -0.025em;
+}

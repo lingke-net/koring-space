@@ -117,7 +117,7 @@ export function AccountSignupForm() {
           }
         `}</style>
 
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[380px_minmax(0,1fr)]">
+        <div className="signup-page relative mx-auto grid w-full max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[380px_minmax(0,1fr)]">
         {/* 左：居左窄栏表单 */}
         <div>
         <section className="w-full max-w-[380px] text-left">
@@ -255,7 +255,7 @@ export function AccountSignupForm() {
               introDuration={2.8}
               clickKick
               guides
-              fontFamily="'Alimama FangYuanTi VF-SemiBold-Square', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+              fontFamily="var(--font-alimama), 'PingFang SC', 'Microsoft YaHei', sans-serif"
               letterSpacing={-0.03}
               accentColor="#a5d8ff"
               reach={200}

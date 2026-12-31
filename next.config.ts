@@ -7,6 +7,21 @@ const nextConfig: NextConfig = {
   // Next 16.3 起 viewTransition 已稳定，无需 experimental 开关
   // 允许用 NEXT_DIST_DIR 把构建产物与 dev 的 .next 分开，避免互相覆盖
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // 静态素材长缓存：public 下图片/截图文件名不变时浏览器与 CDN 直接复用，
+  // 避免重复下载计费。换图请换文件名，否则最长一天后才更新。
+  async headers() {
+    const longCache = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    ];
+    return [
+      { source: "/images/:path*", headers: longCache },
+      { source: "/screenshots/:path*", headers: longCache },
+      { source: "/launcher/:path*", headers: longCache },
+    ];
+  },
   images: {
     localPatterns: [
       // 站内静态图片（无查询参数）
