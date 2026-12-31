@@ -32,7 +32,7 @@ function loadWidgetScript(): Promise<void> {
 }
 
 /**
- * Flashduty 状态页徽章挂件：页脚 MCDA 徽章下方，全站可见。
+ * Flashduty 状态页徽章挂件：页脚免责声明右侧，全站可见。
  * 客户端动态加载脚本并创建自定义元素，避免 hydration 问题；
  * 容器预留高度，加载前后不抖动。theme=auto 跟随深浅色。
  */
