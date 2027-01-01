@@ -227,3 +227,21 @@ body { font-family: var(--font-sans); }
 .signup-page .tracking-tight {
   letter-spacing: -0.025em;
 }
+
+/* Header Banner 手机端文字滚动播放：两份内容无缝循环 */
+.banner-marquee-track {
+  animation: banner-marquee linear infinite;
+}
+@keyframes banner-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-marquee-track { animation: none; }
+  .banner-marquee-track > span[aria-hidden="true"] { display: none; }
+  .banner-marquee-track > span:first-child {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
