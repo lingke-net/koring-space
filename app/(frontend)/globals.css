@@ -228,7 +228,25 @@ body { font-family: var(--font-sans); }
   letter-spacing: -0.025em;
 }
 
-/* Header Banner 手机端文字滚动播放：两份内容无缝循环 */
+/* Header Banner 手机端文字滚动播放：两份内容无缝循环。
+   .banner-marquee 只在文字溢出滚动时挂载，左右边缘 24px 渐隐遮罩，
+   文字滚到边缘淡出；放得下静态居中时无此类，不加遮罩。 */
+.banner-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+}
 .banner-marquee-track {
   animation: banner-marquee linear infinite;
 }
