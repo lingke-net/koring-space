@@ -735,6 +735,10 @@ export interface SiteSetting {
      */
     countdownTo?: string | null;
     /**
+     * 仅手机端：文字一行放不下时滚动播放或换行显示；倒计时与按钮在手机端位于第二行
+     */
+    mobileTextMode?: ('scroll' | 'wrap') | null;
+    /**
      * 关闭记录写入 cookie koring-banner-<ID>；换一个 ID 后已关闭的用户会重新看到横幅
      */
     cookieId?: string | null;
@@ -761,6 +765,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         dismissible?: T;
         countdownEnabled?: T;
         countdownTo?: T;
+        mobileTextMode?: T;
         cookieId?: T;
       };
   updatedAt?: T;

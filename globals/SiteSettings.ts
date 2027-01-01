@@ -95,6 +95,20 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          name: "mobileTextMode",
+          type: "select",
+          label: "手机端文字过长时",
+          defaultValue: "scroll",
+          options: [
+            { label: "滚动播放", value: "scroll" },
+            { label: "换行完整显示", value: "wrap" },
+          ],
+          admin: {
+            description:
+              "仅手机端：文字一行放不下时滚动播放或换行显示；倒计时与按钮在手机端位于第二行",
+          },
+        },
+        {
           name: "cookieId",
           type: "text",
           label: "Cookie 记录 ID",
