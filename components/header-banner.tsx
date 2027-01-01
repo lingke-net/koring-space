@@ -79,7 +79,7 @@ function MarqueeText({ content }: { content: string }) {
  * - scroll（默认）：单行，文字 + 倒计时 + 按钮 + 关闭全在一行，
  *   文字区过长时滚动播放，其余元素固定不被挤走；
  * - wrap：两行，第一行文字（过长滚动播放），
- *   第二行倒计时 + 按钮 + 关闭按钮。
+ *   第二行倒计时 + 按钮居中、关闭按钮居右。
  * 桌面端保持单行。banner 实际高度实测同步到 --koring-banner-h，
  * 顶栏与占位随之对齐。
  */
@@ -178,12 +178,21 @@ export function HeaderBanner({ settings }: { settings: HeaderBannerSettings }) {
           <div className="flex w-full min-w-0">
             <MarqueeText content={settings.content ?? ""} />
           </div>
-          {/* 第二行倒计时 + 按钮 + 关闭 */}
+          {/* 第二行倒计时 + 按钮居中，关闭按钮居右 */}
           {(hasActions || dismissible) && (
-            <div className="flex items-center justify-center gap-3">
+            <div className="relative flex min-h-6 items-center justify-center gap-3 px-8">
               {countdown}
               {actionButton}
-              {closeButton}
+              {dismissible && (
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  aria-label="关闭横幅"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 rounded-full p-1.5 transition-opacity hover:opacity-70"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
             </div>
           )}
         </div>
