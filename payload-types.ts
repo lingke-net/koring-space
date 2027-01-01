@@ -735,7 +735,7 @@ export interface SiteSetting {
      */
     countdownTo?: string | null;
     /**
-     * 仅手机端：文字一行放不下时滚动播放或换行显示；倒计时与按钮在手机端位于第二行
+     * 仅手机端。滚动模式：所有内容同一行，文字过长时滚动播放，倒计时与按钮固定不动。换行模式：第一行文字（过长滚动播放），第二行放倒计时、按钮与关闭按钮。桌面端始终单行。
      */
     mobileTextMode?: ('scroll' | 'wrap') | null;
     /**
