@@ -19,7 +19,8 @@ function remainingText(ms: number): string {
 }
 
 /**
- * 手机端滚动播放的文字：内容溢出时无缝循环滚动，放得下时静态居中。
+ * 手机端滚动播放的文字：内容溢出时无缝循环滚动、左右边缘渐隐遮罩
+ * （.banner-marquee 的 mask-image），放得下时静态居中且不加遮罩。
  * reduced-motion 时由 CSS 停掉动画并截断（见 globals .banner-marquee）。
  */
 function MarqueeText({ content }: { content: string }) {
